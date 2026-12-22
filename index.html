@@ -380,7 +380,7 @@
     </div>
   </div>
 
-  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"><span>COLOMBIA <i>✦</i></span><span>ETHIOPIA <i>✦</i></span><span>SUMATRA <i>✦</i></span><span>BRAZIL <i>✦</i></span><span>COSTA RICA <i>✦</i></span><span>HAZELNUT CREAM <i>✦</i></span><span>ITALIAN ROAST <i>✦</i></span><span>WATER-PROCESSED DECAF <i>✦</i></span><span>SMALL-BATCH · COLUMBIA, MARYLAND <i>✦</i></span><span>COLOMBIA <i>✦</i></span><span>ETHIOPIA <i>✦</i></span><span>SUMATRA <i>✦</i></span><span>BRAZIL <i>✦</i></span><span>COSTA RICA <i>✦</i></span><span>HAZELNUT CREAM <i>✦</i></span><span>ITALIAN ROAST <i>✦</i></span><span>WATER-PROCESSED DECAF <i>✦</i></span><span>SMALL-BATCH · COLUMBIA, MARYLAND <i>✦</i></span></div></div>
 
   <!-- SHOP -->
   <section id="shop">
@@ -597,12 +597,7 @@ function beanSVG(size,color){
 function money(n){return "$"+n.toFixed(2)}
 function listCount(){return Object.keys(state.list).reduce(function(a,k){return a+state.list[k].qty},0)}
 
-/* marquee */
-(function(){
-  var items = ["COLOMBIA","ETHIOPIA","SUMATRA","BRAZIL","COSTA RICA","HAZELNUT CREAM","ITALIAN ROAST","WATER-PROCESSED DECAF","SMALL-BATCH · COLUMBIA, MARYLAND"];
-  var html = items.map(function(t){return "<span>"+t+" <i>✦</i></span>"}).join("");
-  $("#marqueeTrack").innerHTML = html + html;
-})();
+/* marquee content is static HTML (see #marqueeTrack) so the strip never renders empty */
 
 /* filter pills */
 function renderPills(){
@@ -782,16 +777,16 @@ function toast(msg){ var t=$("#toast"); t.textContent=msg; t.classList.add("show
   var layer = document.getElementById("beanRain");
   var shop = document.getElementById("shop");
   if(!layer || !shop) return;
-  var colors = ["#5E1224","#B98A2F","#6B4A2F","#7E1B33"];
+  var colors = ["#43101F","#38200F","#571527","#4A2A10"];
   var raining = true, ticking = false;
   function spawn(){
     if(!raining || document.hidden) return;
     if(layer.childElementCount >= 14) return;
-    var size = Math.round(15 + Math.random()*17);
+    var size = Math.round(18 + Math.random()*19);
     var b = document.createElement("span");
     b.className = "rain-bean";
     b.style.left = (Math.random()*97) + "vw";
-    b.style.opacity = (0.10 + Math.random()*0.13).toFixed(2);
+    b.style.opacity = (0.34 + Math.random()*0.20).toFixed(2);
     b.style.setProperty("--spin", Math.round(140 + Math.random()*260) + "deg");
     b.style.animationDuration = (6.5 + Math.random()*4.5) + "s";
     b.innerHTML = beanSVG(size, colors[Math.floor(Math.random()*colors.length)]);
