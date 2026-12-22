@@ -307,9 +307,18 @@
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
+  /* ---------- bean rain — watermark-soft, until the shelf ---------- */
+  #beanRain{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden;transition:opacity .9s ease}
+  #beanRain.off{opacity:0}
+  .rain-bean{position:absolute;top:-46px;will-change:transform;animation:beanfall linear forwards}
+  .rain-bean svg{display:block;animation:beansway ease-in-out infinite alternate}
+  @keyframes beanfall{to{transform:translateY(112vh) rotate(var(--spin,220deg))}}
+  @keyframes beansway{from{transform:translateX(-9px) rotate(-14deg)}to{transform:translateX(9px) rotate(14deg)}}
 </style>
 </head>
 <body>
+
+<div id="beanRain" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap top-in">
@@ -766,6 +775,42 @@ Array.prototype.forEach.call(document.querySelectorAll(".reveal"),function(el){ 
 
 var toastTimer=null;
 function toast(msg){ var t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show")},2600); }
+
+/* falling coffee beans — a watermark-soft rain that lasts until you reach the shelf */
+(function(){
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var layer = document.getElementById("beanRain");
+  var shop = document.getElementById("shop");
+  if(!layer || !shop) return;
+  var colors = ["#5E1224","#B98A2F","#6B4A2F","#7E1B33"];
+  var raining = true, ticking = false;
+  function spawn(){
+    if(!raining || document.hidden) return;
+    if(layer.childElementCount >= 14) return;
+    var size = Math.round(15 + Math.random()*17);
+    var b = document.createElement("span");
+    b.className = "rain-bean";
+    b.style.left = (Math.random()*97) + "vw";
+    b.style.opacity = (0.10 + Math.random()*0.13).toFixed(2);
+    b.style.setProperty("--spin", Math.round(140 + Math.random()*260) + "deg");
+    b.style.animationDuration = (6.5 + Math.random()*4.5) + "s";
+    b.innerHTML = beanSVG(size, colors[Math.floor(Math.random()*colors.length)]);
+    if(b.firstChild) b.firstChild.style.animationDuration = (1.6 + Math.random()*1.6) + "s";
+    b.addEventListener("animationend", function(e){ if(e.animationName==="beanfall" && b.parentNode) b.parentNode.removeChild(b); });
+    layer.appendChild(b);
+  }
+  function check(){
+    ticking = false;
+    var reached = shop.getBoundingClientRect().top <= window.innerHeight * 0.55;
+    raining = !reached;
+    layer.classList.toggle("off", reached);
+  }
+  window.addEventListener("scroll", function(){ if(!ticking){ ticking = true; requestAnimationFrame(check); } }, {passive:true});
+  window.addEventListener("resize", check);
+  check();
+  for(var i=0;i<6;i++) setTimeout(spawn, i*260);
+  setInterval(spawn, 620);
+})();
 
 renderPills(); renderGrid(); renderGrindTabs(); syncListUI();
 </script>
