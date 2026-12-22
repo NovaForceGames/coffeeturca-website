@@ -271,6 +271,12 @@
   .install-strip{margin-top:26px;border:1px dashed var(--line);border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:center;text-align:center;font-size:.88rem;color:var(--ink2);flex-wrap:wrap}
   .install-strip b{color:var(--ink)}
   .install-strip svg{flex:none}
+  .owner-strip{margin-top:14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted);text-align:center}
+  .owner-btn{background:none;border:1px solid var(--line);color:var(--ink2);border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+  .owner-btn:hover{border-color:var(--gold);color:var(--ink)}
+  .owner-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .owner-form[hidden]{display:none}
+  .owner-form input{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--surface);color:var(--ink);width:120px}
   /* ---------- modal & drawer ---------- */
   .overlay{position:fixed;inset:0;background:rgba(24,5,12,.62);backdrop-filter:blur(4px);z-index:90;display:none}
   .overlay.open{display:block}
@@ -602,6 +608,15 @@
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="#B98A2F" stroke-width="1.7"/><path d="M10.5 5h3" stroke="#B98A2F" stroke-width="1.7" stroke-linecap="round"/></svg>
     <span><b>Add CoffeeTurca to your home screen</b> — iPhone: Share → Add to Home Screen · Android: Install app</span>
   </div>
+  <div class="wrap owner-strip">
+    <button type="button" id="ownerAlertsBtn" class="owner-btn">Shop owner? Enable order alerts</button>
+    <form id="ownerCodeForm" class="owner-form" hidden>
+      <label for="ownerCode">Owner code</label>
+      <input id="ownerCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Code" />
+      <button type="submit" class="owner-btn">Turn on alerts</button>
+    </form>
+    <span id="ownerAlertsNote" role="status"></span>
+  </div>
   <div class="wrap" style="margin-top:22px;font-size:.8rem">© 2026 CoffeeTurca · Columbia, Maryland, USA</div>
 </footer>
 
@@ -888,6 +903,10 @@ function notifyOrder(o){
       "Customer email": o.email
     };
     fetch("https://formsubmit.co/ajax/ruhi.ates66@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)}).catch(function(){});
+    /* NOTE: the Railway bridge /order ping is intentionally NOT made from this page.
+       It would require the bridge's shared secret in public client code, where anyone
+       could extract it and forge order notifications. The bridge must be called through
+       a server-side route that holds the secret (see build report). */
   }catch(e){}
 }
 function renderOrderConfirmation(){
@@ -1089,6 +1108,66 @@ renderPills(); renderGrid(); renderGrindTabs(); syncListUI();
 </script>
 <script>
 if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
+</script>
+<script>
+(function(){
+  var BRIDGE = "https://coffeeturca-bridge-production.up.railway.app";
+  var VAPID_PUBLIC_KEY = "BOcLzH8_lp-dxQQsK-3pADtaaVAjbEnDlv8rfm09LubQ3L3pv36XeWOhFkRnuuhIF-nvjsnrGwqGc6E15eR7f5Q";
+  /* every open: tell the bridge the app was seen, and clear the icon badge */
+  try{ fetch(BRIDGE + "/seen", {method:"POST", headers:{"Content-Type":"application/json"}, body:"{}"}).catch(function(){}); }catch(e){}
+  if(navigator.clearAppBadge){ var rb = navigator.clearAppBadge(); if(rb && rb.catch) rb.catch(function(){}); }
+  /* shop owner: enable push order alerts on this device (owner code required).
+     The code is never checked or stored in this page — it is sent to the bridge,
+     which validates it server-side before accepting the subscription. */
+  var btn = document.getElementById("ownerAlertsBtn");
+  var form = document.getElementById("ownerCodeForm");
+  var note = document.getElementById("ownerAlertsNote");
+  if(!btn || !form) return;
+  function b64ToUint8(s){
+    var pad = "=".repeat((4 - s.length % 4) % 4);
+    var b = (s + pad).replace(/-/g, "+").replace(/_/g, "/");
+    var raw = atob(b), arr = new Uint8Array(raw.length);
+    for(var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+    return arr;
+  }
+  btn.addEventListener("click", function(){
+    form.hidden = false;
+    btn.style.display = "none";
+    var inp = document.getElementById("ownerCode");
+    if(inp) inp.focus();
+  });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var code = document.getElementById("ownerCode").value.trim();
+    if(!code) return;
+    if(!("Notification" in window) || !("serviceWorker" in navigator) || !("PushManager" in window)){
+      if(note) note.textContent = "Push alerts aren't supported in this browser — open the installed CoffeeTurca app and try there.";
+      return;
+    }
+    Notification.requestPermission().then(function(perm){
+      if(perm !== "granted"){ if(note) note.textContent = "Notifications weren't allowed, so alerts stay off."; return null; }
+      return navigator.serviceWorker.ready;
+    }).then(function(reg){
+      if(!reg) return null;
+      return reg.pushManager.getSubscription().then(function(existing){
+        return existing || reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToUint8(VAPID_PUBLIC_KEY)});
+      });
+    }).then(function(sub){
+      if(!sub) return null;
+      return fetch(BRIDGE + "/subscribe", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({code:code, subscription:sub.toJSON ? sub.toJSON() : sub})});
+    }).then(function(res){
+      if(!res) return;
+      if(res.ok){
+        if(note) note.textContent = "Order alerts are on for this device.";
+        form.hidden = true;
+      } else {
+        if(note) note.textContent = "Code not accepted — check the code and try again.";
+      }
+    }).catch(function(){
+      if(note) note.textContent = "Couldn't reach the alert service — please try again.";
+    });
+  });
+})();
 </script>
 </body>
 </html>
