@@ -415,8 +415,9 @@
   @media (prefers-color-scheme: dark){.order-no{color:var(--gold-bright)}}
   .order-lines{text-align:left;margin-top:16px}
 
-  .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--burg-deep);color:#FFF6E3;border:1px solid var(--gold);padding:13px 22px;border-radius:999px;font-weight:800;font-size:.92rem;z-index:120;transition:transform .35s ease;box-shadow:0 16px 40px rgba(0,0,0,.35);max-width:92vw;text-align:center}
-  .toast.show{transform:translate(-50%,0)}
+  .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);opacity:0;visibility:hidden;pointer-events:none;background:var(--burg-deep);color:#FFF6E3;border:1px solid var(--gold);padding:13px 46px 13px 22px;border-radius:999px;font-weight:800;font-size:.92rem;z-index:120;transition:transform .35s ease,opacity .3s ease,visibility 0s linear .4s;box-shadow:0 16px 40px rgba(0,0,0,.35);max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .35s ease,opacity .3s ease,visibility 0s}
+  .toast .t-close{position:absolute;top:50%;right:7px;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid rgba(234,217,174,.55);background:transparent;color:#EAD9AE;font-size:.95rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;font-family:inherit}
 </style>
 </head>
 <body>
@@ -673,7 +674,7 @@
       <div class="pay-band reveal">
         <div>
           <h3>Easy, secure checkout — ordering is open</h3>
-          <p>Complete your order right here — name, delivery address and email — and your <b>secure payment link arrives by email</b>. Pay with <b>Square, PayPal, Apple Pay or any major card</b>. We never ask for card details on this page.</p>
+          <p>Add your coffees to the cart and tap <b>Pay securely</b> — you land straight on our secure checkout with your coffees and grinds already in place. Pay with <b>PayPal, Apple Pay, Square or any major card</b>. No account, no forms, no waiting for an email link.</p>
         </div>
         <div class="pay-chips" aria-label="Payment methods accepted">
           <span class="pay-chip">Square</span>
@@ -701,8 +702,8 @@
         <details><summary>How much is shipping?</summary><p>Shipping calculated at checkout by weight and destination — always paid by the customer. You see the exact cost at checkout before paying; it is never added into the coffee price and never promised away.</p></details>
         <details><summary>Which grind should I choose?</summary><p>Whole Bean if you grind at home — it keeps flavor longest. Coarse for French press and cold brew. Autodrip for standard drip machines and pour-over cones. Fine for espresso and for brewing in a cezve, Turkish style. See the Grind Guide above for the full match.</p></details>
         <details><summary>Are the decafs really full-flavored?</summary><p>Yes — both decafs are water processed, which removes the caffeine while keeping the coffee’s character: the Costa Rican Decaf keeps its low acidity and full body, and the Ethiopian Decaf keeps its rich, winey, well-balanced taste.</p></details>
-        <details><summary>How can I pay?</summary><p>Complete your order in the cart — name, delivery address and email — and your <b>secure payment link arrives by email</b>. Through that link you can pay with <b>Square, PayPal, Apple Pay or any major card</b> (Visa, Mastercard, American Express, Discover). We never collect card details on this page.</p></details>
-        <details><summary>How does ordering &amp; shipping work?</summary><p>Ordering is open. Add coffees to your cart, choose each bag’s grind and quantity, pick your delivery state and the cart shows your shipping right away — calculated from the total weight (1.4 lb per bag, packed) and the distance from Columbia, Maryland, at USPS Ground Advantage level, always paid by the customer; there is no free shipping. Complete the order to receive your order number, then watch your email for the secure payment link. Your coffee ships once payment is confirmed.</p></details>
+        <details><summary>How can I pay?</summary><p>Tap <b>Pay securely</b> in the cart and you go straight to our secure checkout — the same checkout as our shop site — with your coffees and grinds already in place. There you pay with <b>PayPal, Apple Pay, Square or any major card</b> (Visa, Mastercard, American Express, Discover). No account needed, and card details are only ever entered on that secure page.</p></details>
+        <details><summary>How does ordering &amp; shipping work?</summary><p>Ordering is open. Add coffees to your cart, choose each bag’s grind and quantity, pick your delivery state and the cart shows your shipping right away — calculated from the total weight (1.4 lb per bag, packed) and the distance from Columbia, Maryland, at USPS Ground Advantage level, always paid by the customer; there is no free shipping. Then tap Pay securely: you land on our secure checkout with everything already in place, add your delivery address there, pay — and your coffee ships once payment is confirmed.</p></details>
       </div>
     </div>
   </section>
@@ -759,7 +760,7 @@ var GRINDS = [
 {name:"Ground – Fine",short:"Espresso & cezve",best:"Espresso · moka pot · Turkish cezve",ratio:"Cezve: 1 heaped tsp per small cup",text:"Powder-fine, the way Turkish coffee has been ground for centuries. In a cezve it builds that famous foam; in an espresso machine it pulls a tight, intense shot. Try the Espresso Blend or Italian Roast here for full drama."}
 ];
 var FILTERS = [{"key":"all","label":"All Coffees"},{"key":"gift","label":"Gifts"},{"key":"flavored","label":"Flavored"},{"key":"origin","label":"Single Origin"},{"key":"csa","label":"Central & South America"},{"key":"africa","label":"Africa"},{"key":"indonesia","label":"Indonesia"},{"key":"islands","label":"Islands"},{"key":"blend","label":"Blends & Roasts"},{"key":"holiday","label":"Holiday"},{"key":"decaf","label":"Decaf"}];
-var state = {filter:"all", q:"", sort:"featured", list:{}, grindById:{}, amtById:{}, shipState:"", order:null};
+var state = {filter:"all", q:"", sort:"featured", list:{}, grindById:{}, amtById:{}, shipState:""};
 var $ = function(s){return document.querySelector(s)};
 
 function beanSVG(size,color){
@@ -947,10 +948,9 @@ function syncListUI(){
   $("#listCount").textContent = listCount();
   syncAppBadge();
   if(!drawerBuilt) return;
-  var dt=$("#drawerTitle"); if(dt && !state.order) dt.textContent = listCount() ? "My Cart · "+listCount()+" item"+(listCount()===1?"":"s") : "My Cart";
+  var dt=$("#drawerTitle"); if(dt) dt.textContent = listCount() ? "My Cart · "+listCount()+" item"+(listCount()===1?"":"s") : "My Cart";
   var body = $("#drawerBody");
   var ids = Object.keys(state.list);
-  if(state.order){ renderOrderConfirmation(); return; }
   if(!ids.length){
     body.innerHTML = '<div class="empty-cart"><span class="ec-ic">'+beanSVG(36,"#B98A2F")+'</span><h4>Your cart is empty</h4><p>No coffees yet. Browse the shelf, open a coffee for its full story and grinds, then add it here — you can change grind and quantity anytime before checkout.</p><button type="button" class="btn btn-solid" id="emptyShopBtn" style="justify-content:center;width:100%">Browse the 105 coffees</button></div>'
       +'<p style="font-size:.82rem;color:var(--muted);margin:6px 0 0">Shipping is calculated in the cart by total weight and delivery state — always paid by the customer. No free shipping, no surprises.</p>';
@@ -998,9 +998,24 @@ function syncListUI(){
   Array.prototype.forEach.call(body.querySelectorAll("[data-amtsel]"),function(s){s.addEventListener("change",function(){var id=s.getAttribute("data-amtsel"); state.list[id].amount=+s.value; state.amtById[id]=+s.value; syncListUI();})});
   renderCartFoot();
 }
+/* One system with the shop site: the cart hands its coffee lines (slug:qty:grind)
+   to the shop's secure checkout, which takes PayPal, Apple Pay, Square and cards.
+   Lines without a slug (gift card, sample flight) cannot ride along. */
+function shopCheckout(){
+  var lines = [], extra = false;
+  Object.keys(state.list).forEach(function(k){
+    var it = state.list[k];
+    var p = PRODUCTS.filter(function(x){return x.id===it.id})[0];
+    if(p && p.slug){ lines.push(p.slug+":"+it.qty+":"+encodeURIComponent(it.grind||"Whole Bean")); }
+    else { extra = true; }
+  });
+  if(!lines.length) return {url:"https://shop.coffeeturcaus.com/", carried:false, extra:extra};
+  return {url:"https://shop.coffeeturcaus.com/checkout?products="+lines.join(","), carried:true, extra:extra};
+}
 function renderCartFoot(){
   var body = $("#drawerBody");
   var t = cartTotals();
+  var co = shopCheckout();
   var subLabel, shipLabel;
   if(t.digitalOnly){ subLabel = 'Subtotal ('+t.items+' item'+(t.items===1?'':'s')+' · digital delivery)'; shipLabel = 'Shipping · delivered by email'; }
   else if(t.hasGift){ subLabel = 'Subtotal ('+t.units+' package'+(t.units===1?'':'s')+' · '+t.weight.toFixed(1)+' lb packed)'; shipLabel = 'Shipping'+(t.zone?' · '+t.zone.label.split("—")[0]:''); }
@@ -1013,106 +1028,16 @@ function renderCartFoot(){
     +'<select class="state-sel" id="shipStateSel" aria-label="Delivery state">'+stateOpts+'</select></label>'
     +'<div class="row"><span>'+shipLabel+'</span><b>'+(t.shipping===null?'Select state':money(t.shipping))+'</b></div>'
     +'<div class="row grand"><span>Total</span><b>'+(t.total===null?money(t.subtotal):money(t.total))+'</b></div></div>'
-    +'<p>Shipping is an estimate at USPS Ground Advantage level, by total weight (1.4 lb per bag, packed) and destination zone — <b>always paid by the customer</b>. There is no free shipping; the exact postage is confirmed with your payment link.</p>'
-    +'<form class="co-form" id="checkoutForm" novalidate>'
-    +'<div class="co-err" id="coErr"></div>'
-    +'<input id="coName" type="text" autocomplete="name" placeholder="Full name" aria-label="Full name" />'
-    +'<input id="coEmail" type="email" autocomplete="email" placeholder="Email — your payment link arrives here" aria-label="Email" />'
-    +'<input id="coStreet" type="text" autocomplete="street-address" placeholder="Street address" aria-label="Street address" />'
-    +'<div class="two"><input id="coCity" type="text" autocomplete="address-level2" placeholder="City" aria-label="City" /><input id="coZip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="ZIP" aria-label="ZIP code" /></div>'
-    +'<button class="btn btn-solid" type="submit" style="width:100%;justify-content:center">Complete my order</button>'
-    +'<p style="margin:2px 0 0">Complete your order and you’ll get an order number right away. Your <b>secure payment link</b> — Square, PayPal, Apple Pay or card — <b>arrives by email</b>; your coffee ships once payment is confirmed. No card details are ever collected on this page.</p>'
-    +'</form>'
+    +'<p>Shipping is an estimate at USPS Ground Advantage level, by total weight (1.4 lb per bag, packed) and destination zone — <b>always paid by the customer</b>. There is no free shipping; the exact postage is confirmed at checkout, before you pay.</p>'
+    +'<a class="btn btn-solid" id="payNowBtn" href="'+co.url+'" style="width:100%;justify-content:center;margin-top:14px">'+(co.carried?('Pay securely · '+money(t.total===null?t.subtotal:t.total)):'Continue to secure checkout')+'</a>'
+    +'<div class="pay-chips" style="margin:12px 0 0" aria-label="Payment methods accepted at checkout"><span class="pay-chip">PayPal</span><span class="pay-chip">Apple Pay</span><span class="pay-chip">Card</span><span class="pay-chip">Square</span></div>'
+    +(co.carried
+      ? '<p style="margin:10px 0 0">That’s the whole flow: <b>add to cart → pay → done.</b> This one button takes you straight to our secure checkout with your coffees and grinds already in place — no account, no forms here. You add your delivery address on that secure page and pay with PayPal, Apple Pay or any card.</p>'
+      : '<p style="margin:10px 0 0">Gift cards and the Sample Flight check out on our shop site — this button takes you straight there to finish in one tap, with PayPal, Apple Pay or any card. No account needed.</p>')
+    +(co.carried&&co.extra?'<p style="margin:8px 0 0">Your gift card / Sample Flight can’t ride along with this button — you can add it on the shop site in one tap; every coffee above is already packed into this checkout.</p>':'')
     +'<button type="button" class="btn btn-ghost" id="continueCheckout" style="width:100%;justify-content:center;margin-top:12px">← Continue shopping</button></div>');
   $("#shipStateSel").addEventListener("change",function(e){ state.shipState = e.target.value; syncListUI(); });
-  $("#checkoutForm").addEventListener("submit",placeOrder);
   var cbc=$("#continueCheckout"); if(cbc) cbc.addEventListener("click",continueShopping);
-}
-function placeOrder(e){
-  e.preventDefault();
-  var name = $("#coName").value.trim(), email = $("#coEmail").value.trim(),
-      street = $("#coStreet").value.trim(), city = $("#coCity").value.trim(), zip = $("#coZip").value.trim();
-  var err = $("#coErr");
-  function fail(msg){ err.textContent = msg; err.style.display = "block"; err.scrollIntoView({block:"nearest"}); }
-  var t = cartTotals();
-  if(t.shipping===null){ fail("Please choose your delivery state above so we can calculate shipping."); return; }
-  if(name.length<2){ fail("Please add your full name."); return; }
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ fail("Please add a valid email — your secure payment link is sent there."); return; }
-  if(street.length<4){ fail("Please add your street address."); return; }
-  if(city.length<2){ fail("Please add your city."); return; }
-  if(!/^\d{5}(-\d{4})?$/.test(zip)){ fail("Please add a valid 5-digit ZIP code."); return; }
-  err.style.display = "none";
-  var num = "CT-" + new Date().getFullYear() + "-" + String(Math.floor(1000 + Math.random()*9000));
-  var items = Object.keys(state.list).map(function(k){ var it=state.list[k]; var p=PRODUCTS.filter(function(x){return x.id===it.id})[0]; var up=unitPrice(p,it);
-    if(p.digital) return {name:p.name, grind:"", qty:it.qty, price:up, label:money(up)+" gift card · by email", copy:"Digital gift card "+money(up)+" — delivered by email"};
-    if(p.gift) return {name:p.name, grind:"", qty:it.qty, price:up, label:"tasting box · 6 sealed mini packs", copy:"Tasting box — six sealed mini packs"};
-    return {name:p.name, grind:it.grind, qty:it.qty, price:up, label:"1 lb, "+it.grind, copy:"1 lb (16 oz) sealed bag — "+it.grind}; });
-  state.order = {num:num, name:name, email:email, street:street, city:city, state:state.shipState, zip:zip, items:items, subtotal:t.subtotal, shipping:t.shipping, total:t.total, weight:t.weight, digitalOnly:t.digitalOnly};
-  state.list = {};
-  renderGrid();
-  renderOrderConfirmation();
-  notifyOrder(state.order);
-  playChaChing();
-  toast("Order "+num+" received ✦");
-}
-/* silent order alert: email the order summary to the shop inbox via FormSubmit AJAX.
-   Fire-and-forget — it never blocks or breaks the customer's order. */
-function notifyOrder(o){
-  try{
-    var lines = o.items.map(function(it){ return "• "+it.name+" — "+it.copy+" — × "+it.qty+" — "+money(it.price*it.qty); }).join("\n");
-    var payload = {
-      _subject: "🔔 CoffeeTurca Order " + o.num,
-      _template: "table",
-      "Order number": o.num,
-      "Items": lines,
-      "Subtotal": money(o.subtotal),
-      "Shipping": o.digitalOnly ? "Digital delivery — $0.00" : money(o.shipping),
-      "Total": money(o.total),
-      "Customer name": o.name,
-      "Delivery address": o.digitalOnly ? "Digital delivery by email" : (o.street + ", " + o.city + ", " + o.state + " " + o.zip),
-      "Customer email": o.email
-    };
-    fetch("https://formsubmit.co/ajax/ruhi.ates66@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)}).catch(function(){});
-    /* NOTE: the Railway bridge /order ping is intentionally NOT made from this page.
-       It would require the bridge's shared secret in public client code, where anyone
-       could extract it and forge order notifications. The bridge must be called through
-       a server-side route that holds the secret (see build report). */
-  }catch(e){}
-}
-function renderOrderConfirmation(){
-  if(!drawerBuilt) return;
-  var o = state.order; if(!o) return;
-  $("#listCount").textContent = 0;
-  syncAppBadge();
-  $("#drawerBody").innerHTML =
-    '<div class="order-ok">'
-    +'<span class="ok-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="#EAD9AE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
-    +'<div style="font-weight:800;letter-spacing:.12em;font-size:.78rem;color:var(--muted)">ORDER CONFIRMED</div>'
-    +'<div class="order-no">'+o.num+'</div>'
-    +'<p style="color:var(--ink2);margin:10px 0 0">Thank you, '+o.name.split(" ")[0]+'. Your order is in — here is your summary:</p>'
-    +'<div class="order-lines ship-rows">'
-    + o.items.map(function(it){return '<div class="row"><span>'+it.name+' — '+it.label+' × '+it.qty+'</span><b>'+money(it.price*it.qty)+'</b></div>'}).join("")
-    +'<div class="row"><span>'+(o.digitalOnly?'Subtotal':'Coffee subtotal')+'</span><b>'+money(o.subtotal)+'</b></div>'
-    + (o.digitalOnly
-      ? '<div class="row"><span>Delivery — by email (digital gift card)</span><b>'+money(o.shipping)+'</b></div>'
-      : '<div class="row"><span>Shipping to '+o.city+', '+o.state+' '+o.zip+' ('+o.weight.toFixed(1)+' lb)</span><b>'+money(o.shipping)+'</b></div>')
-    +'<div class="row grand"><span>Total</span><b>'+money(o.total)+'</b></div></div>'
-    +'<div class="order-lines ship-rows" style="margin-top:12px"><div class="row"><span>Deliver to</span><b style="white-space:normal;text-align:right">'+o.name+'<br/>'+o.street+'<br/>'+o.city+', '+o.state+' '+o.zip+'</b></div>'
-    +'<div class="row"><span>Receipt &amp; payment link</span><b>'+o.email+'</b></div></div>'
-    +'<p style="color:var(--ink2);text-align:left;margin:16px 0 0"><b>Next step — payment:</b> your secure payment link (Square · PayPal · Apple Pay · card) is on its way to <b>'+o.email+'</b>. Your coffee ships from Columbia, Maryland once payment is confirmed. Keep your order number <b>'+o.num+'</b> for any question about this order.</p>'
-    +'</div>'
-    +'<button class="btn btn-ghost" id="copyOrderBtn" type="button" style="width:100%;justify-content:center;margin:18px 0 10px">Copy order record</button>'
-    +'<button class="btn btn-solid" id="newOrderBtn" type="button" style="width:100%;justify-content:center">Continue shopping</button>';
-  $("#newOrderBtn").addEventListener("click",function(){ state.order=null; closeAll(); syncListUI(); });
-  $("#copyOrderBtn").addEventListener("click",function(){
-    var lines = ["CoffeeTurca Order "+o.num,"— — —"];
-    o.items.forEach(function(it){ lines.push("• "+it.name+" — "+it.copy+" — × "+it.qty+" — "+money(it.price*it.qty)); });
-    lines.push("— — —",(o.digitalOnly?"Subtotal: ":"Coffee subtotal: ")+money(o.subtotal), o.digitalOnly ? "Delivery: by email — no shipping charge" : "Shipping ("+o.city+", "+o.state+", "+o.weight.toFixed(1)+" lb): "+money(o.shipping),"TOTAL: "+money(o.total),"— — —","Customer: "+o.name,"Address: "+o.street+", "+o.city+", "+o.state+" "+o.zip,"Email: "+o.email);
-    var txt = lines.join("\n");
-    function done(){ toast("Order record copied ✦"); }
-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,function(){ toast("Copy not available here"); }); }
-    else { var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); done();}catch(e){ toast("Copy not available here"); } document.body.removeChild(ta); }
-  });
 }
 function openDrawer(){buildDrawer();syncListUI();$("#drawer").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden"}
 function closeAll(){$("#drawer").classList.remove("open");$("#modal").classList.remove("open");$("#overlay").classList.remove("open");document.body.style.overflow=""}
@@ -1249,7 +1174,8 @@ function renderGrindPanel(){
 }
 
 var toastTimer=null;
-function toast(msg, showCart){ var t=$("#toast"); t.innerHTML=""; t.appendChild(document.createTextNode(msg)); if(showCart){ var s=document.createElement("span"); s.className="t-action"; s.textContent="View Cart →"; t.appendChild(s); t.onclick=function(){ t.classList.remove("show"); openDrawer(); }; } else { t.onclick=null; } t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show")},3200); }
+function hideToast(){ var t=$("#toast"); if(t) t.classList.remove("show"); if(toastTimer){ clearTimeout(toastTimer); toastTimer=null; } }
+function toast(msg, showCart){ var t=$("#toast"); if(!t) return; t.innerHTML=""; t.appendChild(document.createTextNode(msg)); if(showCart){ var s=document.createElement("span"); s.className="t-action"; s.textContent="View Cart →"; t.appendChild(s); } var x=document.createElement("button"); x.type="button"; x.className="t-close"; x.setAttribute("aria-label","Dismiss notification"); x.textContent="✕"; x.addEventListener("click",function(ev){ ev.stopPropagation(); hideToast(); }); t.appendChild(x); t.onclick=function(){ hideToast(); if(showCart) openDrawer(); }; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(hideToast,4000); }
 
 renderPills(); renderGrid(); renderGrindTabs(); syncListUI();
 
