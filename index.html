@@ -145,10 +145,9 @@
   @media (max-width:520px){.fb1{left:8px;bottom:16px}.fb2{right:8px;top:12px}}
   /* ---------- marquee ---------- */
   .marquee{background:var(--burg-deep);color:var(--gold-soft);overflow:hidden;padding:13px 0;border-block:1px solid rgba(212,169,78,.35)}
-  .marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 36s linear infinite}
+  .marquee-track{display:flex;flex-wrap:wrap;justify-content:center;gap:0}
   .marquee span{font-family:"Playfair Display",serif;font-size:1rem;letter-spacing:.12em;padding:0 22px;white-space:nowrap}
   .marquee i{color:var(--gold-bright);font-style:normal}
-  @keyframes scrollx{to{transform:translateX(-50%)}}
   /* ---------- sections ---------- */
   section{padding:64px 0}
   .sec-head{max-width:46rem}
@@ -308,7 +307,7 @@
   /* ---------- modal & drawer ---------- */
   .overlay{position:fixed;inset:0;background:rgba(24,5,12,.62);backdrop-filter:blur(4px);z-index:90;display:none}
   .overlay.open{display:block}
-  .modal{position:fixed;inset:auto 0 0 0;z-index:95;background:var(--surface);border-radius:26px 26px 0 0;max-height:92vh;overflow:auto;display:none;box-shadow:0 -20px 60px rgba(0,0,0,.4)}
+  .modal{position:fixed;inset:auto 0 0 0;z-index:95;background:var(--surface);border-radius:26px 26px 0 0;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:none;box-shadow:0 -20px 60px rgba(0,0,0,.4)}
   @media (min-width:760px){.modal{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 40px));border-radius:26px;max-height:88vh}}
   .modal.open{display:block}
   .modal-in{padding:28px}
@@ -331,15 +330,22 @@
   @media (prefers-color-scheme: dark){.modal-price{color:var(--gold-bright)}}
   .modal-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
   .x-btn{margin-left:auto;background:var(--surface2);border:1px solid var(--line);width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--ink);flex:none}
-  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);background:var(--surface);z-index:96;transform:translateX(105%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s;box-shadow:-20px 0 60px rgba(0,0,0,.35);display:flex;flex-direction:column}
-  .drawer.open{transform:none;visibility:visible;transition:transform .3s ease,visibility 0s}
-  .drawer-head{padding:22px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:12px}
+  .drawer{position:fixed;inset:0;width:100%;background:var(--surface);z-index:96;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility 0s linear .18s;display:flex;flex-direction:column}
+  .drawer.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .18s ease,visibility 0s}
+  @media (min-width:760px){.drawer{left:auto;width:min(600px,100vw);box-shadow:-20px 0 60px rgba(0,0,0,.35)}}
+  .drawer-head{padding:18px 22px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:12px;flex:none}
   .drawer-head h3{margin:0;font-size:1.4rem}
-  .drawer-body{padding:18px 22px;overflow:auto;flex:1}
-  .d-item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line-soft);align-items:flex-start}
+  .drawer-continue{padding:10px 22px 12px;border-bottom:1px solid var(--line-soft);flex:none}
+  .drawer-continue .btn{width:100%;justify-content:center}
+  .drawer-body{padding:20px 22px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1 1 auto;min-height:0}
+  .co-block{margin-top:4px}
+  .co-block p{font-size:.82rem;color:var(--muted);line-height:1.5}
+  .d-item{display:flex;gap:16px;padding:16px;margin-bottom:14px;background:var(--surface2);border:1px solid var(--line-soft);border-radius:16px;box-shadow:var(--card-shadow);align-items:flex-start}
   .d-item b{display:block;line-height:1.25}
   .d-item span{font-size:.82rem;color:var(--muted);font-weight:600}
-  .d-item .dp{margin-left:auto;font-family:"Playfair Display",serif;font-weight:800;color:var(--burg);white-space:nowrap}
+  .d-item .d-name{display:block;font-family:"Playfair Display",serif;font-size:1.18rem;font-weight:800;color:var(--ink);line-height:1.2}
+  .d-item .d-sub{display:block;font-size:.92rem;color:var(--ink2);font-weight:700;margin-top:3px;line-height:1.4}
+  .d-item .dp{margin-left:auto;font-family:"Playfair Display",serif;font-weight:800;font-size:1.22rem;color:var(--burg);white-space:nowrap}
   @media (prefers-color-scheme: dark){.d-item .dp{color:var(--gold-bright)}}
   .d-rm{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.05rem;padding:6px;min-height:36px;min-width:36px}
   .qty-ctl{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:999px;padding:3px;margin-top:8px;background:var(--surface)}
@@ -358,15 +364,15 @@
   .card-incart-row{display:flex;align-items:center;gap:8px}
   .btn-viewcart{flex:1;background:var(--gold-bright);border:1.5px solid var(--gold-bright);color:#3D0A18;border-radius:999px;font-weight:800;font-family:inherit;cursor:pointer;padding:11px 8px;font-size:.86rem;min-height:46px;white-space:nowrap}
   /* drawer item upgrades */
-  .d-thumb{width:58px;height:72px;flex:none;border-radius:10px;overflow:hidden;border:1px solid var(--line-soft);background:var(--surface2)}
+  .d-thumb{width:92px;height:114px;flex:none;border-radius:12px;overflow:hidden;border:1px solid var(--line-soft);background:var(--surface)}
   .d-thumb img{width:100%;height:100%;object-fit:cover}
-  .d-meta{font-size:.78rem;color:var(--muted);font-weight:700;line-height:1.45;margin-top:2px}
-  .d-meta b{color:var(--ink2)}
-  .d-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
-  .d-link{background:none;border:0;color:var(--burg);font-weight:800;font-size:.8rem;cursor:pointer;padding:6px 2px;min-height:32px;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+  .d-meta{font-size:.86rem;color:var(--ink2);font-weight:700;line-height:1.5;margin-top:4px}
+  .d-meta b{color:var(--ink)}
+  .d-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .d-link{background:none;border:0;color:var(--burg);font-weight:800;font-size:.85rem;cursor:pointer;padding:10px 8px;min-height:44px;font-family:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center}
   @media (prefers-color-scheme: dark){.d-link{color:var(--gold-bright)}}
-  .d-remove{background:none;border:0;color:#9B2C2C;font-weight:800;font-size:.8rem;cursor:pointer;padding:6px 2px;min-height:32px;font-family:inherit}
-  @media (prefers-color-scheme: dark){.d-remove{color:#F0A3A3}}
+  .d-remove{background:transparent;border:1.5px solid rgba(155,44,44,.5);border-radius:999px;color:#9B2C2C;font-weight:800;font-size:.85rem;cursor:pointer;padding:10px 18px;min-height:44px;font-family:inherit}
+  @media (prefers-color-scheme: dark){.d-remove{color:#F0A3A3;border-color:rgba(240,163,163,.55)}}
   .cart-summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
   .cart-chip{background:var(--surface2);border:1px solid var(--line-soft);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;color:var(--ink2)}
   .cart-chip b{color:var(--burg)} @media (prefers-color-scheme: dark){.cart-chip b{color:var(--gold-bright)}}
@@ -386,6 +392,9 @@
   .modal-incart{background:var(--surface2);border:1px solid var(--line-soft);border-radius:14px;padding:11px 14px;font-size:.88rem;color:var(--ink2);margin-top:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
   .modal-incart b{color:var(--burg)} @media (prefers-color-scheme: dark){.modal-incart b{color:var(--gold-bright)}}
   .grind-sel{margin-top:7px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:3px 8px 3px 12px;font:inherit;font-size:.8rem;font-weight:700;color:var(--ink);min-height:36px;cursor:pointer;max-width:190px}
+  .drawer .qty-ctl button{width:44px;height:44px;min-height:44px;font-size:1.15rem}
+  .drawer .qty-ctl b{min-width:32px;font-size:1rem}
+  .drawer .grind-sel{min-height:44px;font-size:.88rem;max-width:250px;padding:6px 10px 6px 14px}
   .ship-rows{border-top:1px solid var(--line-soft);padding-top:12px;display:grid;gap:7px;font-size:.92rem}
   .ship-rows .row{display:flex;justify-content:space-between;gap:12px}
   .ship-rows .row span{color:var(--ink2)}
@@ -405,28 +414,12 @@
   .order-no{font-family:"Playfair Display",serif;font-size:1.7rem;font-weight:800;color:var(--burg);letter-spacing:.04em}
   @media (prefers-color-scheme: dark){.order-no{color:var(--gold-bright)}}
   .order-lines{text-align:left;margin-top:16px}
-  .drawer-foot{padding:20px 22px;border-top:1px solid var(--line-soft)}
-  .drawer-foot .tot{display:flex;justify-content:space-between;font-weight:800;margin-bottom:6px}
-  .drawer-foot .tot b{font-family:"Playfair Display",serif;font-size:1.35rem;color:var(--burg)}
-  @media (prefers-color-scheme: dark){.drawer-foot .tot b{color:var(--gold-bright)}}
-  .drawer-foot p{font-size:.8rem;color:var(--muted);margin:0 0 14px}
+
   .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--burg-deep);color:#FFF6E3;border:1px solid var(--gold);padding:13px 22px;border-radius:999px;font-weight:800;font-size:.92rem;z-index:120;transition:transform .35s ease;box-shadow:0 16px 40px rgba(0,0,0,.35);max-width:92vw;text-align:center}
   .toast.show{transform:translate(-50%,0)}
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
-  /* ---------- bean rain — watermark-soft, until the shelf ---------- */
-  #beanRain{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden;transition:opacity .9s ease}
-  #beanRain.off{opacity:0}
-  .rain-bean{position:absolute;top:-46px;will-change:transform;animation:beanfall linear forwards}
-  .rain-bean svg{display:block;animation:beansway ease-in-out infinite alternate}
-  @keyframes beanfall{to{transform:translateY(112vh) rotate(var(--spin,220deg))}}
-  @keyframes beansway{from{transform:translateX(-9px) rotate(-14deg)}to{transform:translateX(9px) rotate(14deg)}}
 </style>
 </head>
 <body>
-
-<div id="beanRain" aria-hidden="true"></div>
 
 <header class="top">
   <div class="wrap top-in">
@@ -496,7 +489,7 @@
     </div>
   </div>
 
-  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"><span>COLOMBIA <i>✦</i></span><span>ETHIOPIA <i>✦</i></span><span>SUMATRA <i>✦</i></span><span>BRAZIL <i>✦</i></span><span>COSTA RICA <i>✦</i></span><span>HAZELNUT CREAM <i>✦</i></span><span>ITALIAN ROAST <i>✦</i></span><span>WATER-PROCESSED DECAF <i>✦</i></span><span>SMALL-BATCH · COLUMBIA, MARYLAND <i>✦</i></span><span>COLOMBIA <i>✦</i></span><span>ETHIOPIA <i>✦</i></span><span>SUMATRA <i>✦</i></span><span>BRAZIL <i>✦</i></span><span>COSTA RICA <i>✦</i></span><span>HAZELNUT CREAM <i>✦</i></span><span>ITALIAN ROAST <i>✦</i></span><span>WATER-PROCESSED DECAF <i>✦</i></span><span>SMALL-BATCH · COLUMBIA, MARYLAND <i>✦</i></span></div></div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"><span>COLOMBIA <i>✦</i></span><span>ETHIOPIA <i>✦</i></span><span>SUMATRA <i>✦</i></span><span>BRAZIL <i>✦</i></span><span>COSTA RICA <i>✦</i></span><span>HAZELNUT CREAM <i>✦</i></span><span>ITALIAN ROAST <i>✦</i></span><span>WATER-PROCESSED DECAF <i>✦</i></span><span>SMALL-BATCH · COLUMBIA, MARYLAND <i>✦</i></span></div></div>
 
   <!-- SHOP -->
   <section id="shop">
@@ -772,9 +765,6 @@ var $ = function(s){return document.querySelector(s)};
 function beanSVG(size,color){
   return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="7" ry="9.5" stroke="'+color+'" stroke-width="1.5"/><path d="M12 3.5c-2.8 3-2.8 6 0 8.5s2.8 5.5 0 8.5" stroke="'+color+'" stroke-width="1.5" stroke-linecap="round"/></svg>';
 }
-function beanFilledSVG(size,fill,crease){
-  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="7.2" ry="9.6" fill="'+fill+'"/><path d="M12 3.6c-2.9 3-2.9 6 0 8.4s2.9 5.4 0 8.4" stroke="'+crease+'" stroke-width="1.7" stroke-linecap="round" fill="none"/></svg>';
-}
 function money(n){return "$"+n.toFixed(2)}
 function listCount(){return Object.keys(state.list).reduce(function(a,k){return a+state.list[k].qty},0)}
 
@@ -948,9 +938,10 @@ function buildDrawer(){
   drawerBuilt = true;
   $("#drawer").innerHTML =
     '<div class="drawer-head"><h3 id="drawerTitle">My Cart</h3><button class="x-btn" id="closeDrawer" type="button" aria-label="Close cart">✕</button></div>'
-    +'<div class="drawer-body" id="drawerBody"></div>'
-    +'<div class="drawer-foot" id="drawerFoot"></div>';
+    +'<div class="drawer-continue"><button type="button" class="btn btn-ghost" id="continueTop">← Continue shopping</button></div>'
+    +'<div class="drawer-body" id="drawerBody"></div>';
   $("#closeDrawer").addEventListener("click",closeAll);
+  $("#continueTop").addEventListener("click",continueShopping);
 }
 function syncListUI(){
   $("#listCount").textContent = listCount();
@@ -958,13 +949,12 @@ function syncListUI(){
   if(!drawerBuilt) return;
   var dt=$("#drawerTitle"); if(dt && !state.order) dt.textContent = listCount() ? "My Cart · "+listCount()+" item"+(listCount()===1?"":"s") : "My Cart";
   var body = $("#drawerBody");
-  var foot = $("#drawerFoot");
   var ids = Object.keys(state.list);
   if(state.order){ renderOrderConfirmation(); return; }
   if(!ids.length){
-    body.innerHTML = '<div class="empty-cart"><span class="ec-ic">'+beanSVG(36,"#B98A2F")+'</span><h4>Your cart is empty</h4><p>No coffees yet. Browse the shelf, open a coffee for its full story and grinds, then add it here — you can change grind and quantity anytime before checkout.</p><button type="button" class="btn btn-solid" id="emptyShopBtn" style="justify-content:center;width:100%">Browse the 105 coffees</button></div>';
-    foot.innerHTML = '<p style="margin:0">Shipping is calculated in the cart by total weight and delivery state — always paid by the customer. No free shipping, no surprises.</p>';
-    var eb=$("#emptyShopBtn"); if(eb) eb.addEventListener("click",function(){ closeAll(); var s=document.getElementById("shop"); if(s) s.scrollIntoView({behavior:"smooth"}); });
+    body.innerHTML = '<div class="empty-cart"><span class="ec-ic">'+beanSVG(36,"#B98A2F")+'</span><h4>Your cart is empty</h4><p>No coffees yet. Browse the shelf, open a coffee for its full story and grinds, then add it here — you can change grind and quantity anytime before checkout.</p><button type="button" class="btn btn-solid" id="emptyShopBtn" style="justify-content:center;width:100%">Browse the 105 coffees</button></div>'
+      +'<p style="font-size:.82rem;color:var(--muted);margin:6px 0 0">Shipping is calculated in the cart by total weight and delivery state — always paid by the customer. No free shipping, no surprises.</p>';
+    var eb=$("#emptyShopBtn"); if(eb) eb.addEventListener("click",continueShopping);
     return;
   }
   var t0 = cartTotals();
@@ -989,14 +979,16 @@ function syncListUI(){
       meta = money(p.price)+' each × '+it.qty+' = '+money(up*it.qty)+' · '+(it.qty*1.4).toFixed(1)+' lb packed';
       ctl = '<select class="grind-sel" data-grindsel="'+p.id+'" aria-label="Grind for '+p.name+'">'+GRINDS.map(function(gr){return '<option value="'+gr.name+'"'+(gr.name===it.grind?" selected":"")+'>'+gr.name+'</option>'}).join("")+'</select>';
     }
-    return '<div class="d-item"><span class="d-thumb"><img src="'+p.img+'" alt="" loading="lazy" /></span><div style="flex:1;min-width:0"><b>'+p.name+'</b><span>'+sub+'</span><div class="d-meta">'+meta+'</div>'
+    return '<div class="d-item"><span class="d-thumb"><img src="'+p.img+'" alt="" loading="lazy" /></span><div style="flex:1;min-width:0"><span class="d-name">'+p.name+'</span><span class="d-sub">'+sub+'</span><div class="d-meta">'+meta+'</div>'
       + ctl
       +'<div class="d-actions"><span class="qty-ctl"><button type="button" data-dec="'+p.id+'" aria-label="One less '+p.name+'">−</button><b>'+it.qty+'</b><button type="button" data-inc="'+p.id+'" aria-label="One more '+p.name+'">+</button></span>'
       +(it.qty>=20?'<span style="font-size:.74rem;color:var(--muted);font-weight:700">Max 20</span>':'')
       +'<button type="button" class="d-link" data-detailopen="'+p.id+'">Details</button>'
       +'<button type="button" class="d-remove" data-rm="'+p.id+'" aria-label="Remove '+p.name+'">Remove</button></div></div>'
       +'<span class="dp">'+money(up*it.qty)+'</span></div>';
-  }).join("") + '<button type="button" class="clear-cart" id="clearCartBtn">Clear cart</button>';
+  }).join("") + '<button type="button" class="clear-cart" id="clearCartBtn">Clear cart</button>'
+    + '<button type="button" class="btn btn-ghost" id="continueBottom" style="width:100%;justify-content:center;margin-top:10px">← Continue shopping</button>';
+  var cb0=$("#continueBottom"); if(cb0) cb0.addEventListener("click",continueShopping);
   Array.prototype.forEach.call(body.querySelectorAll("[data-rm]"),function(b){b.addEventListener("click",function(){removeFromCart(+b.getAttribute("data-rm"));})});
   Array.prototype.forEach.call(body.querySelectorAll("[data-detailopen]"),function(b){b.addEventListener("click",function(){var id=+b.getAttribute("data-detailopen"); closeAll(); openModal(id);})});
   var cc=$("#clearCartBtn"); if(cc) cc.addEventListener("click",function(){ if(cc.classList.contains("confirm")){ state.list={}; toast("Cart cleared"); syncListUI(); renderGrid(); } else { cc.classList.add("confirm"); cc.textContent="Tap again to remove all items"; setTimeout(function(){ if(cc.isConnected){ cc.classList.remove("confirm"); cc.textContent="Clear cart"; } },3000); } });
@@ -1007,15 +999,15 @@ function syncListUI(){
   renderCartFoot();
 }
 function renderCartFoot(){
-  var foot = $("#drawerFoot");
+  var body = $("#drawerBody");
   var t = cartTotals();
   var subLabel, shipLabel;
   if(t.digitalOnly){ subLabel = 'Subtotal ('+t.items+' item'+(t.items===1?'':'s')+' · digital delivery)'; shipLabel = 'Shipping · delivered by email'; }
   else if(t.hasGift){ subLabel = 'Subtotal ('+t.units+' package'+(t.units===1?'':'s')+' · '+t.weight.toFixed(1)+' lb packed)'; shipLabel = 'Shipping'+(t.zone?' · '+t.zone.label.split("—")[0]:''); }
   else { subLabel = 'Coffee subtotal ('+t.bags+' bag'+(t.bags===1?'':'s')+' · '+t.weight.toFixed(1)+' lb packed)'; shipLabel = 'Shipping'+(t.zone?' · '+t.zone.label.split("—")[0]:''); }
   var stateOpts = '<option value="">Select delivery state…</option>' + US_STATES.map(function(s){return '<option value="'+s[0]+'"'+(s[0]===state.shipState?" selected":"")+'>'+s[1]+' ('+s[0]+')</option>'}).join("");
-  foot.innerHTML =
-    '<div class="ship-rows">'
+  body.insertAdjacentHTML("beforeend",
+    '<div class="co-block"><div class="ship-rows">'
     +'<div class="row"><span>'+subLabel+'</span><b>'+money(t.subtotal)+'</b></div>'
     +'<label style="font-size:.84rem;font-weight:800;color:var(--ink2)">Delivery state — shipping from Columbia, MD'
     +'<select class="state-sel" id="shipStateSel" aria-label="Delivery state">'+stateOpts+'</select></label>'
@@ -1030,9 +1022,11 @@ function renderCartFoot(){
     +'<div class="two"><input id="coCity" type="text" autocomplete="address-level2" placeholder="City" aria-label="City" /><input id="coZip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="ZIP" aria-label="ZIP code" /></div>'
     +'<button class="btn btn-solid" type="submit" style="width:100%;justify-content:center">Complete my order</button>'
     +'<p style="margin:2px 0 0">Complete your order and you’ll get an order number right away. Your <b>secure payment link</b> — Square, PayPal, Apple Pay or card — <b>arrives by email</b>; your coffee ships once payment is confirmed. No card details are ever collected on this page.</p>'
-    +'</form>';
+    +'</form>'
+    +'<button type="button" class="btn btn-ghost" id="continueCheckout" style="width:100%;justify-content:center;margin-top:12px">← Continue shopping</button></div>');
   $("#shipStateSel").addEventListener("change",function(e){ state.shipState = e.target.value; syncListUI(); });
   $("#checkoutForm").addEventListener("submit",placeOrder);
+  var cbc=$("#continueCheckout"); if(cbc) cbc.addEventListener("click",continueShopping);
 }
 function placeOrder(e){
   e.preventDefault();
@@ -1106,8 +1100,8 @@ function renderOrderConfirmation(){
     +'<div class="order-lines ship-rows" style="margin-top:12px"><div class="row"><span>Deliver to</span><b style="white-space:normal;text-align:right">'+o.name+'<br/>'+o.street+'<br/>'+o.city+', '+o.state+' '+o.zip+'</b></div>'
     +'<div class="row"><span>Receipt &amp; payment link</span><b>'+o.email+'</b></div></div>'
     +'<p style="color:var(--ink2);text-align:left;margin:16px 0 0"><b>Next step — payment:</b> your secure payment link (Square · PayPal · Apple Pay · card) is on its way to <b>'+o.email+'</b>. Your coffee ships from Columbia, Maryland once payment is confirmed. Keep your order number <b>'+o.num+'</b> for any question about this order.</p>'
-    +'</div>';
-  $("#drawerFoot").innerHTML = '<button class="btn btn-ghost" id="copyOrderBtn" type="button" style="width:100%;justify-content:center;margin-bottom:10px">Copy order record</button>'
+    +'</div>'
+    +'<button class="btn btn-ghost" id="copyOrderBtn" type="button" style="width:100%;justify-content:center;margin:18px 0 10px">Copy order record</button>'
     +'<button class="btn btn-solid" id="newOrderBtn" type="button" style="width:100%;justify-content:center">Continue shopping</button>';
   $("#newOrderBtn").addEventListener("click",function(){ state.order=null; closeAll(); syncListUI(); });
   $("#copyOrderBtn").addEventListener("click",function(){
@@ -1120,8 +1114,9 @@ function renderOrderConfirmation(){
     else { var ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); done();}catch(e){ toast("Copy not available here"); } document.body.removeChild(ta); }
   });
 }
-function openDrawer(){buildDrawer();syncListUI();$("#drawer").classList.add("open");$("#overlay").classList.add("open")}
-function closeAll(){$("#drawer").classList.remove("open");$("#modal").classList.remove("open");$("#overlay").classList.remove("open")}
+function openDrawer(){buildDrawer();syncListUI();$("#drawer").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden"}
+function closeAll(){$("#drawer").classList.remove("open");$("#modal").classList.remove("open");$("#overlay").classList.remove("open");document.body.style.overflow=""}
+function continueShopping(){ closeAll(); var s=document.getElementById("shop"); if(s) s.scrollIntoView(); }
 $("#openList").addEventListener("click",openDrawer);
 $("#overlay").addEventListener("click",closeAll);
 
@@ -1171,7 +1166,7 @@ function openModal(id){
     +'<div class="modal-qty-row"><span class="m-label">QUANTITY</span><span class="qty-ctl lg"><button type="button" id="modalQtyDec" aria-label="One less">−</button><b id="modalQtyVal">1</b><button type="button" id="modalQtyInc" aria-label="One more">+</button></span><span style="font-size:.82rem;color:var(--muted);font-weight:700" id="modalQtyHint"></span></div>'
     +(state.list[id]?'<div class="modal-incart"><span>✓ <b>'+state.list[id].qty+' already in your cart</b>'+(p.gift?'':' · '+(state.list[id].grind||"Whole Bean"))+' · '+money(unitPrice(p,state.list[id])*state.list[id].qty)+'</span><button type="button" class="d-remove" id="modalRemove">Remove from cart</button></div>':"")
     +'<div class="modal-actions"><button type="button" class="btn btn-solid" id="modalAdd" style="flex:1;justify-content:center">Add to Cart</button>'+(state.list[id]?'<button type="button" class="btn btn-ghost" id="modalViewCart" style="flex:1;justify-content:center">View Cart →</button>':"")+'</div>';
-  $("#modal").classList.add("open"); $("#overlay").classList.add("open");
+  $("#modal").classList.add("open"); $("#overlay").classList.add("open"); document.body.style.overflow="hidden";
   $("#closeModal").addEventListener("click",closeAll);
   function updateWhatYouGet(gname){
     var inside = gname==="Whole Bean" ? "whole, unground coffee beans" : "coffee, ground ("+gname.replace("Ground – ","").toLowerCase()+")";
@@ -1253,48 +1248,8 @@ function renderGrindPanel(){
     +'<span class="grind-meta"><span>BEST FOR</span><b>'+g.best+'</b><span style="display:block;margin-top:10px">GUIDE</span><b>'+g.ratio+'</b></span>';
 }
 
-/* reveal on scroll */
-var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.08}) : null;
-Array.prototype.forEach.call(document.querySelectorAll(".reveal"),function(el){ if(io) io.observe(el); else el.classList.add("in"); });
-
 var toastTimer=null;
 function toast(msg, showCart){ var t=$("#toast"); t.innerHTML=""; t.appendChild(document.createTextNode(msg)); if(showCart){ var s=document.createElement("span"); s.className="t-action"; s.textContent="View Cart →"; t.appendChild(s); t.onclick=function(){ t.classList.remove("show"); openDrawer(); }; } else { t.onclick=null; } t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("show")},3200); }
-
-/* falling coffee beans — a watermark-soft rain that lasts until you reach the shelf */
-(function(){
-  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var layer = document.getElementById("beanRain");
-  var shop = document.getElementById("shop");
-  if(!layer || !shop) return;
-  var colors = ["#2E0D04","#3A1408","#241006","#46200D"];
-  var raining = true, ticking = false;
-  function spawn(){
-    if(!raining || document.hidden) return;
-    if(layer.childElementCount >= 14) return;
-    var size = Math.round(18 + Math.random()*19);
-    var b = document.createElement("span");
-    b.className = "rain-bean";
-    b.style.left = (Math.random()*97) + "vw";
-    b.style.opacity = (0.55 + Math.random()*0.30).toFixed(2);
-    b.style.setProperty("--spin", Math.round(140 + Math.random()*260) + "deg");
-    b.style.animationDuration = (6.5 + Math.random()*4.5) + "s";
-    b.innerHTML = beanFilledSVG(size, colors[Math.floor(Math.random()*colors.length)], "#C89B6A");
-    if(b.firstChild) b.firstChild.style.animationDuration = (1.6 + Math.random()*1.6) + "s";
-    b.addEventListener("animationend", function(e){ if(e.animationName==="beanfall" && b.parentNode) b.parentNode.removeChild(b); });
-    layer.appendChild(b);
-  }
-  function check(){
-    ticking = false;
-    var reached = shop.getBoundingClientRect().top <= window.innerHeight * 0.55;
-    raining = !reached;
-    layer.classList.toggle("off", reached);
-  }
-  window.addEventListener("scroll", function(){ if(!ticking){ ticking = true; requestAnimationFrame(check); } }, {passive:true});
-  window.addEventListener("resize", check);
-  check();
-  for(var i=0;i<6;i++) setTimeout(spawn, i*260);
-  setInterval(spawn, 620);
-})();
 
 renderPills(); renderGrid(); renderGrindTabs(); syncListUI();
 
