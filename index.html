@@ -145,9 +145,11 @@
   @media (max-width:520px){.fb1{left:8px;bottom:16px}.fb2{right:8px;top:12px}}
   /* ---------- marquee ---------- */
   .marquee{background:var(--burg-deep);color:var(--gold-soft);overflow:hidden;padding:13px 0;border-block:1px solid rgba(212,169,78,.35)}
-  .marquee-track{display:flex;flex-wrap:wrap;justify-content:center;gap:0}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 36s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
   .marquee span{font-family:"Playfair Display",serif;font-size:1rem;letter-spacing:.12em;padding:0 22px;white-space:nowrap}
   .marquee i{color:var(--gold-bright);font-style:normal}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
   /* ---------- sections ---------- */
   section{padding:64px 0}
   .sec-head{max-width:46rem}
@@ -490,7 +492,7 @@
     </div>
   </div>
 
-  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"><span>COLOMBIA <i>✦</i></span><span>ETHIOPIA <i>✦</i></span><span>SUMATRA <i>✦</i></span><span>BRAZIL <i>✦</i></span><span>COSTA RICA <i>✦</i></span><span>HAZELNUT CREAM <i>✦</i></span><span>ITALIAN ROAST <i>✦</i></span><span>WATER-PROCESSED DECAF <i>✦</i></span><span>SMALL-BATCH · COLUMBIA, MARYLAND <i>✦</i></span></div></div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"><span>COLOMBIA <i>✦</i></span><span>ETHIOPIA <i>✦</i></span><span>SUMATRA <i>✦</i></span><span>BRAZIL <i>✦</i></span><span>COSTA RICA <i>✦</i></span><span>HAZELNUT CREAM <i>✦</i></span><span>ITALIAN ROAST <i>✦</i></span><span>WATER-PROCESSED DECAF <i>✦</i></span><span>SMALL-BATCH · COLUMBIA, MARYLAND <i>✦</i></span><span>COLOMBIA <i>✦</i></span><span>ETHIOPIA <i>✦</i></span><span>SUMATRA <i>✦</i></span><span>BRAZIL <i>✦</i></span><span>COSTA RICA <i>✦</i></span><span>HAZELNUT CREAM <i>✦</i></span><span>ITALIAN ROAST <i>✦</i></span><span>WATER-PROCESSED DECAF <i>✦</i></span><span>SMALL-BATCH · COLUMBIA, MARYLAND <i>✦</i></span></div></div>
 
   <!-- SHOP -->
   <section id="shop">
