@@ -216,6 +216,9 @@
   @media (prefers-color-scheme: dark){.price{color:var(--gold-bright)}}
   .price-per{font-size:.8rem;color:var(--muted);font-weight:700}
   .card-ship{font-size:.76rem;color:var(--muted);margin-top:9px;font-weight:600}
+  .card-grindrow{display:flex;align-items:center;gap:9px;margin-top:12px}
+  .card-grind-label{font-size:.68rem;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;flex:none}
+  .card-grind-sel{margin-top:0;flex:1;max-width:none;min-height:42px;font-size:.85rem}
   .card-actions{display:flex;gap:9px;padding:16px 22px 20px}
   .btn-detail{flex:1;background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;font-weight:800;font-family:inherit;cursor:pointer;padding:11px 10px;font-size:.9rem;min-height:46px}
   .btn-detail:hover{border-color:var(--gold)}
@@ -833,14 +836,38 @@ function renderGrid(){
     var grindNote = "";
     if(inList && !p.gift) grindNote = line0.grind || "Whole Bean";
     if(inList && p.digital) grindNote = money(up)+" card";
+    /* Card grind selector (coffee cards only): the grind chosen on the card
+       drives the card's Add button and its in-cart steppers, so a customer
+       who wants ground coffee never has to open the dialog to find it.
+       state.grindById is the same slot the dialog reads, so the two stay
+       in step. Gift cards / Sample Flight have no grind — no selector. */
+    var selGrind = p.gift ? "" : (state.grindById[p.id] || "Whole Bean");
+    var selLine = p.gift ? null : (state.list[lineKey(p.id, selGrind)] || null);
+    var grindHtml = "";
+    if(!p.gift){
+      grindHtml = '<div class="card-grindrow"><span class="card-grind-label">Grind</span>'
+        +'<select class="grind-sel card-grind-sel" data-cardgrind="'+p.id+'" aria-label="Grind for '+p.name+'">'
+        + GRINDS.map(function(gr){return '<option value="'+gr.name+'"'+(gr.name===selGrind?" selected":"")+'>'+gr.name+'</option>'}).join("")
+        +'</select></div>';
+    }
     var actions;
     if(!inList){
       actions = '<div class="card-actions"><button type="button" class="btn-detail" data-detail="'+p.id+'">'+detailLabel+'</button>'
         +'<button type="button" class="btn-add" data-add="'+p.id+'">Add to Cart</button></div>';
-    } else {
+    } else if(!p.gift && !selLine){
+      /* other grind(s) of this coffee are in the cart, the selected one is
+         not: summarise what is in, and let Add put the selected grind in */
       actions = '<div class="card-actions" style="align-items:flex-start"><button type="button" class="btn-detail" data-detail="'+p.id+'">'+detailLabel+'</button>'
         +'<div class="card-incart"><span class="in-cart-note">✓ In cart · '+money(pTotal)+(grindNote?' · '+grindNote:'')+'</span>'
-        +'<div class="card-incart-row"><span class="qty-ctl"><button type="button" data-carddec="'+p.id+'" aria-label="One less '+p.name+'">−</button><b>'+qty+'</b><button type="button" data-cardinc="'+p.id+'" aria-label="One more '+p.name+'">+</button></span>'
+        +'<div class="card-incart-row"><button type="button" class="btn-add" style="flex:1;padding:8px 10px;min-height:42px" data-add="'+p.id+'">Add to Cart</button>'
+        +'<button type="button" class="btn-viewcart" data-viewcart="1">View Cart</button></div></div></div>';
+    } else {
+      var noteQty = (!p.gift && selLine) ? selLine.qty : qty;
+      var noteTotal = (!p.gift && selLine) ? unitPrice(p, selLine)*selLine.qty : pTotal;
+      var noteGrind = (!p.gift && selLine) ? selGrind : grindNote;
+      actions = '<div class="card-actions" style="align-items:flex-start"><button type="button" class="btn-detail" data-detail="'+p.id+'">'+detailLabel+'</button>'
+        +'<div class="card-incart"><span class="in-cart-note">✓ In cart · '+money(noteTotal)+(noteGrind?' · '+noteGrind:'')+'</span>'
+        +'<div class="card-incart-row"><span class="qty-ctl"><button type="button" data-carddec="'+p.id+'" aria-label="One less '+p.name+'">−</button><b>'+noteQty+'</b><button type="button" data-cardinc="'+p.id+'" aria-label="One more '+p.name+'">+</button></span>'
         +'<button type="button" class="btn-viewcart" data-viewcart="1">View Cart</button></div></div></div>';
     }
     return '<article class="card">'
@@ -849,14 +876,16 @@ function renderGrid(){
       +'<div class="card-body"><p class="card-desc">'+p.desc+'</p>'
       +(p.notes.length?'<div class="card-notes">'+p.notes.map(function(n){return '<span class="note">'+n+'</span>'}).join("")+'</div>':"")
       + priceHtml
+      + grindHtml
       + shipHtml + '</div>'
       + actions
       +'</article>';
   }).join("");
   Array.prototype.forEach.call(grid.querySelectorAll("[data-detail]"),function(b){b.addEventListener("click",function(){openModal(+b.getAttribute("data-detail"))})});
-  Array.prototype.forEach.call(grid.querySelectorAll("[data-add]"),function(b){b.addEventListener("click",function(){addToCart(+b.getAttribute("data-add"),1)})});
-  Array.prototype.forEach.call(grid.querySelectorAll("[data-cardinc]"),function(b){b.addEventListener("click",function(){addToCart(+b.getAttribute("data-cardinc"),1,null,true)})});
-  Array.prototype.forEach.call(grid.querySelectorAll("[data-carddec]"),function(b){b.addEventListener("click",function(){var id=+b.getAttribute("data-carddec"); var line=productLine(id); if(!line) return; if(line.qty>1) setLineQty(lineKey(line.id,line.grind), line.qty-1); else removeLine(lineKey(line.id,line.grind)); })});
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-add]"),function(b){b.addEventListener("click",function(){var id=+b.getAttribute("data-add"); var prod=PRODUCTS.filter(function(x){return x.id===id})[0]; addToCart(id,1,null,false,(prod && !prod.gift) ? (state.grindById[id] || "Whole Bean") : null)})});
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-cardgrind]"),function(s){s.addEventListener("change",function(){state.grindById[+s.getAttribute("data-cardgrind")]=s.value; renderGrid();})});
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-cardinc]"),function(b){b.addEventListener("click",function(){var id=+b.getAttribute("data-cardinc"); var prod=PRODUCTS.filter(function(x){return x.id===id})[0]; addToCart(id,1,null,true,(prod && !prod.gift) ? (state.grindById[id] || "Whole Bean") : null)})});
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-carddec]"),function(b){b.addEventListener("click",function(){var id=+b.getAttribute("data-carddec"); var prod=PRODUCTS.filter(function(x){return x.id===id})[0]; var line=(prod && !prod.gift) ? (state.list[lineKey(id, state.grindById[id] || "Whole Bean")] || productLine(id)) : productLine(id); if(!line) return; if(line.qty>1) setLineQty(lineKey(line.id,line.grind), line.qty-1); else removeLine(lineKey(line.id,line.grind)); })});
   Array.prototype.forEach.call(grid.querySelectorAll("[data-viewcart]"),function(b){b.addEventListener("click",function(){openDrawer()})});
 }
 
@@ -971,13 +1000,13 @@ function loadServerCart(){
     if(!migrateLegacyCart()){ applyServerState(st); cartChanged(); }
   }).catch(function(){});
 }
-function addToCart(id, qty, after, quiet){
+function addToCart(id, qty, after, quiet, grind){
   qty = Math.max(1, Math.min(20, qty||1));
   var p = PRODUCTS.filter(function(x){return x.id===id})[0]; if(!p) return;
   var slug = prodSlug(p); if(!slug){ toast("That item is not available online right now."); return; }
   var f = {slug:slug, qty:String(qty)};
   if(p.digital){ f.amount = String(state.amtById[id] || p.amounts[0]); }
-  else { var line = productLine(id); f.grind = line ? line.grind : (state.grindById[id] || "Whole Bean"); }
+  else { var line = productLine(id); f.grind = grind || (line ? line.grind : (state.grindById[id] || "Whole Bean")); }
   cartOp(cartApi("/cart/add", f), function(){
     if(!quiet){ playChaChing(); bumpBadge(); toast(p.name+" added to your cart ✦", true); }
     if(after) after();
