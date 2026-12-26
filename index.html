@@ -1009,8 +1009,8 @@ function shopCheckout(){
     if(p && p.slug){ lines.push(p.slug+":"+it.qty+":"+encodeURIComponent(it.grind||"Whole Bean")); }
     else { extra = true; }
   });
-  if(!lines.length) return {url:"https://shop.coffeeturcaus.com/", carried:false, extra:extra};
-  return {url:"https://shop.coffeeturcaus.com/checkout?products="+lines.join(","), carried:true, extra:extra};
+  if(!lines.length) return {url:"https://coffeeturcaus.com/", carried:false, extra:extra};
+  return {url:"https://coffeeturcaus.com/checkout?products="+lines.join(","), carried:true, extra:extra};
 }
 function renderCartFoot(){
   var body = $("#drawerBody");
