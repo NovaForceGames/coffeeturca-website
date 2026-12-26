@@ -803,7 +803,7 @@ function renderGrid(){
   $("#resultsTitle").textContent = (state.filter==="all" && !state.q) ? "All 105 coffees" : (state.filter==="gift" && !state.q) ? "Gifts" : (list.length+" coffee"+(list.length===1?"":"s")+" · "+fLabel);
   var tsEl=$("#toolbarState"); if(tsEl) tsEl.textContent = $("#resultsTitle").textContent;
   grid.innerHTML = list.map(function(p){
-    var inList = !!state.list[p.id];
+    var inList = !!productLine(p.id);
     var photo, top, priceHtml, shipHtml, detailLabel;
     if(p.gift){
       photo = '<div class="card-photo"><div class="ph-scene"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy" decoding="async" /></div></div>';
@@ -824,10 +824,12 @@ function renderGrid(){
       shipHtml = '<p class="card-ship">+ shipping at checkout · by weight &amp; destination · paid by customer</p>';
       detailLabel = 'Full story &amp; grinds';
     }
-    var qty = inList ? state.list[p.id].qty : 0;
-    var up = inList ? unitPrice(p, state.list[p.id]) : p.price;
+    var line0 = productLine(p.id);
+    var qty = inList ? productQty(p.id) : 0;
+    var up = inList ? unitPrice(p, line0) : p.price;
+    var pTotal = inList ? productLines(p.id).reduce(function(a,l){return a+unitPrice(p,l)*l.qty},0) : 0;
     var grindNote = "";
-    if(inList && !p.gift) grindNote = state.list[p.id].grind || "Whole Bean";
+    if(inList && !p.gift) grindNote = line0.grind || "Whole Bean";
     if(inList && p.digital) grindNote = money(up)+" card";
     var actions;
     if(!inList){
@@ -835,7 +837,7 @@ function renderGrid(){
         +'<button type="button" class="btn-add" data-add="'+p.id+'">Add to Cart</button></div>';
     } else {
       actions = '<div class="card-actions" style="align-items:flex-start"><button type="button" class="btn-detail" data-detail="'+p.id+'">'+detailLabel+'</button>'
-        +'<div class="card-incart"><span class="in-cart-note">✓ In cart · '+money(up*qty)+(grindNote?' · '+grindNote:'')+'</span>'
+        +'<div class="card-incart"><span class="in-cart-note">✓ In cart · '+money(pTotal)+(grindNote?' · '+grindNote:'')+'</span>'
         +'<div class="card-incart-row"><span class="qty-ctl"><button type="button" data-carddec="'+p.id+'" aria-label="One less '+p.name+'">−</button><b>'+qty+'</b><button type="button" data-cardinc="'+p.id+'" aria-label="One more '+p.name+'">+</button></span>'
         +'<button type="button" class="btn-viewcart" data-viewcart="1">View Cart</button></div></div></div>';
     }
@@ -851,8 +853,8 @@ function renderGrid(){
   }).join("");
   Array.prototype.forEach.call(grid.querySelectorAll("[data-detail]"),function(b){b.addEventListener("click",function(){openModal(+b.getAttribute("data-detail"))})});
   Array.prototype.forEach.call(grid.querySelectorAll("[data-add]"),function(b){b.addEventListener("click",function(){addToCart(+b.getAttribute("data-add"),1)})});
-  Array.prototype.forEach.call(grid.querySelectorAll("[data-cardinc]"),function(b){b.addEventListener("click",function(){setCartQty(+b.getAttribute("data-cardinc"), state.list[b.getAttribute("data-cardinc")].qty+1)})});
-  Array.prototype.forEach.call(grid.querySelectorAll("[data-carddec]"),function(b){b.addEventListener("click",function(){var id=+b.getAttribute("data-carddec"); if(state.list[id].qty>1) setCartQty(id, state.list[id].qty-1); else removeFromCart(id)})});
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-cardinc]"),function(b){b.addEventListener("click",function(){addToCart(+b.getAttribute("data-cardinc"),1,null,true)})});
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-carddec]"),function(b){b.addEventListener("click",function(){var id=+b.getAttribute("data-carddec"); var line=productLine(id); if(!line) return; if(line.qty>1) setLineQty(lineKey(line.id,line.grind), line.qty-1); else removeLine(lineKey(line.id,line.grind)); })});
   Array.prototype.forEach.call(grid.querySelectorAll("[data-viewcart]"),function(b){b.addEventListener("click",function(){openDrawer()})});
 }
 
@@ -870,29 +872,166 @@ function playChaChing(){
   }catch(e){}
 }
 function bumpBadge(){ var el=$("#listCount"); if(!el) return; el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
-function addToCart(id, qty){
+/* ---------- ONE CART — the shop's server cart is the only cart ----------
+   This page used to keep its own in-page cart and hand the lines to the
+   shop at Pay time (?products=); the two drifted apart — browse to the
+   checkout, come back, and this cart read empty while the shop cart still
+   held the lines, so the next add piled onto a cart the customer could
+   not see. Now every add / change / remove goes straight to the server
+   cart on THIS domain (the path-split routes /cart/* to the shop) and
+   the badge, the cards and the drawer render the state the server
+   returns. state.list below is only a projection of that state, keyed
+   by "productId|grind" so one product can hold several grind lines,
+   exactly like the server cart. */
+var SERVER_SLUG = {106:"gift-card", 107:"sample-flight"}; /* showcase rows that carry no slug of their own */
+function prodSlug(p){ return p.slug || SERVER_SLUG[p.id] || null; }
+function lineKey(id, grind){ return id+"|"+(grind||""); }
+function productLines(id){ return Object.keys(state.list).filter(function(k){return state.list[k].id===id}).map(function(k){return state.list[k]}); }
+function productQty(id){ return productLines(id).reduce(function(a,it){return a+it.qty},0); }
+function productLine(id){
+  var lines = productLines(id); if(!lines.length) return null;
+  var g = state.grindById[id];
+  for(var i=0;i<lines.length;i++){ if(lines[i].grind===g) return lines[i]; }
+  return lines[0];
+}
+function applyServerState(st){
+  if(!st || !st.lines) return;
+  var list = {};
+  st.lines.forEach(function(l){
+    var p = l.slug ? PRODUCTS.filter(function(x){return x.slug===l.slug})[0] : null;
+    if(!p && l.groupId){ var n = parseInt(String(l.groupId).replace(/\D/g,""),10); p = PRODUCTS.filter(function(x){return x.id===n})[0]; }
+    if(!p) return;
+    var it = {id:p.id, qty:l.qty, grind:l.grind||"Whole Bean"};
+    if(p.digital){
+      var amt = parseInt(String(l.grind||"").replace(/\D/g,""),10);
+      it.amount = (p.amounts && p.amounts.indexOf(amt)>-1) ? amt : (p.amounts ? p.amounts[0] : 0);
+      if(!state.amtById[p.id]) state.amtById[p.id] = it.amount;
+    } else if(!state.grindById[p.id]){ state.grindById[p.id] = it.grind; }
+    list[lineKey(p.id, it.grind)] = it;
+  });
+  state.list = list;
+}
+function cartApi(path, fields){
+  return fetch(path+"?json=1",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:new URLSearchParams(fields).toString(),credentials:"same-origin"})
+    .then(function(r){ return r.json(); })
+    .then(function(st){ if(st && !st.error) applyServerState(st); return st; });
+}
+function cartChanged(){ syncListUI(); renderGrid(); }
+function cartOp(promise, onOk){
+  promise.then(function(st){
+    if(st && st.error){ toast(st.error); return; }
+    cartChanged();
+    if(onOk) onOk(st);
+  }).catch(function(){ toast("Connection hiccup — your cart could not be updated. Please try again."); });
+}
+/* One-time migration: an older copy of this page kept its cart in
+   localStorage. If any such lines are still stored, pour them into the
+   server cart once, then clear the local copy for good. Returns true
+   when a migration started (it re-reads the state when it finishes). */
+var LEGACY_CART_KEYS = ["ct_cart","ctCart","coffeeCart","coffeeturca_cart","cartList"];
+function migrateLegacyCart(){
+  var legacy = null;
+  try{
+    for(var i=0;i<LEGACY_CART_KEYS.length;i++){
+      var raw = window.localStorage ? localStorage.getItem(LEGACY_CART_KEYS[i]) : null;
+      if(raw){ legacy = {key:LEGACY_CART_KEYS[i], raw:raw}; break; }
+    }
+  }catch(e){}
+  if(!legacy) return false;
+  try{ localStorage.removeItem(legacy.key); }catch(e){}
+  var lines = [];
+  try{
+    var parsed = JSON.parse(legacy.raw);
+    var arr = Array.isArray(parsed) ? parsed : Object.keys(parsed||{}).map(function(k){ return parsed[k]; });
+    arr.forEach(function(x){
+      if(!x) return;
+      var p = x.slug ? PRODUCTS.filter(function(y){return y.slug===x.slug})[0]
+            : PRODUCTS.filter(function(y){return y.id===(+x.id||+x.productId)})[0];
+      if(p && x.qty) lines.push({p:p, qty:Math.max(1,Math.min(20,+x.qty||1)), grind:x.grind||"Whole Bean", amount:x.amount});
+    });
+  }catch(e){}
+  if(!lines.length) return false;
+  var chain = Promise.resolve();
+  lines.forEach(function(l){
+    chain = chain.then(function(){
+      var f = {slug:prodSlug(l.p), qty:String(l.qty)};
+      if(l.p.digital){ if(l.amount) f.amount = String(l.amount); } else { f.grind = l.grind; }
+      return cartApi("/cart/add", f);
+    });
+  });
+  chain.then(function(){
+    return fetch("/cart/state.json",{credentials:"same-origin"}).then(function(r){ return r.json(); });
+  }).then(function(st){ applyServerState(st); cartChanged(); }).catch(function(){});
+  return true;
+}
+function loadServerCart(){
+  fetch("/cart/state.json",{credentials:"same-origin"}).then(function(r){ return r.json(); }).then(function(st){
+    if(!migrateLegacyCart()){ applyServerState(st); cartChanged(); }
+  }).catch(function(){});
+}
+function addToCart(id, qty, after, quiet){
   qty = Math.max(1, Math.min(20, qty||1));
   var p = PRODUCTS.filter(function(x){return x.id===id})[0]; if(!p) return;
-  if(state.list[id]){ state.list[id].qty = Math.min(20, state.list[id].qty + qty); }
-  else { var it = {id:id, qty:qty, grind: state.grindById[id] || "Whole Bean"}; if(p.amounts) it.amount = state.amtById[id] || p.amounts[0]; state.list[id] = it; }
-  playChaChing(); bumpBadge();
-  toast(p.name+" added to your cart ✦", true);
-  syncListUI(); renderGrid();
+  var slug = prodSlug(p); if(!slug){ toast("That item is not available online right now."); return; }
+  var f = {slug:slug, qty:String(qty)};
+  if(p.digital){ f.amount = String(state.amtById[id] || p.amounts[0]); }
+  else { var line = productLine(id); f.grind = line ? line.grind : (state.grindById[id] || "Whole Bean"); }
+  cartOp(cartApi("/cart/add", f), function(){
+    if(!quiet){ playChaChing(); bumpBadge(); toast(p.name+" added to your cart ✦", true); }
+    if(after) after();
+  });
+}
+function setLineQty(key, qty){
+  var it = state.list[key]; if(!it) return;
+  if(qty<=0){ removeLine(key); return; }
+  var p = PRODUCTS.filter(function(x){return x.id===it.id})[0]; if(!p) return;
+  qty = Math.max(1, Math.min(20, qty));
+  if(qty===it.qty){ cartChanged(); return; }
+  cartOp(cartApi("/cart/update", {slug:prodSlug(p), grind:it.grind, qty:String(qty)}));
 }
 function setCartQty(id, qty){
-  if(!state.list[id]) return;
-  if(qty<=0){ removeFromCart(id); return; }
-  state.list[id].qty = Math.max(1, Math.min(20, qty));
-  syncListUI(); renderGrid();
+  var line = productLine(id); if(!line) return;
+  setLineQty(lineKey(line.id, line.grind), qty);
 }
-function removeFromCart(id){
-  var p = PRODUCTS.filter(function(x){return x.id===id})[0];
-  delete state.list[id];
-  toast((p?p.name:"Item")+" removed from your cart");
-  syncListUI(); renderGrid();
+function removeLine(key, after){
+  var it = state.list[key]; if(!it) return;
+  var p = PRODUCTS.filter(function(x){return x.id===it.id})[0]; if(!p) return;
+  cartOp(cartApi("/cart/remove", {slug:prodSlug(p), grind:it.grind}), function(){
+    toast((p?p.name:"Item")+" removed from your cart");
+    if(after) after();
+  });
+}
+function removeFromCart(id, after){
+  var line = productLine(id); if(!line){ if(after) after(); return; }
+  removeLine(lineKey(line.id, line.grind), after);
+}
+function setLineGrind(key, newGrind){
+  var it = state.list[key]; if(!it) return;
+  var p = PRODUCTS.filter(function(x){return x.id===it.id})[0]; if(!p) return;
+  state.grindById[it.id] = newGrind;
+  cartOp(cartApi("/cart/update", {slug:prodSlug(p), grind:it.grind, newGrind:newGrind}), function(){
+    toast("Grind updated to "+newGrind);
+  });
+}
+function setLineAmount(key, amount){
+  var it = state.list[key]; if(!it) return;
+  var p = PRODUCTS.filter(function(x){return x.id===it.id})[0]; if(!p) return;
+  state.amtById[it.id] = amount;
+  cartOp(cartApi("/cart/update", {slug:prodSlug(p), grind:it.grind, newGrind:"$"+amount+" Gift Card"}));
+}
+function clearServerCart(){
+  var keys = Object.keys(state.list);
+  if(!keys.length) return;
+  var chain = Promise.resolve();
+  keys.forEach(function(k){
+    var it = state.list[k]; var p = PRODUCTS.filter(function(x){return x.id===it.id})[0];
+    if(!p) return;
+    chain = chain.then(function(){ return cartApi("/cart/remove", {slug:prodSlug(p), grind:it.grind}); });
+  });
+  chain.then(function(){ cartChanged(); toast("Cart cleared"); }).catch(function(){ cartChanged(); });
 }
 function toggleList(id){
-  if(state.list[id]) removeFromCart(id); else addToCart(id,1);
+  if(productLine(id)) removeFromCart(id); else addToCart(id,1);
 }
 function unitPrice(p,it){ return (p.amounts && it && it.amount) ? it.amount : p.price; }
 /* PWA app badge: mirror the cart count on the installed app icon, where supported */
@@ -970,47 +1109,40 @@ function syncListUI(){
       var amt = it.amount || p.amounts[0];
       sub = 'Digital gift card · delivered by email';
       meta = money(amt)+' each × '+it.qty+' = '+money(up*it.qty);
-      ctl = '<select class="grind-sel" data-amtsel="'+p.id+'" aria-label="Gift card amount">'+p.amounts.map(function(a){return '<option value="'+a+'"'+(a===amt?" selected":"")+'>'+money(a)+' gift card</option>'}).join("")+'</select>';
+      ctl = '<select class="grind-sel" data-amtsel="'+k+'" aria-label="Gift card amount">'+p.amounts.map(function(a){return '<option value="'+a+'"'+(a===amt?" selected":"")+'>'+money(a)+' gift card</option>'}).join("")+'</select>';
     } else if(p.gift){
       sub = 'Tasting box · six sealed mini packs';
       meta = money(p.price)+' each × '+it.qty+' = '+money(up*it.qty)+' · ships at 1 lb per box';
     } else {
       sub = '1 lb (16 oz) sealed bag · '+(it.grind||"Whole Bean");
       meta = money(p.price)+' each × '+it.qty+' = '+money(up*it.qty)+' · '+(it.qty*1.4).toFixed(1)+' lb packed';
-      ctl = '<select class="grind-sel" data-grindsel="'+p.id+'" aria-label="Grind for '+p.name+'">'+GRINDS.map(function(gr){return '<option value="'+gr.name+'"'+(gr.name===it.grind?" selected":"")+'>'+gr.name+'</option>'}).join("")+'</select>';
+      ctl = '<select class="grind-sel" data-grindsel="'+k+'" aria-label="Grind for '+p.name+'">'+GRINDS.map(function(gr){return '<option value="'+gr.name+'"'+(gr.name===it.grind?" selected":"")+'>'+gr.name+'</option>'}).join("")+'</select>';
     }
     return '<div class="d-item"><span class="d-thumb"><img src="'+p.img+'" alt="" loading="lazy" /></span><div style="flex:1;min-width:0"><span class="d-name">'+p.name+'</span><span class="d-sub">'+sub+'</span><div class="d-meta">'+meta+'</div>'
       + ctl
-      +'<div class="d-actions"><span class="qty-ctl"><button type="button" data-dec="'+p.id+'" aria-label="One less '+p.name+'">−</button><b>'+it.qty+'</b><button type="button" data-inc="'+p.id+'" aria-label="One more '+p.name+'">+</button></span>'
+      +'<div class="d-actions"><span class="qty-ctl"><button type="button" data-dec="'+k+'" aria-label="One less '+p.name+'">−</button><b>'+it.qty+'</b><button type="button" data-inc="'+k+'" aria-label="One more '+p.name+'">+</button></span>'
       +(it.qty>=20?'<span style="font-size:.74rem;color:var(--muted);font-weight:700">Max 20</span>':'')
       +'<button type="button" class="d-link" data-detailopen="'+p.id+'">Details</button>'
-      +'<button type="button" class="d-remove" data-rm="'+p.id+'" aria-label="Remove '+p.name+'">Remove</button></div></div>'
+      +'<button type="button" class="d-remove" data-rm="'+k+'" aria-label="Remove '+p.name+'">Remove</button></div></div>'
       +'<span class="dp">'+money(up*it.qty)+'</span></div>';
   }).join("") + '<button type="button" class="clear-cart" id="clearCartBtn">Clear cart</button>'
     + '<button type="button" class="btn btn-ghost" id="continueBottom" style="width:100%;justify-content:center;margin-top:10px">← Continue shopping</button>';
   var cb0=$("#continueBottom"); if(cb0) cb0.addEventListener("click",continueShopping);
-  Array.prototype.forEach.call(body.querySelectorAll("[data-rm]"),function(b){b.addEventListener("click",function(){removeFromCart(+b.getAttribute("data-rm"));})});
+  Array.prototype.forEach.call(body.querySelectorAll("[data-rm]"),function(b){b.addEventListener("click",function(){removeLine(b.getAttribute("data-rm"));})});
   Array.prototype.forEach.call(body.querySelectorAll("[data-detailopen]"),function(b){b.addEventListener("click",function(){var id=+b.getAttribute("data-detailopen"); closeAll(); openModal(id);})});
-  var cc=$("#clearCartBtn"); if(cc) cc.addEventListener("click",function(){ if(cc.classList.contains("confirm")){ state.list={}; toast("Cart cleared"); syncListUI(); renderGrid(); } else { cc.classList.add("confirm"); cc.textContent="Tap again to remove all items"; setTimeout(function(){ if(cc.isConnected){ cc.classList.remove("confirm"); cc.textContent="Clear cart"; } },3000); } });
-  Array.prototype.forEach.call(body.querySelectorAll("[data-inc]"),function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-inc"); setCartQty(+id, state.list[id].qty+1);})});
-  Array.prototype.forEach.call(body.querySelectorAll("[data-dec]"),function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-dec"); if(state.list[id].qty>1) setCartQty(+id, state.list[id].qty-1); else removeFromCart(+id); })});
-  Array.prototype.forEach.call(body.querySelectorAll("[data-grindsel]"),function(s){s.addEventListener("change",function(){var id=s.getAttribute("data-grindsel"); state.list[id].grind=s.value; state.grindById[id]=s.value; toast("Grind updated to "+s.value); syncListUI(); renderGrid();})});
-  Array.prototype.forEach.call(body.querySelectorAll("[data-amtsel]"),function(s){s.addEventListener("change",function(){var id=s.getAttribute("data-amtsel"); state.list[id].amount=+s.value; state.amtById[id]=+s.value; syncListUI();})});
+  var cc=$("#clearCartBtn"); if(cc) cc.addEventListener("click",function(){ if(cc.classList.contains("confirm")){ clearServerCart(); } else { cc.classList.add("confirm"); cc.textContent="Tap again to remove all items"; setTimeout(function(){ if(cc.isConnected){ cc.classList.remove("confirm"); cc.textContent="Clear cart"; } },3000); } });
+  Array.prototype.forEach.call(body.querySelectorAll("[data-inc]"),function(b){b.addEventListener("click",function(){var key=b.getAttribute("data-inc"); setLineQty(key, state.list[key].qty+1);})});
+  Array.prototype.forEach.call(body.querySelectorAll("[data-dec]"),function(b){b.addEventListener("click",function(){var key=b.getAttribute("data-dec"); if(state.list[key].qty>1) setLineQty(key, state.list[key].qty-1); else removeLine(key); })});
+  Array.prototype.forEach.call(body.querySelectorAll("[data-grindsel]"),function(s){s.addEventListener("change",function(){setLineGrind(s.getAttribute("data-grindsel"), s.value);})});
+  Array.prototype.forEach.call(body.querySelectorAll("[data-amtsel]"),function(s){s.addEventListener("change",function(){setLineAmount(s.getAttribute("data-amtsel"), +s.value);})});
   renderCartFoot();
 }
-/* One system with the shop site: the cart hands its coffee lines (slug:qty:grind)
-   to the shop's secure checkout, which takes PayPal, Apple Pay, Square and cards.
-   Lines without a slug (gift card, sample flight) cannot ride along. */
+/* One cart with the shop site: the lines already live in the shop's
+   server cart (every add/change above wrote them there), so Pay goes
+   straight to the checkout on this same domain — nothing is handed
+   over, nothing can drift. */
 function shopCheckout(){
-  var lines = [], extra = false;
-  Object.keys(state.list).forEach(function(k){
-    var it = state.list[k];
-    var p = PRODUCTS.filter(function(x){return x.id===it.id})[0];
-    if(p && p.slug){ lines.push(p.slug+":"+it.qty+":"+encodeURIComponent(it.grind||"Whole Bean")); }
-    else { extra = true; }
-  });
-  if(!lines.length) return {url:"https://coffeeturcaus.com/", carried:false, extra:extra};
-  return {url:"https://coffeeturcaus.com/checkout?products="+lines.join(","), carried:true, extra:extra};
+  return {url:"https://coffeeturcaus.com/checkout", carried:true, extra:false};
 }
 function renderCartFoot(){
   var body = $("#drawerBody");
@@ -1089,8 +1221,8 @@ function openModal(id){
     + tableHtml
     + footHtml
     +'<div class="modal-qty-row"><span class="m-label">QUANTITY</span><span class="qty-ctl lg"><button type="button" id="modalQtyDec" aria-label="One less">−</button><b id="modalQtyVal">1</b><button type="button" id="modalQtyInc" aria-label="One more">+</button></span><span style="font-size:.82rem;color:var(--muted);font-weight:700" id="modalQtyHint"></span></div>'
-    +(state.list[id]?'<div class="modal-incart"><span>✓ <b>'+state.list[id].qty+' already in your cart</b>'+(p.gift?'':' · '+(state.list[id].grind||"Whole Bean"))+' · '+money(unitPrice(p,state.list[id])*state.list[id].qty)+'</span><button type="button" class="d-remove" id="modalRemove">Remove from cart</button></div>':"")
-    +'<div class="modal-actions"><button type="button" class="btn btn-solid" id="modalAdd" style="flex:1;justify-content:center">Add to Cart</button>'+(state.list[id]?'<button type="button" class="btn btn-ghost" id="modalViewCart" style="flex:1;justify-content:center">View Cart →</button>':"")+'</div>';
+    +(productLine(id)?'<div class="modal-incart"><span>✓ <b>'+productQty(id)+' already in your cart</b>'+(p.gift?'':' · '+(productLine(id).grind||"Whole Bean"))+' · '+money(productLines(id).reduce(function(a,l){return a+unitPrice(p,l)*l.qty},0))+'</span><button type="button" class="d-remove" id="modalRemove">Remove from cart</button></div>':"")
+    +'<div class="modal-actions"><button type="button" class="btn btn-solid" id="modalAdd" style="flex:1;justify-content:center">Add to Cart</button>'+(productLine(id)?'<button type="button" class="btn btn-ghost" id="modalViewCart" style="flex:1;justify-content:center">View Cart →</button>':"")+'</div>';
   $("#modal").classList.add("open"); $("#overlay").classList.add("open"); document.body.style.overflow="hidden";
   $("#closeModal").addEventListener("click",closeAll);
   function updateWhatYouGet(gname){
@@ -1112,20 +1244,22 @@ function openModal(id){
   if(p.gift) updateGiftWhat(); else updateWhatYouGet(g);
   Array.prototype.forEach.call(document.querySelectorAll("[data-grind]"),function(b){
     b.addEventListener("click",function(){
-      state.grindById[id]=b.getAttribute("data-grind");
-      if(state.list[id]) state.list[id].grind = state.grindById[id];
+      var newGrind = b.getAttribute("data-grind");
+      var cur = productLine(id);
+      state.grindById[id]=newGrind;
+      if(cur && cur.grind !== newGrind) setLineGrind(lineKey(cur.id, cur.grind), newGrind);
       Array.prototype.forEach.call(document.querySelectorAll("[data-grind]"),function(x){x.classList.toggle("on",x===b)});
-      updateWhatYouGet(state.grindById[id]);
-      syncListUI();
+      updateWhatYouGet(newGrind);
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-amount]"),function(b){
     b.addEventListener("click",function(){
-      state.amtById[id] = +b.getAttribute("data-amount");
-      if(state.list[id]) state.list[id].amount = state.amtById[id];
+      var newAmt = +b.getAttribute("data-amount");
+      var cur = productLine(id);
+      state.amtById[id] = newAmt;
+      if(cur && cur.amount !== newAmt) setLineAmount(lineKey(cur.id, cur.grind), newAmt);
       Array.prototype.forEach.call(document.querySelectorAll("[data-amount]"),function(x){x.classList.toggle("on",x===b)});
       updateGiftWhat();
-      syncListUI();
     });
   });
   var modalQty = 1;
@@ -1133,7 +1267,7 @@ function openModal(id){
     var qv=$("#modalQtyVal"); if(qv) qv.textContent=modalQty;
     var unit = p.amounts ? (state.amtById[id]||p.amounts[0]) : p.price;
     var hint=$("#modalQtyHint"); if(hint) hint.textContent = "= "+money(unit*modalQty)+(p.digital?" · by email":p.gift?" · tasting box":" · "+(modalQty*1.4).toFixed(1)+" lb packed");
-    var add=$("#modalAdd"); if(add) add.textContent = (state.list[id]?"Add "+modalQty+" more to Cart":"Add "+modalQty+" to Cart")+" — "+money(unit*modalQty);
+    var add=$("#modalAdd"); if(add) add.textContent = (productQty(id)?"Add "+modalQty+" more to Cart":"Add "+modalQty+" to Cart")+" — "+money(unit*modalQty);
   }
   paintModalQty();
   var mqD=$("#modalQtyDec"), mqI=$("#modalQtyInc");
@@ -1141,8 +1275,8 @@ function openModal(id){
   if(mqI) mqI.addEventListener("click",function(){ modalQty=Math.min(20,modalQty+1); paintModalQty(); });
   /* amount change should repaint the qty total too */
   Array.prototype.forEach.call(document.querySelectorAll("[data-amount]"),function(b){ b.addEventListener("click",function(){ setTimeout(paintModalQty,0); }); });
-  $("#modalAdd").addEventListener("click",function(){ addToCart(id, modalQty); openModal(id); });
-  var mrm=$("#modalRemove"); if(mrm) mrm.addEventListener("click",function(){ removeFromCart(id); openModal(id); });
+  $("#modalAdd").addEventListener("click",function(){ addToCart(id, modalQty, function(){ openModal(id); }); });
+  var mrm=$("#modalRemove"); if(mrm) mrm.addEventListener("click",function(){ removeFromCart(id, function(){ openModal(id); }); });
   var mvc=$("#modalViewCart"); if(mvc) mvc.addEventListener("click",function(){ closeAll(); openDrawer(); });
 }
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeAll(); });
@@ -1178,6 +1312,11 @@ function hideToast(){ var t=$("#toast"); if(t) t.classList.remove("show"); if(to
 function toast(msg, showCart){ var t=$("#toast"); if(!t) return; t.innerHTML=""; t.appendChild(document.createTextNode(msg)); if(showCart){ var s=document.createElement("span"); s.className="t-action"; s.textContent="View Cart →"; t.appendChild(s); } var x=document.createElement("button"); x.type="button"; x.className="t-close"; x.setAttribute("aria-label","Dismiss notification"); x.textContent="✕"; x.addEventListener("click",function(ev){ ev.stopPropagation(); hideToast(); }); t.appendChild(x); t.onclick=function(){ hideToast(); if(showCart) openDrawer(); }; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(hideToast,4000); }
 
 renderPills(); renderGrid(); renderGrindTabs(); syncListUI();
+/* ONE CART: pull the server cart — the badge, cards and drawer show the
+   same lines the checkout will see. pageshow covers the trip back from
+   the checkout (bfcache), which is exactly where the carts used to drift. */
+loadServerCart();
+window.addEventListener("pageshow",function(){ loadServerCart(); });
 
 /* deep link: ?kahve=<slug> opens that coffee's detail modal on load.
    No param or an unknown slug leaves the page exactly as usual. */
