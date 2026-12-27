@@ -190,11 +190,11 @@
   .ph-bag{width:118px;flex:none;height:100%}
   .ph-scene{flex:1;min-width:0;height:100%}
   .card-photo img{width:100%;height:100%;object-fit:cover}
-  .card-top{position:relative;padding:22px 22px 0;display:flex;gap:16px;align-items:flex-start}
-  .bag{width:74px;height:92px;flex:none;border-radius:9px 9px 13px 13px;position:relative;display:grid;place-items:center;box-shadow:inset 0 -14px 22px rgba(0,0,0,.28),inset 0 8px 12px rgba(255,255,255,.14),0 8px 18px rgba(61,10,24,.25)}
-  .bag::before{content:"";position:absolute;top:0;left:0;right:0;height:13px;background:rgba(0,0,0,.22);border-radius:9px 9px 3px 3px}
-  .bag::after{content:"";position:absolute;top:17px;left:8px;right:8px;height:1.5px;background:rgba(255,255,255,.28)}
-  .bag svg{margin-top:12px}
+  .card-top{position:relative;padding:22px 22px 0;display:flex;gap:16px;align-items:center}
+  .bag{width:58px;height:72px;flex:none;border-radius:9px 9px 13px 13px;position:relative;display:grid;place-items:center;box-shadow:inset 0 -14px 22px rgba(0,0,0,.28),inset 0 8px 12px rgba(255,255,255,.14),0 8px 18px rgba(61,10,24,.25)}
+  .bag::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:rgba(0,0,0,.22);border-radius:9px 9px 3px 3px}
+  .bag::after{content:"";position:absolute;top:13px;left:7px;right:7px;height:1.5px;background:rgba(255,255,255,.28)}
+  .bag svg{margin-top:9px}
   .bag.b1{background:linear-gradient(160deg,#7E1B33,#4A0C1D)}
   .bag.b2{background:linear-gradient(160deg,#55207A,#3B1155)}
   .bag.b3{background:linear-gradient(160deg,#8A5A1D,#5E3A0E)}
@@ -1011,7 +1011,7 @@ function renderGrid(){
       detailLabel = 'Details &amp; options';
     } else {
       photo = '<div class="card-photo"><div class="ph-bag"><img src="'+p.img+'" alt="CoffeeTurca '+p.name+' 1 lb coffee bag" loading="lazy" decoding="async" /></div><div class="ph-scene"><img src="'+p.scene+'" alt="'+p.name+' coffee scene" loading="lazy" decoding="async" /></div></div>';
-      top = '<div class="card-top"><div class="bag '+p.bag+'">'+beanSVG(34,"#EAD9AE")+'</div>'
+      top = '<div class="card-top"><div class="bag '+p.bag+'">'+beanSVG(27,"#EAD9AE")+'</div>'
         +'<div class="card-head"><span class="card-cat">'+p.cat+'</span><h3>'+p.name+'</h3>'+(p.badge?'<span class="badge">'+p.badge+'</span>':"")+'</div></div>';
       priceHtml = '<div class="card-price"><span class="price">'+money(p.price)+'</span><span class="price-per">/ 1 lb bag</span></div>';
       shipHtml = '<p class="card-ship">+ shipping at checkout · by weight &amp; destination · paid by customer</p>';
