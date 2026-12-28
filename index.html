@@ -324,6 +324,11 @@
   .modal-price{font-family:"Playfair Display",serif;font-size:2.35rem;font-weight:800;line-height:1.05;color:var(--burg);margin:2px 0 0}
   @media (prefers-color-scheme: dark){.modal-price{color:var(--gold-bright)}}
   .modal-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+  .modal-sample{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border:1.5px dashed rgba(185,138,47,.55);border-radius:14px;background:rgba(185,138,47,.07);font-size:.9rem;line-height:1.45}
+  .modal-sample .btn{flex:none}
+  @media (max-width:520px){.modal-sample{flex-direction:column;align-items:stretch;text-align:center}}
+  .sample-card{outline:2px solid rgba(185,138,47,.55);outline-offset:-2px}
+  .sample-go{display:flex;align-items:center;justify-content:center;text-decoration:none}
   .x-btn{margin-left:auto;background:var(--surface2);border:1px solid var(--line);width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--ink);flex:none}
   .drawer{position:fixed;inset:0;width:100%;background:var(--surface);z-index:96;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility 0s linear .18s;display:flex;flex-direction:column}
   .drawer.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .18s ease,visibility 0s}
@@ -442,6 +447,7 @@
     </a>
     <nav class="main" aria-label="Main">
       <a href="#shop">Shop</a>
+      <a href="#samples">Samples</a>
       <a href="#story">Story</a>
       <a href="#grind">Grind Guide</a>
       <a href="#brew">Brew Guide</a>
@@ -452,6 +458,7 @@
   <div class="wrap">
     <nav class="mnav" aria-label="Quick menu">
       <a href="#shop">Shop</a>
+      <a href="#samples">Samples</a>
       <a href="#story">Story</a>
       <a href="#grind">Grind Guide</a>
       <a href="#brew">Brew Guide</a>
@@ -548,6 +555,7 @@
       </div>
     </div>
   </section>
+
 
   <!-- SAMPLES -->
 <section id="samples">
@@ -910,7 +918,7 @@
       <p>World coffees with a Turkish touch. Sourced, packaged, and roasted by Columbia City Coffee, Baltimore, Maryland. Prices per 1 lb sealed bag; shipping calculated at checkout by weight and destination — always paid by the customer.</p>
     </div>
     <nav aria-label="Footer">
-      <a href="#shop">Shop</a><a href="#story">Story</a><a href="#grind">Grind Guide</a><a href="#brew">Brew Guide</a><a href="#cellar">Full Cellar</a><a href="#faq">FAQ</a>
+      <a href="#shop">Shop</a><a href="#samples">Samples</a><a href="#story">Story</a><a href="#grind">Grind Guide</a><a href="#brew">Brew Guide</a><a href="#cellar">Full Cellar</a><a href="#faq">FAQ</a>
     </nav>
   </div>
   <div class="wrap install-strip">
@@ -978,14 +986,33 @@ function visibleProducts(){
   if(state.sort==="az") list = list.slice().sort(function(a,b){return a.name.localeCompare(b.name)});
   return list;
 }
+function isSampleQuery(){
+  var q = state.q.trim().toLowerCase();
+  return q.indexOf("sample")>-1 || q.indexOf("numune")>-1;
+}
+function sampleCardHtml(){
+  var sp = PRODUCTS.filter(function(x){return x.sample})[0];
+  if(!sp) return "";
+  return '<article class="card sample-card">'
+    +'<div class="card-photo"><div class="ph-scene"><img src="'+sp.img+'" alt="'+sp.alt+'" loading="lazy" decoding="async" /></div></div>'
+    +'<div class="card-top"><div class="card-head"><span class="card-cat">Samples</span><h3>Coffee Sample \u2014 any coffee, $5</h3>'+(sp.badge?'<span class="badge">'+sp.badge+'</span>':"")+'</div></div>'
+    +'<div class="card-body"><p class="card-desc">'+sp.desc+'</p>'
+    +'<div class="card-notes"><span class="note">Ground only</span><span class="note">0.14 lb sample bag</span><span class="note">Any of the 105 coffees</span></div>'
+    +'<div class="card-price"><span class="price">'+money(sp.price)+'</span><span class="price-per">/ sample bag</span></div>'
+    +'<p class="card-ship">+ shipping at checkout \u00b7 by weight &amp; destination \u00b7 paid by customer</p></div>'
+    +'<div class="card-actions"><a class="btn-add sample-go" href="#samples">Choose your coffee \u2192</a></div>'
+    +'</article>';
+}
 function renderGrid(){
   var list = visibleProducts();
   var grid = $("#grid");
-  $("#emptyState").style.display = list.length ? "none" : "block";
+  var showSample = isSampleQuery();
+  $("#emptyState").style.display = (list.length || showSample) ? "none" : "block";
   var fLabel = FILTERS.filter(function(f){return f.key===state.filter})[0].label;
   $("#resultsTitle").textContent = (state.filter==="all" && !state.q) ? "All 105 coffees" : (state.filter==="gift" && !state.q) ? "Gifts" : (list.length+" coffee"+(list.length===1?"":"s")+" · "+fLabel);
+  if(showSample && !list.length) $("#resultsTitle").textContent = "Coffee Sample \u2014 $5";
   var tsEl=$("#toolbarState"); if(tsEl) tsEl.textContent = $("#resultsTitle").textContent;
-  grid.innerHTML = list.map(function(p){
+  grid.innerHTML = (showSample ? sampleCardHtml() : "") + list.map(function(p){
     var inList = !!productLine(p.id);
     var photo, top, priceHtml, shipHtml, detailLabel;
     if(p.gift){
@@ -1126,6 +1153,13 @@ function cartApi(path, fields){
     .then(function(st){ if(st && !st.error) applyServerState(st); return st; });
 }
 function cartChanged(){ syncListUI(); renderGrid(); }
+/* Sample of a specific coffee: rides the existing sample flow \u2014 the
+   coffee-sample catalog line carries the pick in its grind field. */
+function addSampleOf(name){
+  cartOp(cartApi("/cart/add", {slug:"coffee-sample", grind:"Ground \u2014 "+name, qty:"1"}), function(){
+    playChaChing(); bumpBadge(); closeAll(); toast("Sample added: "+name+" (Ground)"); openDrawer();
+  });
+}
 function cartOp(promise, onOk){
   promise.then(function(st){
     if(st && st.error){ toast(st.error); return; }
@@ -1434,7 +1468,8 @@ function openModal(id){
     + footHtml
     +'<div class="modal-qty-row"><span class="m-label">QUANTITY</span><span class="qty-ctl lg"><button type="button" id="modalQtyDec" aria-label="One less">−</button><b id="modalQtyVal">1</b><button type="button" id="modalQtyInc" aria-label="One more">+</button></span><span style="font-size:.82rem;color:var(--muted);font-weight:700" id="modalQtyHint"></span></div>'
     +(productLine(id)?'<div class="modal-incart"><span>✓ <b>'+productQty(id)+' already in your cart</b>'+(p.gift?'':' · '+(productLine(id).grind||"Whole Bean"))+' · '+money(productLines(id).reduce(function(a,l){return a+unitPrice(p,l)*l.qty},0))+'</span><button type="button" class="d-remove" id="modalRemove">Remove from cart</button></div>':"")
-    +'<div class="modal-actions"><button type="button" class="btn btn-solid" id="modalAdd" style="flex:1;justify-content:center">Add to Cart</button>'+(productLine(id)?'<button type="button" class="btn btn-ghost" id="modalViewCart" style="flex:1;justify-content:center">View Cart →</button>':"")+'</div>';
+    +'<div class="modal-actions"><button type="button" class="btn btn-solid" id="modalAdd" style="flex:1;justify-content:center">Add to Cart</button>'+(productLine(id)?'<button type="button" class="btn btn-ghost" id="modalViewCart" style="flex:1;justify-content:center">View Cart →</button>':"")+'</div>'
+    +(!p.gift && !p.sample ? '<div class="modal-sample"><span>Want to try it first? A sample of this coffee is <b>$5</b> \u2014 ground, sealed, 0.14 lb.</span><button type="button" class="btn btn-ghost" id="modalSampleAdd">Add Sample to Cart</button></div>' : "");
   $("#modal").classList.add("open"); $("#overlay").classList.add("open"); document.body.style.overflow="hidden";
   $("#closeModal").addEventListener("click",closeAll);
   function updateWhatYouGet(gname){
@@ -1488,6 +1523,7 @@ function openModal(id){
   /* amount change should repaint the qty total too */
   Array.prototype.forEach.call(document.querySelectorAll("[data-amount]"),function(b){ b.addEventListener("click",function(){ setTimeout(paintModalQty,0); }); });
   $("#modalAdd").addEventListener("click",function(){ addToCart(id, modalQty, function(){ openModal(id); }); });
+  var msa=$("#modalSampleAdd"); if(msa) msa.addEventListener("click",function(){ addSampleOf(p.name); });
   var mrm=$("#modalRemove"); if(mrm) mrm.addEventListener("click",function(){ removeFromCart(id, function(){ openModal(id); }); });
   var mvc=$("#modalViewCart"); if(mvc) mvc.addEventListener("click",function(){ closeAll(); openDrawer(); });
 }
