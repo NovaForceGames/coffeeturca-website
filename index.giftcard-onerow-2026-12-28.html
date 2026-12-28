@@ -1,0 +1,1714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="theme-color" content="#2A0E16" />
+<title>CoffeeTurca — World Coffees, A Turkish Touch | Columbia, Maryland</title>
+<meta name="description" content="CoffeeTurca — small-batch world coffees with a Turkish touch, from Columbia, Maryland. All 105 coffees on one shelf: flavored favorites, single origins, blends, holiday flavors and decafs. 1 lb sealed bags, four grinds." />
+<meta property="og:title" content="CoffeeTurca — World Coffees, A Turkish Touch" />
+<meta property="og:description" content="All 105 small-batch coffees on one shelf — flavored favorites, single origins, blends, holiday flavors and decafs. 1 lb sealed bags, four grinds, from Columbia, Maryland." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://coffeeturcaus.com/" />
+<meta property="og:image" content="https://coffeeturcaus.com/assets/logo-emblem.webp" />
+<meta property="og:image:alt" content="CoffeeTurca gold coffee bean emblem on deep burgundy" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="CoffeeTurca — World Coffees, A Turkish Touch" />
+<meta name="twitter:description" content="All 105 small-batch coffees on one shelf — flavored favorites, single origins, blends, holiday flavors and decafs. 1 lb sealed bags, four grinds, from Columbia, Maryland." />
+<meta name="twitter:image" content="https://coffeeturcaus.com/assets/logo-emblem.webp" />
+<link rel="preload" as="script" href="app-v17.js?v=21" />
+<link rel="preload" as="image" href="photos/p/2eff209c5cd9.jpg" />
+<link rel="preload" as="image" href="photos/p/2eab4a634b36.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  :root{
+    --bg:#FBF5EA; --bg2:#F4E9D6; --surface:#FFFDF8; --surface2:#F8EEDD;
+    --ink:#2A1210; --ink2:#5C4038; --muted:#8A6F62;
+    --burg:#5E1224; --burg-deep:#3D0A18; --plum:#3B1155;
+    --gold:#B98A2F; --gold-bright:#D4A94E; --gold-soft:#EAD9AE;
+    --line:rgba(94,18,36,.16); --line-soft:rgba(94,18,36,.09);
+    --card-shadow:0 10px 34px rgba(61,10,24,.10),0 2px 8px rgba(61,10,24,.06);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#180810; --bg2:#220B16; --surface:#2A0E1C; --surface2:#331425;
+      --ink:#F7EBD9; --ink2:#DCC3AC; --muted:#B08F7D;
+      --burg:#7E1B33; --burg-deep:#1E0710; --plum:#4A1A6B;
+      --gold:#D4A94E; --gold-bright:#E8C476; --gold-soft:#5A4426;
+      --line:rgba(232,196,118,.22); --line-soft:rgba(232,196,118,.12);
+      --card-shadow:0 12px 36px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif}
+  img{max-width:100%;display:block}
+  a{color:var(--burg)}
+  @media (prefers-color-scheme: dark){a{color:var(--gold-bright)}}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 20px}
+  /* ---------- header ---------- */
+  header.top{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+  .top-in{display:flex;align-items:center;gap:18px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+  .brand-mark{width:42px;height:42px;border-radius:50%;background:var(--burg-deep);display:grid;place-items:center;flex:none;border:1.5px solid var(--gold)}
+  .brand-name{font-family:"Playfair Display",serif;font-weight:800;font-size:1.32rem;letter-spacing:.06em;line-height:1;color:var(--ink)}
+  .brand-name em{font-style:normal;color:var(--gold)}
+  .brand-sub{font-size:.62rem;font-weight:800;letter-spacing:.24em;color:var(--muted);margin-top:3px}
+  nav.main{display:flex;gap:4px;margin-left:auto}
+  nav.main a{color:var(--ink2);text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 13px;border-radius:999px}
+  nav.main a:hover{background:var(--surface2);color:var(--ink)}
+  .list-btn{margin-left:8px;background:var(--burg);color:#FFF6E3;border:1.5px solid var(--burg);border-radius:999px;padding:10px 18px;font-weight:800;font-size:.9rem;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;flex:none}
+  .list-btn:hover{background:var(--burg-deep)}
+  .list-count{background:var(--gold-bright);color:#3D0A18;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.8rem;padding:0 6px}
+  @media (max-width:820px){nav.main{display:none}.list-btn{margin-left:auto;padding:9px 13px;font-size:.82rem}.brand-name{font-size:1.05rem}.brand-sub{font-size:.53rem;letter-spacing:.18em}.brand-mark{width:36px;height:36px}}
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(1100px 520px at 88% -10%,rgba(212,169,78,.30),transparent 60%),radial-gradient(800px 480px at -10% 110%,rgba(126,27,51,.50),transparent 55%),linear-gradient(165deg,#3D0A18 0%,#2A0A16 45%,#150409 100%)}
+  .hero .wrap{max-width:1360px}
+  .hero-in{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;padding:42px 20px 50px}
+  @media (max-width:920px){.hero-in{grid-template-columns:1fr;padding:30px 20px 38px;gap:26px}}
+  .hero-tag{display:inline-flex;align-items:center;gap:9px;background:rgba(247,235,217,.07);border:1px solid rgba(212,169,78,.45);color:#EAD9AE;font-weight:800;font-size:.78rem;letter-spacing:.14em;padding:8px 15px;border-radius:999px}
+  .hero-tag .dot{width:8px;height:8px;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 0 4px rgba(212,169,78,.25)}
+  .hero :is(h1,.ritual-heading){font-size:clamp(2.9rem,6.2vw,4.9rem);line-height:1.04;margin:20px 0 6px;font-weight:800;color:#F7EBD9;text-shadow:0 2px 22px rgba(30,5,12,.45)}
+  .hero :is(h1,.ritual-heading) .gold{color:#E8C476;font-style:italic}
+  .hero .tr{font-family:"Playfair Display",serif;font-style:italic;color:#DCC3AC;font-size:clamp(1.05rem,2vw,1.3rem);margin:10px 0 0}
+  .hero p.lead{color:#E2CDB0;font-size:1.08rem;max-width:34rem;margin:16px 0 0}
+  .hero-cup{display:none}
+  @media (max-width:920px){.hero-cup{display:block;margin:22px 0 0;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 44px rgba(61,10,24,.26)}
+  .hero-cup img{display:block;width:100%;height:300px;object-fit:cover;object-position:center 62%}}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .hero .btn-ghost{color:#F7EBD9;border-color:rgba(234,217,174,.45)}
+  .hero .btn-ghost:hover{border-color:#E8C476;color:#E8C476}
+  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:13px 24px;font-weight:800;font-size:.98rem;text-decoration:none;cursor:pointer;font-family:inherit;border:1.5px solid transparent;min-height:48px}
+  .btn-solid{background:var(--burg);color:#FFF6E3;border-color:var(--burg)}
+  .btn-solid:hover{background:var(--burg-deep)}
+  .btn-hero{font-size:1.12rem;padding:17px 34px;min-height:58px;background:var(--gold-bright);border-color:var(--gold-bright);color:#3D0A18;box-shadow:0 14px 34px rgba(212,169,78,.35)}
+  .btn-hero:hover{background:var(--gold);border-color:var(--gold);color:#3D0A18}
+  /* mobile quick nav — second row of the sticky header, phones only */
+  .mnav{display:none}
+  @media (max-width:820px){
+    .mnav{display:flex;flex-wrap:wrap;gap:2px;padding:0 0 9px}
+    .mnav a{flex:1 1 auto;text-align:center;color:var(--ink2);text-decoration:none;font-weight:800;font-size:.8rem;padding:9px 4px;border-radius:999px;white-space:nowrap}
+    .mnav a:active{background:var(--surface2);color:var(--ink)}
+  }
+  /* ---------- brew guide ---------- */
+  .brew-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  @media (max-width:920px){.brew-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.brew-grid{grid-template-columns:1fr}}
+  .brew-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:18px;padding:22px;box-shadow:var(--card-shadow)}
+  .brew-card h3{margin:0 0 4px;font-size:1.32rem}
+  .brew-card .brew-sub{font-size:.84rem;color:var(--muted);font-weight:700;margin:0 0 14px}
+  .brew-rows{display:grid;gap:8px}
+  .brew-rows .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line-soft);padding-top:8px;font-size:.92rem}
+  .brew-rows .row span{color:var(--muted);font-weight:700}
+  .brew-rows .row b{font-weight:800;text-align:right}
+  .brew-note{margin-top:20px;color:var(--ink2);font-size:.95rem;max-width:46rem}
+  .brew-note b{color:var(--ink)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--burg)}
+  @media (prefers-color-scheme: dark){.btn-ghost:hover{color:var(--gold-bright)}}
+  .hero-stats{display:flex;flex-wrap:nowrap;align-items:stretch;margin-top:20px;max-width:36rem;background:rgba(247,235,217,.05);border:1px solid rgba(212,169,78,.25);border-radius:999px;padding:5px 6px}
+  .hstat{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;padding:3px 8px;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:default;touch-action:manipulation;min-width:0}
+  .hstat+.hstat{border-left:1px solid rgba(212,169,78,.22)}
+  .hstat b{font-family:"Playfair Display",serif;font-size:1.05rem;display:inline;line-height:1;color:var(--burg);white-space:nowrap;flex:none}
+  @media (prefers-color-scheme: dark){.hstat b{color:var(--gold-bright)}}
+  .hstat span{font-size:.6rem;font-weight:700;letter-spacing:.05em;line-height:1.2;color:var(--muted)}
+  .hero .hstat b{color:#E8C476}
+  .hero .hstat span{color:#C9A98C}
+  @media (max-width:520px){.hero-stats{padding:4px 4px}.hstat{gap:4px;padding:2px 5px}.hstat b{font-size:.92rem}.hstat span{font-size:.52rem;letter-spacing:.03em}}
+  .hero-copy{container-type:inline-size}
+  .hero-ship{margin-top:10px;display:flex;gap:7px;align-items:center;background:rgba(247,235,217,.05);border:1px dashed rgba(212,169,78,.55);border-radius:999px;padding:7px 12px;max-width:100%;font-size:.62rem;font-size:1.55cqi;line-height:1.3;color:#DEC9AC}
+  .hero-ship svg{width:18px;height:18px}
+  .hero-ship b{color:#F7EBD9;white-space:nowrap}
+  .hero-ship span{white-space:nowrap}
+  @media (max-width:520px){.hero-ship{font-size:.66rem;font-size:clamp(.5rem,2.9cqi,.7rem);padding:6px 11px;border-radius:14px}.hero-ship span{white-space:normal}.hero-ship b{white-space:normal}}
+  .hero-collage{position:relative;display:grid;grid-template-columns:1.12fr .88fr;grid-template-rows:1fr 1fr;gap:14px;height:500px}
+  .hc{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 54px rgba(61,10,24,.28);min-height:0}
+  .hc img{width:100%;height:100%;object-fit:cover}
+  .hc-main{grid-row:span 2}
+  .hc-bagdark img{object-position:center 30%}
+  @media (max-width:920px){.hero-collage{height:500px}}
+  @media (max-width:520px){.hero-collage{height:410px;gap:10px}}
+  .float-badge{position:absolute;background:var(--surface);border:1px solid var(--line);box-shadow:var(--card-shadow);border-radius:16px;padding:11px 15px;display:flex;gap:11px;align-items:center}
+  .float-badge .ic{width:38px;height:38px;border-radius:12px;background:var(--burg);display:grid;place-items:center;flex:none}
+  .float-badge b{display:block;font-size:.9rem;line-height:1.2}
+  .float-badge span{font-size:.76rem;color:var(--muted);font-weight:600}
+  .fb1{left:-10px;bottom:26px}
+  .fb2{right:-6px;top:20px}
+  @media (max-width:520px){.fb1{left:8px;bottom:16px}.fb2{right:8px;top:12px}}
+  /* ---------- marquee ---------- */
+  .marquee{background:var(--burg-deep);color:var(--gold-soft);overflow:hidden;padding:13px 0;border-block:1px solid rgba(212,169,78,.35)}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scrollx 36s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee span{font-family:"Playfair Display",serif;font-size:1rem;letter-spacing:.12em;padding:0 22px;white-space:nowrap}
+  .marquee i{color:var(--gold-bright);font-style:normal}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
+  /* ---------- sections ---------- */
+  section{padding:64px 0}
+  .sec-head{max-width:46rem}
+  .sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:0 0 10px;line-height:1.12}
+  .sec-head p{color:var(--ink2);margin:0;font-size:1.03rem}
+  .rule{width:74px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:3px;margin:18px 0 0}
+  /* ---------- shop toolbar ---------- */
+  #shop{padding-top:56px}
+  .toolbar{position:sticky;top:67px;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line-soft);border-radius:18px;padding:0;margin:30px 0 8px;box-shadow:var(--card-shadow);overflow:hidden}
+  .toolbar-toggle{width:100%;display:flex;align-items:center;gap:12px;background:transparent;border:0;cursor:pointer;font:inherit;font-weight:800;color:var(--ink);padding:12px 18px;min-height:50px;text-align:left}
+  .tt-label{display:inline-flex;align-items:center;gap:9px;font-size:.95rem;white-space:nowrap}
+  .tt-state{margin-left:auto;color:var(--muted);font-size:.84rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tt-chev{color:var(--gold);font-size:1.05rem;transition:transform .25s ease;flex:none}
+  .toolbar.closed .tt-chev{transform:rotate(-90deg)}
+  .toolbar-body{padding:2px 14px 14px}
+  .toolbar.closed .toolbar-body{display:none}
+  @media (max-width:820px){.toolbar{top:112px}}
+  .toolbar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .search{flex:1 1 230px;display:flex;align-items:center;gap:9px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px 16px}
+  .search input{border:0;background:transparent;outline:none;font:inherit;color:var(--ink);width:100%;min-height:38px}
+  .search input::placeholder{color:var(--muted)}
+  .sortsel{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px 8px 4px 16px;font:inherit;font-weight:700;color:var(--ink);min-height:46px;cursor:pointer}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .pill{border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:9px 17px;font-weight:800;font-size:.88rem;cursor:pointer;font-family:inherit;min-height:42px}
+  .pill:hover{border-color:var(--gold)}
+  .pill.on{background:var(--burg);border-color:var(--burg);color:#FFF6E3}
+  .pill .n{opacity:.65;font-weight:700;font-size:.8em;margin-left:5px}
+  .results-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 2px 16px;flex-wrap:wrap}
+  .results-line b{font-family:"Playfair Display",serif;font-size:1.15rem}
+  .results-line span{color:var(--muted);font-size:.88rem;font-weight:600}
+  /* ---------- product grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media (max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;box-shadow:var(--card-shadow);display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+  /* Loading skeletons: shown inside #grid until the app script renders the
+     real cards (renderGrid replaces the grid's innerHTML, wiping these), so
+     a cold visit never stares at an empty shelf. */
+  .skel-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;box-shadow:var(--card-shadow)}
+  .skel-photo{height:208px;background:var(--surface2);animation:skelPulse 1.5s ease-in-out infinite}
+  .skel-body{padding:16px 18px 20px}
+  .skel-line{height:12px;border-radius:6px;background:var(--surface2);margin-top:12px;animation:skelPulse 1.5s ease-in-out infinite}
+  .skel-line:first-child{margin-top:0}
+  .skel-line.w55{width:55%}.skel-line.w85{width:85%}.skel-line.w40{width:40%}
+  @keyframes skelPulse{0%,100%{opacity:1}50%{opacity:.4}}
+  @media (prefers-reduced-motion:reduce){.skel-photo,.skel-line{animation:none}}
+  .card:hover{transform:translateY(-4px)}
+  .card-photo{position:relative;height:208px;overflow:hidden;background:var(--surface2);flex:none;display:flex;gap:3px}
+  .ph-bag{width:118px;flex:none;height:100%}
+  .ph-scene{flex:1;min-width:0;height:100%}
+  .card-photo img{width:100%;height:100%;object-fit:cover}
+  .card-top{position:relative;padding:22px 22px 0;display:flex;gap:16px;align-items:center}
+  .bean-pile{width:58px;height:72px;flex:none;object-fit:cover;border-radius:12px;border:1px solid var(--line-soft);box-shadow:0 8px 18px rgba(61,10,24,.18)}
+                      .card-head{flex:1;min-width:0}
+  .card-cat{font-size:.68rem;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+  .card h3{font-size:1.42rem;line-height:1.15;margin:5px 0 0}
+  .badge{display:inline-block;margin-top:9px;background:var(--gold-soft);color:#5E3A0E;border:1px solid rgba(185,138,47,.4);font-size:.72rem;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:999px}
+  @media (prefers-color-scheme: dark){.badge{color:#F3DFA8}}
+  .card-body{padding:14px 22px 0;flex:1;display:flex;flex-direction:column}
+  .card-desc{color:var(--ink2);font-size:.95rem;margin:0;flex:1}
+  .card-notes{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .note{font-size:.74rem;font-weight:700;color:var(--ink2);background:var(--surface2);border:1px solid var(--line-soft);padding:4px 9px;border-radius:999px}
+  .card-price{display:flex;align-items:baseline;gap:10px;margin-top:16px;padding-top:15px;border-top:1px solid var(--line-soft)}
+  .price{font-family:"Playfair Display",serif;font-size:1.85rem;font-weight:800;color:var(--burg);line-height:1}
+  @media (prefers-color-scheme: dark){.price{color:var(--gold-bright)}}
+  .price-per{font-size:.8rem;color:var(--muted);font-weight:700}
+  .card-ship{font-size:.76rem;color:var(--muted);margin-top:9px;font-weight:600}
+  .card-grindrow{display:flex;align-items:center;gap:9px;margin-top:12px}
+  .card-grind-label{font-size:.68rem;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;flex:none}
+  .card-grind-sel{margin-top:0;flex:1;max-width:none;min-height:42px;font-size:.85rem}
+  .card-actions{display:flex;gap:9px;padding:16px 22px 20px}
+  .btn-detail{flex:1;background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;font-weight:800;font-family:inherit;cursor:pointer;padding:11px 10px;font-size:.9rem;min-height:46px}
+  .btn-detail:hover{border-color:var(--gold)}
+  .btn-add{flex:1.2;background:var(--burg);border:1.5px solid var(--burg);color:#FFF6E3;border-radius:999px;font-weight:800;font-family:inherit;cursor:pointer;padding:11px 10px;font-size:.9rem;min-height:46px}
+  .btn-add:hover{background:var(--burg-deep)}
+  .btn-add.added{background:var(--gold);border-color:var(--gold);color:#3D0A18}
+  .empty{display:none;text-align:center;padding:52px 20px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius)}
+  .empty h3{margin:0 0 6px;font-size:1.4rem}
+  .empty p{color:var(--muted);margin:0}
+  /* ---------- story / ritual ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+  @media (max-width:920px){.split{grid-template-columns:1fr;gap:28px}}
+  .split .photo{border-radius:24px;overflow:hidden;box-shadow:0 24px 56px rgba(61,10,24,.28);border:1px solid var(--line)}
+  .split .photo img{width:100%;height:520px;object-fit:cover}
+  @media (max-width:920px){.split .photo img{height:380px}}
+  .story-points{display:grid;gap:14px;margin-top:24px}
+  .spoint{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:16px 18px}
+  .spoint .ic{width:42px;height:42px;flex:none;border-radius:12px;background:var(--burg);display:grid;place-items:center}
+  .spoint b{display:block;font-size:1rem}
+  .spoint p{margin:2px 0 0;color:var(--ink2);font-size:.92rem}
+  .logo-card{background:var(--burg-deep);border-radius:24px;padding:26px;text-align:center;border:1px solid rgba(212,169,78,.4)}
+  .logo-card img{border-radius:16px;width:100%;height:430px;object-fit:cover}
+  .logo-card p{color:var(--gold-soft);font-family:"Playfair Display",serif;font-style:italic;font-size:1.08rem;margin:18px 6px 4px}
+  /* ---------- grind guide ---------- */
+  #grind{background:linear-gradient(180deg,var(--bg2),var(--bg));border-block:1px solid var(--line-soft)}
+  .grind-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
+  .gtab{border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:14px 18px;cursor:pointer;font-family:inherit;text-align:left;min-height:56px;flex:1 1 180px}
+  .gtab b{font-family:"Playfair Display",serif;font-size:1.08rem;display:block;color:var(--ink)}
+  .gtab span{font-size:.8rem;color:var(--muted);font-weight:700}
+  .gtab.on{border-color:var(--gold);background:var(--surface2);box-shadow:var(--card-shadow)}
+  .grind-panel{margin-top:18px;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--radius);padding:26px;box-shadow:var(--card-shadow);display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+  @media (max-width:720px){.grind-panel{grid-template-columns:1fr}}
+  .grind-panel .big-bean{width:86px;height:86px;border-radius:50%;background:var(--burg);display:grid;place-items:center}
+  .grind-panel h3{margin:0 0 6px;font-size:1.5rem}
+  .grind-panel p{margin:0;color:var(--ink2)}
+  .grind-meta{text-align:right}
+  @media (max-width:720px){.grind-meta{text-align:left}}
+  .grind-meta b{font-family:"Playfair Display",serif;font-size:1.2rem;display:block;color:var(--burg)}
+  @media (prefers-color-scheme: dark){.grind-meta b{color:var(--gold-bright)}}
+  .grind-meta span{font-size:.8rem;color:var(--muted);font-weight:700}
+  /* ---------- cellar / shipping ---------- */
+  .cellar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+  @media (max-width:920px){.cellar-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:460px){.cellar-grid{grid-template-columns:1fr}}
+  .cellar-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:18px;padding:22px;box-shadow:var(--card-shadow)}
+  .cellar-card .num{font-family:"Playfair Display",serif;font-size:2.4rem;font-weight:800;color:var(--burg);line-height:1}
+  @media (prefers-color-scheme: dark){.cellar-card .num{color:var(--gold-bright)}}
+  .cellar-card b{display:block;margin-top:8px}
+  .cellar-card p{margin:4px 0 0;color:var(--ink2);font-size:.9rem}
+  .ship-band{margin-top:26px;background:var(--burg-deep);color:#F7EBD9;border-radius:22px;padding:30px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;border:1px solid rgba(212,169,78,.45)}
+  @media (max-width:720px){.ship-band{grid-template-columns:1fr}}
+  .ship-band .ic{width:60px;height:60px;border-radius:16px;background:rgba(212,169,78,.16);border:1px solid rgba(212,169,78,.5);display:grid;place-items:center}
+  .ship-band h3{margin:0 0 6px;font-size:1.45rem;color:#FFF6E3}
+  .ship-band p{margin:0;color:#E4CDA8;max-width:52rem}
+  .ship-band p b{color:#FFF6E3}
+  .pay-band{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 30px;box-shadow:var(--card-shadow);display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+  .pay-band h3{margin:0;font-size:1.3rem}
+  .pay-band p{margin:4px 0 0;color:var(--ink2);font-size:.94rem;max-width:44rem}
+  .pay-chips{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+  .pay-chip{border:1.5px solid var(--line);background:var(--surface2);border-radius:10px;padding:8px 14px;font-weight:800;font-size:.86rem;color:var(--ink);white-space:nowrap}
+  .modal-gallery{display:flex;gap:10px;margin-top:18px}
+  .mg-bag{width:180px;height:318px;object-fit:cover;border-radius:16px;border:1px solid var(--line-soft);flex:none}
+  .mg-scene{flex:1;min-width:0;height:318px;object-fit:cover;border-radius:16px;border:1px solid var(--line-soft)}
+  @media (max-width:560px){.mg-bag{width:116px;height:228px}.mg-scene{height:228px}}
+  /* ---------- faq ---------- */
+  .faq{max-width:820px;margin-top:28px;display:grid;gap:12px}
+  details{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;padding:4px 22px;box-shadow:var(--card-shadow)}
+  summary{cursor:pointer;font-weight:800;font-family:"Playfair Display",serif;font-size:1.12rem;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:48px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:"Manrope";color:var(--gold);font-size:1.5rem;font-weight:800}
+  details[open ] summary::after{content:"–"}
+  details p{color:var(--ink2);margin:0 0 18px}
+  /* ---------- cta ---------- */
+  .cta{background:radial-gradient(700px 300px at 85% 0%,rgba(212,169,78,.30),transparent 60%),var(--plum);border-radius:26px;padding:44px;color:#F7EBD9;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;overflow:hidden}
+  @media (max-width:820px){.cta{grid-template-columns:1fr;padding:32px 24px}}
+  .cta h2{margin:0 0 10px;font-size:clamp(1.8rem,3.4vw,2.5rem);color:#FFF6E3}
+  .cta p{margin:0;color:#DCC9E8;max-width:34rem}
+  .cta img{border-radius:18px;height:300px;width:100%;object-fit:cover;border:1px solid rgba(212,169,78,.5)}
+  .cta .btn-gold{background:var(--gold-bright);color:#2A0A38;border-color:var(--gold-bright);margin-top:22px}
+  .cta .btn-gold:hover{background:var(--gold)}
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line-soft);padding:38px 0 30px;color:var(--muted)}
+  .foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:flex-start}
+  .foot b{color:var(--ink);font-family:"Playfair Display",serif;font-size:1.15rem;letter-spacing:.05em}
+  .foot p{margin:6px 0 0;font-size:.88rem;max-width:30rem}
+  .foot nav{display:flex;gap:16px;flex-wrap:wrap}
+  .foot nav a{font-size:.9rem;font-weight:700;text-decoration:none;padding:8px 4px}
+  .install-strip{margin-top:26px;border:1px dashed var(--line);border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center;justify-content:center;text-align:center;font-size:.88rem;color:var(--ink2);flex-wrap:wrap}
+  .install-strip b{color:var(--ink)}
+  .install-strip svg{flex:none}
+  /* ---------- modal & drawer ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(24,5,12,.62);backdrop-filter:blur(4px);z-index:90;display:none}
+  .overlay.open{display:block}
+  .modal{position:fixed;inset:auto 0 0 0;z-index:95;background:var(--surface);border-radius:26px 26px 0 0;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:none;box-shadow:0 -20px 60px rgba(0,0,0,.4)}
+  @media (min-width:760px){.modal{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 40px));border-radius:26px;max-height:88vh}}
+  .modal.open{display:block}
+  .modal-in{padding:28px}
+  .modal-top{display:flex;gap:18px;align-items:flex-start}
+  .modal h3{font-size:1.8rem;margin:4px 0 0;line-height:1.15}
+  .modal-desc{color:var(--ink2);font-size:1.02rem;margin:16px 0 0}
+  .m-label{font-size:.72rem;font-weight:800;letter-spacing:.16em;color:var(--gold);margin:22px 0 9px}
+  .bag-note{display:flex;gap:11px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line-soft);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:.88rem;line-height:1.55;color:var(--ink2)}
+  .bag-note svg{flex:none;margin-top:1px}
+  .bag-note b{color:var(--ink)}
+  .grind-pills{display:flex;flex-wrap:wrap;gap:8px}
+  .gpill{border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:9px 15px;font-weight:800;font-size:.86rem;cursor:pointer;font-family:inherit;min-height:42px}
+  .gpill.on{background:var(--burg);border-color:var(--burg);color:#FFF6E3}
+  .grind-pills:has(> .gpill[data-amount]){flex-wrap:nowrap;gap:6px}
+  .grind-pills:has(> .gpill[data-amount]) .gpill{flex:1 1 0;min-width:0;white-space:nowrap;text-align:center;padding-left:4px;padding-right:4px;font-size:.8rem}
+  .chan-table{width:100%;border-collapse:collapse;font-size:.95rem}
+  .chan-table td{padding:10px 4px;border-bottom:1px solid var(--line-soft)}
+  .chan-table td:last-child{text-align:right;font-weight:800;font-family:"Playfair Display",serif;font-size:1.1rem}
+  .chan-table tr.hl td{color:var(--burg);font-weight:700}
+  @media (prefers-color-scheme: dark){.chan-table tr.hl td{color:var(--gold-bright)}}
+  .modal-price{font-family:"Playfair Display",serif;font-size:2.35rem;font-weight:800;line-height:1.05;color:var(--burg);margin:2px 0 0}
+  @media (prefers-color-scheme: dark){.modal-price{color:var(--gold-bright)}}
+  .modal-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+  .modal-sample{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border:1.5px dashed rgba(185,138,47,.55);border-radius:14px;background:rgba(185,138,47,.07);font-size:.9rem;line-height:1.45}
+  .modal-sample .btn{flex:none}
+  @media (max-width:520px){.modal-sample{flex-direction:column;align-items:stretch;text-align:center}}
+  .sample-card{outline:2px solid rgba(185,138,47,.55);outline-offset:-2px}
+  .sample-go{display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .x-btn{margin-left:auto;background:var(--surface2);border:1px solid var(--line);width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--ink);flex:none}
+  .drawer{position:fixed;inset:0;width:100%;background:var(--surface);z-index:96;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility 0s linear .18s;display:flex;flex-direction:column}
+  .drawer.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .18s ease,visibility 0s}
+  @media (min-width:760px){.drawer{left:auto;width:min(600px,100vw);box-shadow:-20px 0 60px rgba(0,0,0,.35)}}
+  .drawer-head{padding:18px 22px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:12px;flex:none}
+  .drawer-head h3{margin:0;font-size:1.4rem}
+  .drawer-continue{padding:10px 22px 12px;border-bottom:1px solid var(--line-soft);flex:none}
+  .drawer-continue .btn{width:100%;justify-content:center}
+  .drawer-body{padding:20px 22px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;flex:1 1 auto;min-height:0}
+  .co-block{margin-top:4px}
+  .co-block p{font-size:.82rem;color:var(--muted);line-height:1.5}
+  .d-item{display:flex;gap:16px;padding:16px;margin-bottom:14px;background:var(--surface2);border:1px solid var(--line-soft);border-radius:16px;box-shadow:var(--card-shadow);align-items:flex-start}
+  .d-item b{display:block;line-height:1.25}
+  .d-item span{font-size:.82rem;color:var(--muted);font-weight:600}
+  .d-item .d-name{display:block;font-family:"Playfair Display",serif;font-size:1.18rem;font-weight:800;color:var(--ink);line-height:1.2}
+  .d-item .d-sub{display:block;font-size:.92rem;color:var(--ink2);font-weight:700;margin-top:3px;line-height:1.4}
+  .d-item .dp{margin-left:auto;font-family:"Playfair Display",serif;font-weight:800;font-size:1.22rem;color:var(--burg);white-space:nowrap}
+  @media (prefers-color-scheme: dark){.d-item .dp{color:var(--gold-bright)}}
+  .d-rm{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.05rem;padding:6px;min-height:36px;min-width:36px}
+  .qty-ctl{display:inline-flex;align-items:center;gap:2px;border:1.5px solid var(--line);border-radius:999px;padding:3px;margin-top:8px;background:var(--surface)}
+  .qty-ctl button{width:36px;height:36px;min-height:36px;border:0;background:var(--surface2);font-size:1.05rem;font-weight:800;color:var(--burg);cursor:pointer;border-radius:50%;display:grid;place-items:center}
+  .qty-ctl button:active{transform:scale(.92)}
+  @media (prefers-color-scheme: dark){.qty-ctl button{color:var(--gold-bright)}}
+  .qty-ctl b{min-width:28px;text-align:center;font-size:.95rem}
+  .qty-ctl.lg button{width:42px;height:42px;min-height:42px;font-size:1.15rem}
+  .qty-ctl.lg b{min-width:34px;font-size:1.05rem}
+  /* card in-cart stepper */
+  .card-qty{display:flex;align-items:center;gap:8px;flex:1.2}
+  .card-qty .qty-ctl{margin-top:0;flex:1;justify-content:space-between}
+  .in-cart-note{font-size:.76rem;font-weight:800;color:var(--burg);letter-spacing:.02em}
+  @media (prefers-color-scheme: dark){.in-cart-note{color:var(--gold-bright)}}
+  .card-incart{display:flex;flex-direction:column;gap:7px;flex:1.35}
+  .card-incart-row{display:flex;align-items:center;gap:8px}
+  .btn-viewcart{flex:1;background:var(--gold-bright);border:1.5px solid var(--gold-bright);color:#3D0A18;border-radius:999px;font-weight:800;font-family:inherit;cursor:pointer;padding:11px 8px;font-size:.86rem;min-height:46px;white-space:nowrap}
+  /* drawer item upgrades */
+  .d-thumb{width:92px;height:114px;flex:none;border-radius:12px;overflow:hidden;border:1px solid var(--line-soft);background:var(--surface)}
+  .d-thumb img{width:100%;height:100%;object-fit:cover}
+  .d-meta{font-size:.86rem;color:var(--ink2);font-weight:700;line-height:1.5;margin-top:4px}
+  .d-meta b{color:var(--ink)}
+  .d-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .d-link{background:none;border:0;color:var(--burg);font-weight:800;font-size:.85rem;cursor:pointer;padding:10px 8px;min-height:44px;font-family:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center}
+  @media (prefers-color-scheme: dark){.d-link{color:var(--gold-bright)}}
+  .d-remove{background:transparent;border:1.5px solid rgba(155,44,44,.5);border-radius:999px;color:#9B2C2C;font-weight:800;font-size:.85rem;cursor:pointer;padding:10px 18px;min-height:44px;font-family:inherit}
+  @media (prefers-color-scheme: dark){.d-remove{color:#F0A3A3;border-color:rgba(240,163,163,.55)}}
+  .cart-summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .cart-chip{background:var(--surface2);border:1px solid var(--line-soft);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;color:var(--ink2)}
+  .cart-chip b{color:var(--burg)} @media (prefers-color-scheme: dark){.cart-chip b{color:var(--gold-bright)}}
+  .clear-cart{width:100%;background:none;border:1px dashed var(--line);border-radius:999px;padding:10px;font-weight:800;font-family:inherit;cursor:pointer;color:var(--muted);font-size:.85rem;min-height:44px;margin-top:14px}
+  .clear-cart.confirm{border-color:#C0392B;color:#9B2C2C;background:#FBEAEA}
+  @media (prefers-color-scheme: dark){.clear-cart.confirm{background:#3A1420;color:#F3C1C1}}
+  .empty-cart{text-align:center;padding:28px 8px 10px}
+  .empty-cart .ec-ic{width:72px;height:72px;border-radius:50%;background:var(--surface2);border:1px solid var(--line-soft);display:grid;place-items:center;margin:0 auto 14px}
+  .empty-cart h4{font-family:"Playfair Display",serif;font-size:1.35rem;margin:0 0 6px}
+  .empty-cart p{color:var(--muted);margin:0 0 18px;font-size:.92rem;line-height:1.55}
+  .list-count.bump{animation:bump .35s ease}
+  @keyframes bump{30%{transform:scale(1.35)}}
+  .toast{cursor:pointer}
+  .toast .t-action{text-decoration:underline;text-underline-offset:3px;margin-left:8px;color:var(--gold-bright);white-space:nowrap}
+  .modal-qty-row{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+  .modal-qty-row .m-label{margin:0}
+  .modal-incart{background:var(--surface2);border:1px solid var(--line-soft);border-radius:14px;padding:11px 14px;font-size:.88rem;color:var(--ink2);margin-top:14px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+  .modal-incart b{color:var(--burg)} @media (prefers-color-scheme: dark){.modal-incart b{color:var(--gold-bright)}}
+  .grind-sel{margin-top:7px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:3px 8px 3px 12px;font:inherit;font-size:.8rem;font-weight:700;color:var(--ink);min-height:36px;cursor:pointer;max-width:190px}
+  .drawer .qty-ctl button{width:44px;height:44px;min-height:44px;font-size:1.15rem}
+  .drawer .qty-ctl b{min-width:32px;font-size:1rem}
+  .drawer .grind-sel{min-height:44px;font-size:.88rem;max-width:250px;padding:6px 10px 6px 14px}
+  .ship-rows{border-top:1px solid var(--line-soft);padding-top:12px;display:grid;gap:7px;font-size:.92rem}
+  .ship-rows .row{display:flex;justify-content:space-between;gap:12px}
+  .ship-rows .row span{color:var(--ink2)}
+  .ship-rows .row b{font-weight:800;white-space:nowrap}
+  .ship-rows .grand{border-top:1px dashed var(--line);padding-top:9px;font-size:1.02rem}
+  .ship-rows .grand b{font-family:"Playfair Display",serif;font-size:1.3rem;color:var(--burg)}
+  @media (prefers-color-scheme: dark){.ship-rows .grand b{color:var(--gold-bright)}}
+  .state-sel{width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;font:inherit;font-weight:700;color:var(--ink);min-height:46px;cursor:pointer;margin:4px 0 2px}
+  .co-form{display:grid;gap:9px;margin-top:14px}
+  .co-form input{width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 13px;font:inherit;color:var(--ink);min-height:46px}
+  .co-form input::placeholder{color:var(--muted)}
+  .co-form .two{display:grid;grid-template-columns:1fr 110px;gap:9px}
+  .co-err{display:none;background:#FBEAEA;border:1px solid #D9A0A0;color:#7A1F1F;border-radius:12px;padding:10px 13px;font-size:.86rem;font-weight:700}
+  @media (prefers-color-scheme: dark){.co-err{background:#3A1420;border-color:#7E3B4D;color:#F3C1C1}}
+  .order-ok{text-align:center;padding:10px 4px}
+  .order-ok .ok-ic{width:64px;height:64px;border-radius:50%;background:var(--burg);display:grid;place-items:center;margin:8px auto 14px}
+  .order-no{font-family:"Playfair Display",serif;font-size:1.7rem;font-weight:800;color:var(--burg);letter-spacing:.04em}
+  @media (prefers-color-scheme: dark){.order-no{color:var(--gold-bright)}}
+  .order-lines{text-align:left;margin-top:16px}
+
+  /* ---------- quick shop menu (owner 2026-12-27): Shop opens the coffee
+     menu in place — no scrolling. Desktop: dropdown under the header.
+     Phone: full-width bottom sheet. Rows open the product window; the
+     round + adds 1 lb Whole Bean in one tap. ---------- */
+  .qmenu{position:fixed;inset:auto 0 0 0;z-index:97;background:var(--surface);border-radius:26px 26px 0 0;max-height:92vh;display:none;flex-direction:column;box-shadow:0 -20px 60px rgba(24,5,12,.35);overflow:hidden}
+  .qmenu.open{display:flex}
+  @media (min-width:760px){.qmenu{inset:84px auto auto 50%;transform:translateX(-50%);width:min(700px,calc(100vw - 40px));max-height:min(80vh,780px);border-radius:24px;border:1px solid var(--line-soft)}}
+  .qmenu-head{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 8px;flex:none}
+  .qmenu-head h3{margin:0;font-size:1.45rem;line-height:1.15}
+  .qmenu-sub{color:var(--muted);font-size:.84rem;font-weight:600;margin-top:3px;line-height:1.45}
+  .qmenu-sub b{color:var(--burg)}
+  @media (prefers-color-scheme: dark){.qmenu-sub b{color:var(--gold-bright)}}
+  .qmenu-search{padding:4px 20px 12px;border-bottom:1px solid var(--line-soft);flex:none}
+  .qmenu-search input{width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:inherit;font-size:.95rem;color:var(--ink)}
+  .qmenu-search input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .qmenu-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 12px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));flex:1 1 auto;min-height:0}
+  .qm-cat{font-size:.72rem;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin:16px 8px 4px}
+  .qm-row{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;cursor:pointer}
+  .qm-row:hover,.qm-row:active{background:var(--surface2)}
+  .qm-name{flex:1 1 auto;font-weight:700;font-size:.97rem;line-height:1.25;color:var(--ink);min-width:0}
+  .qm-tag{display:inline-block;vertical-align:2px;margin-left:7px;font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 7px}
+  .qm-price{font-family:"Playfair Display",serif;font-weight:800;font-size:1.02rem;color:var(--burg);flex:none}
+  @media (prefers-color-scheme: dark){.qm-price{color:var(--gold-bright)}}
+  .qm-add{flex:none;width:42px;height:42px;border-radius:50%;background:var(--burg);color:#FFF6E3;font-size:1.4rem;line-height:1;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0}
+  .qm-add:active{transform:scale(.92)}
+  .qm-add.added{background:var(--gold);color:#2A1210}
+  .qm-empty{padding:28px 12px;text-align:center;color:var(--muted);font-weight:600}
+
+  .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);opacity:0;visibility:hidden;pointer-events:none;background:var(--burg-deep);color:#FFF6E3;border:1px solid var(--gold);padding:13px 46px 13px 22px;border-radius:999px;font-weight:800;font-size:.92rem;z-index:120;transition:transform .35s ease,opacity .3s ease,visibility 0s linear .4s;box-shadow:0 16px 40px rgba(0,0,0,.35);max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .35s ease,opacity .3s ease,visibility 0s}
+  .toast .t-close{position:absolute;top:50%;right:7px;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid rgba(234,217,174,.55);background:transparent;color:#EAD9AE;font-size:.95rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;font-family:inherit}
+  .sample-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+  @media (max-width:820px){.sample-wrap{grid-template-columns:1fr}}
+  .sample-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sample-photos img{width:100%;height:300px;object-fit:cover;border-radius:18px;border:1px solid var(--line-soft);display:block}
+  /* Samples photos on phones (owner fix 2026-12-27, kept 2026-12-28): side-by-side, 4/5, never full-width stacked */
+  @media (max-width:820px){.sample-photos img{height:auto;aspect-ratio:4/5}}
+  .sample-card{background:var(--surface2);border:1px solid var(--line-soft);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+  .sample-card .btn-add{flex:none;width:100%}
+  .sample-price{font-family:"Playfair Display",serif;font-size:1.9rem;color:var(--burg)}
+  @media (prefers-color-scheme: dark){.sample-price{color:var(--gold-bright)}}
+  .sample-card label{font-weight:800;font-size:.85rem;color:var(--ink2)}
+  .sample-card select{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:.95rem;min-height:48px}
+  .sample-meta{display:flex;flex-wrap:wrap;gap:8px}
+  .sample-chip{background:var(--surface);border:1px solid var(--line-soft);border-radius:999px;padding:6px 11px;font-size:.78rem;font-weight:800;color:var(--ink2)}
+  .sample-note{font-size:.85rem;color:var(--muted);line-height:1.55}
+  .gift-strip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;padding:16px 18px;background:var(--surface2);border:1px solid var(--line-soft);border-radius:16px}
+  .gift-strip-label{font-weight:800;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-right:4px}
+  .gift-strip-item{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font:inherit;font-size:.88rem;font-weight:700;color:var(--ink);cursor:pointer;text-decoration:none}
+
+/* Product-first storefront: keep all products and existing hero media. */
+#shop{padding-top:clamp(18px,3vw,36px);scroll-margin-top:115px}
+#shop .shop-intro{max-width:none;position:relative}
+.shop-intro h1{font-size:clamp(1.7rem,4vw,2.8rem);line-height:1.08;margin:0 0 5px;letter-spacing:-.02em}
+.shop-intro p{font-size:.96rem;margin:0;color:var(--ink2)}
+.shop-shortcuts{display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px;margin-top:6px;font-size:.88rem;font-weight:800}
+.shop-shortcuts a,.shop-shortcuts button{color:var(--burg);text-decoration:underline}
+.shop-shortcuts button{padding:0;border:0;background:none;font:inherit;min-height:44px}
+.shop-shortcuts a{display:inline-flex;align-items:center;min-height:44px}
+@media(prefers-color-scheme:dark){.shop-shortcuts a,.shop-shortcuts button{color:var(--gold-bright)}}
+#shop .toolbar{margin-top:10px}
+#shop .results-line{margin:10px 2px}
+#coffee-ritual,#samples{scroll-margin-top:115px}
+@media(max-width:820px){
+  #shop{padding-top:14px}
+  #shop .wrap{padding-inline:14px}
+  .shop-intro h1{font-size:1.65rem}
+  .shop-intro p{font-size:.84rem}
+  .shop-shortcuts{font-size:.81rem;gap:4px 12px;margin-top:2px}
+  #shop .toolbar{margin-top:4px}
+  #shop .results-line{margin:8px 2px;gap:4px}
+  #shop .results-line b{font-size:1rem}
+  #shop .results-line span{font-size:.74rem}
+}
+@media(max-width:620px){
+  #shop .grid{gap:12px}
+  #shop .card-photo,#shop .skel-photo{height:132px}
+  #shop .card-photo .ph-bag{width:88px}
+  #shop .card-top{padding:8px 14px 0;gap:9px}
+  #shop .card-top .bean-pile{display:none}
+  #shop .card h3{font-size:1.24rem;margin-top:2px}
+  #shop .badge{margin-top:4px}
+  #shop .card-body{padding:7px 14px 0}
+  #shop .card-body .card-price{order:-2;margin:2px 0 5px;padding:0;border:0}
+  #shop .card-body .card-grindrow{order:-1;margin:2px 0 6px}
+  #shop .card-body .card-desc{font-size:.82rem;line-height:1.45}
+  #shop .card-body .card-notes{margin-top:5px}
+  #shop .card-ship{margin:5px 0 0}
+  #shop .card-actions{padding:8px 14px 12px}
+  #shop .price{font-size:1.5rem}
+}
+
+
+/* Keep the first row's photos, name, price and purchase controls within hand reach.
+   Scope wins over late legacy homepage overrides; no catalog or checkout code changes. */
+main#top > section#shop{padding-top:clamp(14px,2vw,24px)}
+#shop .shop-intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 16px}
+#shop .shop-intro h1{grid-column:1;font-size:clamp(1.65rem,3vw,2.35rem);margin:0 0 4px}
+#shop .shop-intro p{grid-column:1}
+#shop .shop-shortcuts{grid-column:2;grid-row:1/3;margin:0}
+#shop .toolbar{margin-top:9px}
+main#top #shop .pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;margin-top:7px;padding-bottom:3px}
+#shop .pills .pill{flex:none;white-space:nowrap}
+#shop .toolbar-body{padding-bottom:7px}
+#shop .card-photo,#shop .skel-photo{height:172px}
+#shop .card-top{padding:9px 16px 0;gap:8px}
+#shop .card-top .bean-pile{display:none}
+#shop .card h3{font-size:1.24rem;margin-top:2px}
+#shop .badge{margin-top:4px}
+#shop .card-body{padding:7px 16px 0}
+#shop .card-body .card-price{order:-2;margin:2px 0 5px;padding:0;border:0}
+#shop .card-body .card-grindrow{order:-1;margin:2px 0 6px}
+#shop .card-body .card-desc{font-size:.85rem;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;flex:none}
+#shop .card-body .card-notes{margin-top:5px;gap:4px}
+#shop .card-ship{margin:5px 0 0}
+#shop .card-actions{padding:8px 16px 12px}
+#shop .price{font-size:1.5rem}
+@media(max-width:820px){
+  #shop .shop-intro{display:block}
+  #shop .shop-shortcuts{margin:2px 0 0}
+  #shop .card-body,#shop .card-top{padding-inline:14px}
+  #shop .card-actions{padding-inline:14px}
+}
+@media(max-width:620px){#shop .card-photo,#shop .skel-photo{height:132px}}
+
+
+/* Mobile: two-line menu and repeated card metadata should not push purchase below the fold. */
+@media(max-width:620px){
+  header.top nav.mnav{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:4px;scrollbar-width:thin;padding:0 0 5px}
+  header.top nav.mnav a{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:6px 10px}
+  #shop .card-body .card-desc{-webkit-line-clamp:1}
+  #shop .card-body .card-notes{display:none}
+  #shop .card-ship{font-size:.74rem}
+}
+
+
+/* Keep the owner's portrait video flank fully inside the available stage.
+   Match sticky anchor offset to the compact mobile header. */
+@media (max-width:920px) and (orientation:portrait){
+  main#top #coffee-ritual .hero-stage{gap:8px}
+  main#top #coffee-ritual .hero-kedo{width:calc(24% - 4px);min-width:0}
+  main#top #coffee-ritual .slim-cup{width:calc(52% - 8px);max-width:340px;min-width:0}
+  main#top #coffee-ritual .hero-tag{white-space:normal;max-width:100%;line-height:1.3;font-size:.7rem;letter-spacing:.05em;padding:6px 10px}
+  main#top #coffee-ritual .hero-tag .dot{flex:none}
+}
+@media(max-width:620px){
+  #shop,#coffee-ritual,#samples{scroll-margin-top:148px}
+  #shop .toolbar{top:140px}
+}
+
+
+/* Product-first editorial media: original portrait clips sit beside useful copy,
+   not in large empty columns. No stretching or slicing the video frames. */
+#shop .coffee-motion[hidden]{display:none!important}
+#shop .coffee-motion{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,420px);gap:28px;align-items:center;background:linear-gradient(120deg,#3D0A18,#631c32);color:#FFF5E4;border-radius:24px;padding:24px clamp(18px,3vw,36px);overflow:hidden;box-shadow:var(--card-shadow)}
+.motion-copy{min-width:0}
+.motion-eyebrow{color:#E8C476;font-weight:800;letter-spacing:.16em;font-size:.76rem;margin:0 0 10px}
+.motion-copy h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(2rem,4.2vw,3.7rem);line-height:1.04;color:#FFF5E4;margin:0 0 12px}
+.motion-copy h2 span{display:inline-block}
+.motion-copy p:not(.motion-eyebrow){color:#F4DFC9;margin:0 0 16px;max-width:30rem}
+.motion-actions{display:flex;gap:8px;flex-wrap:wrap}
+.motion-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 15px;border-radius:99px;background:#E8C476;color:#3D0A18;font-weight:800;text-decoration:none;font-size:.87rem}
+.motion-actions a+a{background:transparent;border:1px solid #E8C476;color:#F7EBD9}
+.motion-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center;max-width:360px;width:100%;justify-self:center}
+.motion-videos figure{margin:0;min-width:0}
+.motion-videos .kedo-card{width:100%;max-width:160px;margin:auto;border-radius:15px;box-shadow:none;border-color:rgba(232,196,118,.42)}
+.motion-videos figcaption{font-size:.8rem;text-align:center;color:#F3DBB7;margin-top:5px;font-weight:700}
+.coffee-motion.motion-in .motion-words span{animation:coffeeWord 650ms ease-out both}
+.coffee-motion.motion-in .motion-words span:nth-child(2){animation-delay:140ms}
+.coffee-motion.motion-in .motion-words span:nth-child(3){animation-delay:280ms;color:#E8C476}
+.motion-words span:nth-child(3){color:#E8C476}
+@keyframes coffeeWord{from{opacity:.3;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+main#top #coffee-ritual .hero-stage{width:min(100%,340px);flex:none;justify-content:center;margin-inline:auto}
+main#top #coffee-ritual .slim-cup{width:100%;max-width:245px;height:auto;aspect-ratio:4/5;margin:0 auto}
+main#top #coffee-ritual .slim-cup img{object-fit:contain}
+#grind .grind-media{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,310px);align-items:center;gap:22px;margin-top:15px}
+#grind .grind-media .grind-panel{margin-top:0}
+#grind .grind-media .kedo-side,#brew .hl-row .kedo-side{width:100%;max-width:310px;display:grid;grid-template-columns:clamp(84px,11vw,126px) minmax(0,1fr);align-items:center;gap:13px;margin:0}
+#brew .hl-row{align-items:center;gap:22px}
+#brew .hl-row .kedo-side{width:min(310px,100%);flex:none}
+#grind .grind-media .kedo-cap,#brew .hl-row .kedo-cap{margin:0;text-align:left;font-size:.88rem}
+#story .kedo-divider{max-width:none;display:grid;grid-template-columns:minmax(100px,145px) minmax(0,1fr);align-items:center;gap:24px;padding:20px 26px;border-radius:20px;background:var(--surface2);text-align:left}
+#story .kedo-divider .kedo-cap{margin:0;text-align:left;font-size:1rem}
+#story .kedo-divider .kedo-cap strong{display:block;font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.4rem,2.8vw,2rem);color:var(--ink);margin-bottom:8px}
+#story .kedo-divider .kedo-cap span{display:block}
+footer .kedo-foot{display:grid;grid-template-columns:85px minmax(0,1fr);align-items:center;gap:12px;width:min(260px,100%);margin:0}
+footer .kedo-foot .kedo-cap{margin:0}
+@media(max-width:820px){
+  #grind .grind-media{grid-template-columns:1fr;gap:15px}
+  #grind .grind-media .kedo-side,#brew .hl-row .kedo-side{max-width:none;width:100%;grid-template-columns:95px minmax(0,1fr);padding:12px;border:1px solid var(--line-soft);border-radius:15px;margin:0}
+  #brew .hl-row{align-items:stretch}
+  #story .kedo-divider{grid-template-columns:100px minmax(0,1fr);gap:14px;padding:14px}
+  #story .kedo-divider .kedo-cap{font-size:.9rem}
+  footer .kedo-foot{width:min(340px,100%)}
+}
+@media(max-width:620px){
+  #shop .coffee-motion{grid-template-columns:1fr;gap:14px;padding:20px 16px}
+  .motion-videos{max-width:270px;gap:10px}
+  .motion-copy h2{font-size:2rem}
+  .motion-copy p:not(.motion-eyebrow){font-size:.9rem;margin-bottom:10px}
+  .motion-actions a{font-size:.8rem}
+  main#top #coffee-ritual .hero-stage{width:100%}
+  main#top #coffee-ritual .slim-cup{max-width:245px}
+}
+@media(prefers-reduced-motion:reduce){.coffee-motion.motion-in .motion-words span{animation:none!important;transform:none;opacity:1}}
+
+</style>
+<style id="beautify-layer">
+/* ===== CoffeeTurca beautify layer — slim hero, Kedo videos, spacing rhythm (layout live 2026-12-27) ===== */
+html,body{overflow-x:clip}
+h1,h2{overflow-wrap:break-word;text-wrap:balance}
+.sec-head p{line-height:1.62}
+main>section:not(#shop){padding-top:72px !important;padding-bottom:72px !important}
+::selection{background:#EAD9AE;color:#3D0A18}
+/* Guide rows (layout kept from the beautify pass) */
+.hl-row{display:flex;gap:38px;align-items:flex-start}
+.hl-row .sec-head{flex:1 1 auto;min-width:0}
+/* Kedo video cards — real coffee motion in the page's open spaces */
+.kedo-card{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 34px rgba(61,10,24,.22);line-height:0;background:#180810}
+.kedo-video{width:100%;height:auto;display:block;aspect-ratio:9/16;object-fit:cover}
+.kedo-cap{font-size:.9rem;color:var(--muted);margin:10px 2px 0;line-height:1.5}
+.kedo-divider{max-width:302px;margin:22px auto -4px;text-align:center}
+.kedo-divider .kedo-cap{text-align:center}
+.kedo-side{width:288px;flex:none}
+.kedo-foot{width:232px;flex:none}
+.kedo-foot .kedo-cap{font-size:.82rem}
+@media (max-width:820px){
+  .hl-row{flex-direction:column;gap:6px}
+  .kedo-side{width:min(280px,84vw);margin:12px auto 2px}
+  .kedo-divider{max-width:280px}
+  .kedo-foot{width:min(238px,72vw);margin:10px auto 2px}
+}
+/* Steam wisps over the mobile hero cup photo */
+.hero-cup,.slim-cup{position:relative}
+.slim-cup .steam{transform:translateX(-50%) scale(.72);transform-origin:bottom center;top:0}
+.steam{position:absolute;left:50%;top:6%;width:130px;height:150px;transform:translateX(-50%);pointer-events:none;z-index:2}
+.steam i{position:absolute;bottom:0;width:17px;height:66px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,252,245,.8),rgba(255,252,245,0) 70%);filter:blur(6px);opacity:0;animation:steamRise 4.4s ease-in-out infinite}
+.steam i:nth-child(1){left:16px;animation-delay:0s}
+.steam i:nth-child(2){left:56px;height:84px;animation-delay:1.5s}
+.steam i:nth-child(3){left:94px;animation-delay:2.9s}
+@keyframes steamRise{0%{transform:translate(0,16px) scaleY(.7);opacity:0}30%{opacity:.85}100%{transform:translate(9px,-58px) scaleY(1.25);opacity:0}}
+@media (prefers-reduced-motion: reduce){.steam{display:none}}
+
+/* --- Owner layout pass 2026-12-27: slim welcome + samples/shelf first, story last --- */
+.hero.slim .hero-in{display:flex;align-items:center;gap:30px;padding:26px 20px 30px}
+.hero.slim .hero-copy{flex:1;min-width:0;container-type:normal}
+.hero.slim :is(h1,.ritual-heading){font-size:clamp(2rem,4.4vw,3.2rem);margin:14px 0 0}
+.hero.slim .hero-ctas{margin-top:20px}
+.hero.slim .slim-cup{flex:none;width:320px;height:215px;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 44px rgba(61,10,24,.26)}
+.hero.slim .slim-cup img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+@media (max-width:920px){.hero.slim .hero-in{flex-direction:column;align-items:stretch;gap:18px;padding:22px 20px 26px}.hero.slim .slim-cup{width:100%;height:190px}}
+.story-intro{max-width:46rem;margin:0 auto 36px;text-align:center}
+.story-intro .tr{font-style:italic;font-size:1.18rem;color:var(--burg)}
+.story-intro .lead-dark{color:var(--muted);margin-top:10px;line-height:1.65}
+.modal-sample{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border:1.5px dashed rgba(185,138,47,.55);border-radius:14px;background:rgba(185,138,47,.07);font-size:.9rem;line-height:1.45}
+.modal-sample .btn{flex:none}
+@media (max-width:520px){.modal-sample{flex-direction:column;align-items:stretch;text-align:center}}
+.sample-card{outline:2px solid rgba(185,138,47,.55);outline-offset:-2px}
+.sample-go{display:flex;align-items:center;justify-content:center;text-decoration:none}
+
+/* --- Owner pass 2026-12-27 (2): compact welcome — badge one line, headline near one line,
+       CTAs side by side, cezve strip shorter; samples heading lands in the first screen --- */
+.hero.slim .hero-in{gap:26px;padding:20px 20px 22px}
+.hero.slim .hero-tag{font-size:.62rem;letter-spacing:.05em;padding:6px 11px;gap:7px;white-space:nowrap;max-width:100%}
+.hero.slim .hero-tag .dot{width:7px;height:7px}
+.hero.slim :is(h1,.ritual-heading){font-size:clamp(1.55rem,3.4vw,2.5rem);margin:10px 0 0;line-height:1.05}
+.hero.slim .hero-ctas{margin-top:16px;gap:10px;flex-wrap:nowrap}
+.hero.slim .hero-ctas .btn{flex:1 1 0;justify-content:center;padding:11px 14px;min-height:45px;font-size:.92rem;white-space:nowrap}
+.hero.slim .hero-ctas .btn-hero{font-size:.95rem;padding:11px 16px;min-height:45px;box-shadow:0 10px 24px rgba(212,169,78,.32)}
+.hero.slim .slim-cup{width:300px;height:185px}
+@media (max-width:920px){
+  .hero.slim .hero-in{flex-direction:column;align-items:stretch;gap:13px;padding:16px 20px 18px}
+  .hero.slim .hero-ctas{margin-top:14px}
+  .hero.slim .slim-cup{width:100%;height:118px}
+}
+/* --- Owner pass 2026-12-27 (3): hero photo shown WHOLE (contain, no crop — cezve + cup + scene),
+       sample button removed from the welcome (the Samples section below carries it) --- */
+.hero.slim .slim-cup{width:192px;height:240px;aspect-ratio:4/5;background:#150409}
+.hero.slim .slim-cup img{object-fit:contain;object-position:center}
+.hero.slim .slim-cup .steam{top:auto;bottom:36%;left:62%}
+@media (max-width:920px){
+  .hero.slim .slim-cup{width:200px;height:250px;margin:0 auto}
+}
+/* --- Owner pass 2026-12-27 (4): Kedo clips flank the hero photo on wide screens —
+       plain in-place videos (no links, no navigation); hidden on narrow screens, photo unchanged --- */
+.hero-stage{display:flex;align-items:center;justify-content:center;gap:16px}
+.hero-kedo{display:none}
+@media (min-width:921px){
+  .hero-kedo{display:block;width:135px;flex:none}
+}
+/* Steam repositioned onto the cup rim only (owner 2026-12-27: steam must rise from the cup, not the cezve;
+   photo 720x900 = frame 4/5, so % map 1:1 — cup centre x≈64%, rim top y≈56% from top = bottom 44%) */
+.hero.slim .slim-cup .steam{left:64%;bottom:43.5%;width:54px;height:60px;transform:translateX(-50%)}
+.hero.slim .slim-cup .steam i{width:9px;height:34px;filter:blur(4px)}
+.hero.slim .slim-cup .steam i:nth-child(1){left:6px}
+.hero.slim .slim-cup .steam i:nth-child(2){left:22px;height:44px}
+.hero.slim .slim-cup .steam i:nth-child(3){left:38px}
+/* Samples heading centred (owner 2026-12-27); the section now sits in the standard .wrap like every other section */
+#samples .sec-head{margin-inline:auto;text-align:center}
+/* --- Owner pass 2026-12-27 (5): video cards filled edge-to-edge (card = ratio box in the
+       video's own 480:854 ratio; the video absolutely fills it, so no empty band can appear
+       in any browser) + sample card accordion (details closed by default, card slims down) --- */
+.kedo-card{position:relative;aspect-ratio:480/854}
+.kedo-card .kedo-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sample-details-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:none;border:none;border-top:1px solid var(--line-soft);padding:12px 4px 0;font:inherit;font-weight:800;font-size:.92rem;color:var(--burg);cursor:pointer}
+@media (prefers-color-scheme: dark){.sample-details-btn{color:var(--gold-bright)}}
+.sample-details-btn .sd-chev{display:inline-block;transition:transform .25s ease}
+.sample-details-btn[aria-expanded="true"] .sd-chev{transform:rotate(180deg)}
+.sample-details{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.sample-details.open{grid-template-rows:1fr}
+.sample-details>.sd-in{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:12px}
+@media (prefers-reduced-motion: reduce){.sample-details,.sample-details-btn .sd-chev{transition:none}}
+/* --- Owner pass 2026-12-27 (6): the hero photo fills the screen on portrait phones
+       (owner correction 21:08: the screenshot was PORTRAIT — the photo sat at 200px in
+       the middle with dark voids either side). Full frame, never cropped; height follows
+       the 4/5 ratio. The flanking videos stay only where the layout genuinely has room:
+       landscape mid widths and the wide row layout. --- */
+@media (max-width:920px) and (orientation:portrait){
+  .hero.slim .slim-cup{width:min(92vw,700px);height:auto;flex:none}
+}
+@media (min-width:700px) and (max-width:920px) and (orientation:landscape){
+  .hero-kedo{display:block;flex:none;width:clamp(130px,20vw,180px)}
+  .hero.slim .hero-stage{width:100%;justify-content:space-between;gap:14px}
+  .hero.slim .slim-cup{width:min(315px,37vw);height:auto;margin:0}
+}
+@media (min-width:921px){
+  .hero-kedo{width:clamp(140px,13.5vw,180px)}
+  .hero.slim .slim-cup{width:clamp(200px,17.5vw,244px);height:auto}
+}
+/* --- Owner pass 2026-12-28: hero Kedo clips must ALSO show on portrait phones
+       (base .hero-kedo{display:none} hid them under 921px; only the CSS hid them —
+       muted+playsinline and the lazy loader were already mobile-safe).
+       Phone row mirrors the desktop flank: clip · photo · clip, photo whole (contain). --- */
+@media (max-width:920px) and (orientation:portrait){
+  .hero.slim .hero-stage{gap:10px;width:100%}
+  .hero-kedo{display:block;flex:none;width:clamp(72px,22vw,104px)}
+  .hero.slim .slim-cup{width:47vw;max-width:340px;height:auto;flex:none}
+}
+
+/* --- Owner pass 2026-12-28 (9): re-applied on the product-first layout (3dace60) ---
+   (a) Phone quick-nav = ONE thin row (owner: "Telefondaki banner dik duruyor —
+       web'deki gibi geniş ince olsun"). The base <=820px rule still wrapped the
+       7 links into two rows, and the <=620px nowrap row kept 44px links that
+       overflow-scroll. Now one nowrap row at every phone width, links flexing
+       to fit, ~35px tall. Selectors carry the header's own specificity and
+       this layer comes last, so the row wins over both earlier rules. --- */
+@media (max-width:820px){
+  header.top nav.mnav{flex-wrap:nowrap;gap:1px;padding:0 0 7px;overflow-x:visible}
+  header.top nav.mnav a{flex:1 1 auto;min-width:0;min-height:0;font-size:.66rem;letter-spacing:-.01em;padding:6px 2px}
+}
+
+</style>
+<script>
+/* Early-click queue (2026-12-27): the app code loads from the external
+   app-v17.js at the end of the body. A visitor who taps Shop, Gift Card or
+   a gift-strip button BEFORE that file arrives hits an inline onclick whose
+   function is not defined yet — a ReferenceError, and the tap is lost. This
+   head stub listens for clicks in the capture phase: while the handler
+   named in the element's inline onclick is not yet a function, it stops
+   the click (no error, no "#" jump) and queues the call; a short poll then
+   replays each queued call, in order, as soon as the real app function
+   exists — an early Shop tap finds the menu open once loading finishes.
+   Once the app is loaded the stub never interferes, so behaviour is
+   unchanged. It deliberately defines NO global handler names, so the boot
+   guard below still sees the app as not-booted until the real script runs. */
+(function(){
+  var queue = [], timer = null, deadline = 0;
+  function parseCall(attr){
+    var m = /^\s*([A-Za-z_$][\w$]*)\s*\(([\s\S]*?)\)\s*;?\s*(?:return\s+false\s*;?)?\s*$/.exec(attr || "");
+    if(!m) return null;
+    var args = [], raw = m[2].replace(/^\s+|\s+$/g, ""), i, s, q;
+    if(raw){
+      var parts = raw.split(",");
+      for(i = 0; i < parts.length; i++){
+        s = parts[i].replace(/^\s+|\s+$/g, "");
+        if(/^-?\d+(\.\d+)?$/.test(s)) args.push(Number(s));
+        else if((q = /^'([\s\S]*)'$/.exec(s)) || (q = /^"([\s\S]*)"$/.exec(s))) args.push(q[1]);
+        else if(s === "true") args.push(true);
+        else if(s === "false") args.push(false);
+        else args.push(undefined);
+      }
+    }
+    return { name: m[1], args: args };
+  }
+  function arm(){
+    if(timer) return;
+    deadline = Date.now() + 60000;
+    timer = setInterval(function(){
+      var i = 0;
+      while(i < queue.length){
+        var c = queue[i];
+        if(typeof window[c.name] === "function"){
+          queue.splice(i, 1);
+          try{ window[c.name].apply(null, c.args); }catch(e){}
+        } else i++;
+      }
+      if(!queue.length || Date.now() > deadline){ clearInterval(timer); timer = null; }
+    }, 50);
+  }
+  document.addEventListener("click", function(e){
+    var el = (e.target && e.target.closest) ? e.target.closest("[onclick]") : null;
+    if(!el) return;
+    var call = parseCall(el.getAttribute("onclick"));
+    if(!call) return;
+    if(typeof window[call.name] === "function") return;
+    e.preventDefault();
+    e.stopPropagation();
+    queue.push(call);
+    arm();
+  }, true);
+})();
+</script>
+<script>
+/* Boot guard (2026-12-27): this page ships as one large file and the whole
+   app script sits near the end of it. An incomplete download (deploy
+   propagation window, dropped transfer) leaves only the skeleton: nav and
+   headings render, but the product grid stays empty and menu handlers are
+   undefined. If the app has not booted shortly after the document finishes
+   loading, reload ONCE from a cache-busting URL so the browser pulls a
+   fresh, complete copy. The ctboot marker in the URL (plus a session flag)
+   makes a reload loop impossible. */
+(function(){
+  function booted(){ return typeof window.openQMenu === "function"; }
+  function check(){
+    if(booted()){ try{ sessionStorage.removeItem("ctBootRetry"); }catch(e){} return; }
+    if(/[?&]ctboot=/.test(location.search)) return;
+    try{
+      if(sessionStorage.getItem("ctBootRetry")) return;
+      sessionStorage.setItem("ctBootRetry","1");
+    }catch(e){}
+    location.replace(location.pathname + "?ctboot=" + Date.now() + location.hash);
+  }
+  function arm(ms){ setTimeout(check, ms); }
+  if(document.readyState !== "loading") arm(2500);
+  document.addEventListener("DOMContentLoaded", function(){ arm(2500); });
+  window.addEventListener("load", function(){ arm(1200); });
+})();
+</script>
+
+<style id="compact-section-system">
+/* Shared rhythm for non-shopping content; retain original type, images and commerce. */
+:root{--section-gap:clamp(24px,3.5vw,42px);--panel-gap:clamp(12px,2vw,20px);--panel-pad:clamp(14px,2vw,22px);--section-title:clamp(1.48rem,2.5vw,2rem)}
+main#top>section:not(#shop){padding-block:var(--section-gap)!important;scroll-margin-top:96px}
+main#top>#shop{scroll-margin-top:96px}
+main#top>section:not(#shop) .wrap{max-width:1120px}
+main#top>section:not(#shop) .sec-head{max-width:55rem}
+main#top>section:not(#shop) .sec-head h2{font-size:var(--section-title);line-height:1.14;margin:0 0 8px}
+main#top>section:not(#shop) .sec-head p{font-size:.95rem;line-height:1.55}
+main#top>section:not(#shop) .rule{margin-top:12px;width:60px}
+#samples .sample-wrap{margin-top:14px;gap:var(--panel-gap);grid-template-columns:minmax(240px,1fr) minmax(280px,1fr);align-items:start;max-width:900px;margin-inline:auto}
+#samples .sample-photos{display:flex;justify-content:center;align-items:center;gap:12px}
+#samples .sample-photos img{height:clamp(130px,17vw,205px);width:auto;max-width:47%;aspect-ratio:auto;object-fit:contain;background:var(--surface2);border-radius:14px}
+#samples .sample-card{padding:var(--panel-pad);gap:8px;border-radius:16px}
+#samples .sample-price{font-size:1.55rem;line-height:1.25}
+#samples .sample-card select{min-height:46px;font-size:16px;padding:8px 12px}
+#samples .sample-card .btn-add,#samples .sample-details-btn{min-height:44px}
+#samples .sample-details-btn{padding:8px 4px 0}
+#grind .grind-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+#grind .gtab{min-height:52px;padding:10px 12px;border-radius:13px}
+#grind .gtab b{font-size:1rem;line-height:1.15}
+#grind .gtab span{font-size:.76rem;line-height:1.3}
+#grind .grind-panel{padding:var(--panel-pad);gap:14px;border-radius:16px;grid-template-columns:52px minmax(0,1fr) minmax(0,auto)}
+#grind .grind-panel .big-bean{width:48px;height:48px}
+#grind .big-bean svg{width:30px;height:30px}
+#grind .grind-panel h3{font-size:1.22rem}
+#grind .grind-panel p{font-size:.88rem;line-height:1.5}
+#grind .grind-meta b{font-size:1rem}
+#grind .grind-meta span{font-size:.73rem}
+#brew .brew-grid,#cellar .cellar-grid{gap:var(--panel-gap);margin-top:16px}
+#brew .brew-card,#cellar .cellar-card{border-radius:16px;padding:var(--panel-pad)}
+#brew .brew-card h3{font-size:1.2rem;line-height:1.15}
+#brew .brew-card .brew-sub{margin-bottom:8px;font-size:.8rem}
+#brew .brew-rows{gap:4px}
+#brew .brew-rows .row{font-size:.82rem;gap:6px;padding-top:5px;overflow-wrap:anywhere}
+#brew .brew-note{font-size:.9rem;line-height:1.55;margin-top:4px}
+#cellar .cellar-card .num{font-size:1.85rem}
+#cellar .cellar-card b{margin-top:5px;font-size:.95rem}
+#cellar .cellar-card p{font-size:.85rem;line-height:1.48}
+#cellar .ship-band,#cellar .pay-band{margin-top:14px;padding:var(--panel-pad);gap:14px;border-radius:16px}
+#cellar .ship-band{grid-template-columns:42px minmax(0,1fr)}
+#cellar .ship-band .ic{width:40px;height:40px;border-radius:10px}
+#cellar .ship-band h3,#cellar .pay-band h3{font-size:1.22rem}
+#cellar .ship-band p,#cellar .pay-band p{font-size:.88rem;line-height:1.5}
+#cellar .pay-chips{gap:6px;margin-left:0}
+#cellar .pay-chip{font-size:.76rem;padding:6px 9px}
+#faq .faq{margin-top:14px;gap:8px;max-width:900px}
+#faq details,.story-more{padding:0 14px;border-radius:14px;box-shadow:none}
+#faq summary,.story-more summary{font-family:inherit;font-size:.94rem;line-height:1.35;min-height:44px;padding:9px 0}
+#faq details p,.story-more-copy p{margin:0 0 12px;font-size:.9rem;line-height:1.55}
+#returns>.wrap>p{max-width:850px;font-size:.91rem;line-height:1.55;margin:12px 0}
+main .cta{padding:var(--panel-pad);gap:var(--panel-gap);border-radius:18px;grid-template-columns:minmax(0,1fr) minmax(120px,.48fr)}
+main .cta h2{font-size:var(--section-title);line-height:1.2}
+main .cta p{font-size:.9rem}
+main .cta img{height:clamp(125px,15vw,190px);object-fit:contain;background:rgba(255,255,255,.06)}
+main .cta .btn-gold{margin-top:12px;min-height:44px}
+#story .story-intro{margin:0 auto 18px}
+#story .story-intro .tr{font-size:1rem}
+#story .story-intro .lead-dark{font-size:.92rem;line-height:1.55;margin-top:6px}
+#story .split{gap:var(--panel-gap);align-items:start}
+#story .split+.split,#story .kedo-divider+.split{margin-top:20px!important}
+#story .story-more{margin-top:12px;border:1px solid var(--line-soft)}
+#story .story-more-copy p{margin-top:8px!important}
+#story .story-points{margin-top:14px;gap:8px}
+#story .spoint{padding:12px;gap:10px;border-radius:14px}
+#story .spoint .ic{width:34px;height:34px;border-radius:10px}
+#story .spoint b{font-size:.91rem}
+#story .spoint p{font-size:.84rem;line-height:1.5}
+#story .logo-card,#story .split .photo{border-radius:16px;max-width:360px;width:100%;margin-inline:auto}
+#story .logo-card{padding:14px}
+#story .logo-card img,#story .split .photo img{height:clamp(155px,22vw,260px);object-fit:contain;background:var(--burg-deep)}
+#story .logo-card p{font-size:.84rem;margin:10px 2px 2px}
+#story .kedo-divider{margin-block:16px}
+#story .hero-ctas{gap:10px;margin-top:15px;flex-wrap:wrap}
+#story .hero-ctas .btn{font-size:.84rem;min-height:44px}
+footer{padding-block:24px}
+footer .foot{gap:16px}
+footer .foot nav{gap:6px 12px}
+footer .foot nav a{font-size:.82rem;min-height:44px;padding:10px 4px;display:inline-flex;align-items:center}
+.modal .modal-in{padding:20px}
+.modal .modal-top{gap:12px}
+.modal .modal-gallery{margin-top:12px}
+.modal .modal-gallery :is(.mg-bag,.mg-scene){height:clamp(120px,23vh,210px);object-fit:contain;background:var(--surface2)}
+.modal .modal-desc{font-size:.92rem;margin-top:10px}
+.modal .modal-price{font-size:1.85rem}
+.modal .modal-actions{margin-top:12px}
+.modal .modal-top h3{font-size:clamp(1.35rem,2.5vw,1.75rem);line-height:1.14;margin:3px 0 5px}
+.modal .modal-gallery :is(.mg-bag,.mg-scene){height:clamp(105px,16vh,150px)}
+.modal .modal-summary{font-size:.85rem;line-height:1.5;color:var(--ink2);margin:10px 0 0}
+.modal .m-label{margin-top:14px}
+.modal .modal-qty-row{margin-top:12px;gap:8px}
+.modal .modal-full-details{margin-top:12px;padding:0 12px;box-shadow:none;border-radius:14px}
+.modal .modal-full-details summary{font-family:inherit;font-size:.9rem;min-height:44px;padding:8px 0}
+.modal .modal-full-details .bag-note{margin-top:8px;padding:10px;gap:8px;font-size:.85rem}
+.modal .modal-full-details .card-notes{margin-bottom:10px}
+.modal .modal-full-details .modal-desc{margin:8px 0;font-size:.88rem}
+@media(max-width:820px){.modal .modal-in{padding:14px 16px 20px}.modal .modal-qty-row .m-label{margin-top:0}.modal .modal-gallery{margin-top:8px}}
+@media(max-width:820px){
+  main#top>section:not(#shop),main#top>#shop{scroll-margin-top:116px}
+  main#top>section:not(#shop) .wrap{padding-inline:14px}
+  #samples .sample-wrap{grid-template-columns:1fr;max-width:560px;gap:12px}
+  #samples .sample-card{order:0}
+  #samples .sample-photos{order:1}
+  #samples .sample-photos img{height:108px}
+  #grind .grind-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #grind .grind-panel{grid-template-columns:44px minmax(0,1fr)}
+  #grind .grind-panel .big-bean{width:42px;height:42px;align-self:start}
+  #grind .grind-panel>span:not([class]){display:contents}
+  #grind .grind-panel h3{align-self:center;margin:0}
+  #grind .grind-panel p,#grind .grind-meta{grid-column:1/-1;text-align:left}
+  #grind .grind-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+  #grind .grind-meta span:nth-of-type(2){grid-column:2;grid-row:1}
+  #grind .grind-meta b:nth-of-type(1){grid-column:1;grid-row:2}
+  #grind .grind-meta b:nth-of-type(2){grid-column:2;grid-row:2}
+  #grind .grind-media{gap:10px}
+  #brew .brew-grid,#cellar .cellar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #brew .brew-card,#cellar .cellar-card{padding:12px}
+  #brew .brew-rows .row{flex-wrap:wrap;gap:2px 5px}
+  #brew .brew-rows .row b{margin-left:auto}
+  #story .split{grid-template-columns:1fr}
+  #story .logo-card,#story .split .photo{max-width:100%}
+  #story .logo-card img,#story .split .photo img{height:165px}
+  main .cta{grid-template-columns:1fr}
+  main .cta img{height:126px}
+  footer .foot nav{gap:2px 10px}
+}
+@media(max-width:360px){
+  #brew .brew-grid,#cellar .cellar-grid{grid-template-columns:1fr}
+  #samples .sample-photos img{height:92px}
+  header.top nav.mnav{overflow-x:auto;scrollbar-width:thin;gap:6px;padding:0 0 4px}
+  header.top nav.mnav a{flex:none;min-width:44px;min-height:38px;font-size:.72rem;padding:8px 5px;white-space:nowrap}
+}
+</style>
+
+
+<style id="coffee-card-roast-emblem">
+/* Original transparent photo-style coffee heap, shared once by all cards; smoke is CSS-only. */
+#shop .card-top.has-roast{--roast-w:124px;padding-right:calc(var(--roast-w) + 24px);min-height:75px}
+#shop .roast-emblem{position:absolute;right:12px;top:5px;width:var(--roast-w);height:108px;pointer-events:none;isolation:isolate;overflow:hidden}
+#shop .roast-pile{position:absolute;inset:auto 0 0;height:68%;z-index:2;background:url("data:image/webp;base64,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") center bottom / 100% auto no-repeat}
+#shop .roast-smoke{position:absolute;width:22%;height:56%;bottom:38%;left:28%;z-index:1;border-radius:55% 45% 50% 50%;background:radial-gradient(ellipse at center,rgba(106,82,62,.28),rgba(155,139,119,.13) 35%,rgba(255,255,255,.02) 68%,transparent 75%);filter:blur(1.7px);transform:rotate(-13deg);opacity:.58}
+#shop .roast-smoke.second{left:43%;height:66%;width:26%;bottom:33%;transform:rotate(12deg);opacity:.46}
+#shop .roast-smoke.third{left:56%;height:53%;width:21%;bottom:38%;transform:rotate(-8deg);opacity:.4}
+#shop .roast-vapour{position:absolute;left:18%;bottom:34%;width:63%;height:66%;z-index:1;overflow:visible;filter:blur(.65px);color:#8b7767;opacity:.48}
+#shop .roast-active .roast-vapour{animation:roastVapour 4.2s ease-in-out infinite}
+@keyframes roastVapour{0%,100%{opacity:.22;transform:translateY(3px) scaleX(.88)}50%{opacity:.68;transform:translateY(-4px) scaleX(1.06)}}
+#shop .roast-active .roast-smoke{animation:realRoastSteam 3.7s ease-in-out infinite}
+#shop .roast-active .roast-smoke.second{animation-delay:-1.3s}
+#shop .roast-active .roast-smoke.third{animation-delay:-2.4s}
+@keyframes realRoastSteam{0%{opacity:0;transform:translate(2px,12px) rotate(-11deg) scale(.72,.7)}25%{opacity:.75}65%{opacity:.42;transform:translate(-2px,-8px) rotate(11deg) scale(1.15,1.05)}100%{opacity:0;transform:translate(9px,-23px) rotate(-4deg) scale(1.36,1.13)}}
+@media(prefers-color-scheme:dark){#shop .roast-smoke{background:radial-gradient(ellipse at center,rgba(242,223,199,.43),rgba(199,176,155,.17) 46%,transparent 75%)}#shop .roast-vapour{color:#e2cdb1}}
+@media(max-width:620px){#shop .card-top.has-roast{--roast-w:clamp(100px,32vw,130px)}}
+@media(max-width:360px){#shop .card-top.has-roast{--roast-w:92px;padding-right:105px;min-height:70px}#shop .roast-emblem{height:96px;right:9px}}
+@media(prefers-reduced-motion:reduce){#shop .roast-emblem *{animation:none!important}}
+</style>
+
+<style id="explicit-home-link">
+main#top{scroll-margin-top:96px}
+header.top nav a.home-link{font-weight:800;color:var(--burg)}
+@media(prefers-color-scheme:dark){header.top nav a.home-link{color:var(--gold-bright)}}
+@media(max-width:1050px){
+  header.top nav.main{display:none}
+  header.top .list-btn{margin-left:auto}
+  header.top nav.mnav{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:0 0 4px}
+  header.top nav.mnav a{flex:none;min-width:44px;min-height:38px;font-size:.76rem;padding:7px 8px;white-space:nowrap}
+  main#top{scroll-margin-top:116px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="CoffeeTurca home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="7" ry="9.5" stroke="#D4A94E" stroke-width="1.6"/><path d="M12 3.5c-2.8 3-2.8 6 0 8.5s2.8 5.5 0 8.5" stroke="#D4A94E" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </span>
+      <span><span class="brand-name">COFFEE<em>TURCA</em></span><span class="brand-sub" style="display:block">WORLD COFFEES · A TURKISH TOUCH</span></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#top" class="home-link">Home</a>
+      <a href="#shop" onclick="openQMenu();return false">Shop</a>
+      <a href="#samples">Samples</a>
+      <a href="#" onclick="openModal(106);return false">Gift Card</a>
+      <a href="#story">Story</a>
+      <a href="#grind">Grind Guide</a>
+      <a href="#brew">Brew Guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="list-btn" id="openList" type="button">My Cart <span class="list-count" id="listCount">0</span></button>
+  </div>
+  <div class="wrap">
+    <nav class="mnav" aria-label="Quick menu">
+      <a href="#top" class="home-link">Home</a>
+      <a href="#shop" onclick="openQMenu();return false">Shop</a>
+      <a href="#samples">Samples</a>
+      <a href="#" onclick="openModal(106);return false">Gift Card</a>
+      <a href="#story">Story</a>
+      <a href="#grind">Grind Guide</a>
+      <a href="#brew">Brew Guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- SHOP -->
+  <section id="shop">
+    <div class="wrap">
+      <div class="sec-head shop-intro">
+        <h1>Shop our coffees.</h1>
+        <p>105 coffees · 1 lb sealed bags · choose your grind.</p>
+        <div class="shop-shortcuts"><a href="#samples">Try a $5 sample</a><a href="#coffee-ritual">Coffee ritual</a><button type="button" onclick="openQMenu()">Quick list</button></div>
+      </div>
+
+      <div class="toolbar" id="toolbar">
+        <button class="toolbar-toggle" id="toolbarToggle" type="button" aria-expanded="true" aria-controls="toolbarBody">
+          <span class="tt-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#B98A2F" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="#B98A2F" stroke-width="2" stroke-linecap="round"/></svg> Search &amp; Filters</span>
+          <span class="tt-state" id="toolbarState">All 105 coffees</span>
+          <span class="tt-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="toolbar-body" id="toolbarBody">
+        <div class="toolbar-row">
+          <label class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#8A6F62" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="#8A6F62" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="searchInput" type="search" placeholder="Search hazelnut, Ethiopia, decaf…" aria-label="Search coffees" />
+          </label>
+          <select class="sortsel" id="sortSel" aria-label="Sort coffees">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="az">Name: A to Z</option>
+          </select>
+        </div>
+        <div class="pills" id="filterPills" role="group" aria-label="Filter by category"></div>
+        </div>
+      </div>
+
+      <div class="results-line"><b id="resultsTitle">All 105 coffees</b><span>Website price per 1 lb · Shipping extra, calculated at checkout.</span></div>
+      <div class="grid" id="grid"><div class="skel-card" aria-hidden="true"><div class="skel-photo"></div><div class="skel-body"><div class="skel-line w55"></div><div class="skel-line w85"></div><div class="skel-line w40"></div></div></div><div class="skel-card" aria-hidden="true"><div class="skel-photo"></div><div class="skel-body"><div class="skel-line w55"></div><div class="skel-line w85"></div><div class="skel-line w40"></div></div></div><div class="skel-card" aria-hidden="true"><div class="skel-photo"></div><div class="skel-body"><div class="skel-line w55"></div><div class="skel-line w85"></div><div class="skel-line w40"></div></div></div><div class="skel-card" aria-hidden="true"><div class="skel-photo"></div><div class="skel-body"><div class="skel-line w55"></div><div class="skel-line w85"></div><div class="skel-line w40"></div></div></div><div class="skel-card" aria-hidden="true"><div class="skel-photo"></div><div class="skel-body"><div class="skel-line w55"></div><div class="skel-line w85"></div><div class="skel-line w40"></div></div></div><div class="skel-card" aria-hidden="true"><div class="skel-photo"></div><div class="skel-body"><div class="skel-line w55"></div><div class="skel-line w85"></div><div class="skel-line w40"></div></div></div></div>
+
+      <aside class="coffee-motion" id="coffee-motion" aria-labelledby="coffee-motion-title" hidden>
+        <div class="motion-copy">
+          <p class="motion-eyebrow">A COFFEETURCA MOMENT</p>
+          <h2 id="coffee-motion-title" class="motion-words"><span>Roast.</span> <span>Grind.</span> <span>Brew.</span></h2>
+          <p>From a slow Turkish coffee to a bright pour-over, find the ritual that makes your cup yours.</p>
+          <div class="motion-actions"><a href="#grind">Find your grind</a><a href="#samples">Try a $5 sample</a></div>
+        </div>
+        <div class="motion-videos">
+          <figure><div class="kedo-card"><video class="kedo-video" muted loop playsinline controls preload="none" poster="media/cezve.jpg" data-webm="media/cezve.webm" data-mp4="media/cezve.mp4" aria-label="Kedo pouring Turkish coffee from a cezve into a small cup"></video></div><figcaption>Turkish coffee</figcaption></figure>
+          <figure><div class="kedo-card"><video class="kedo-video" muted loop playsinline controls preload="none" poster="media/demleme.jpg" data-webm="media/demleme.webm" data-mp4="media/demleme.mp4" aria-label="Filter coffee brewing pour-over style — hot water poured over fresh grounds, dripping into a glass server"></video></div><figcaption>Pour-over</figcaption></figure>
+        </div>
+      </aside>
+
+      <div class="empty" id="emptyState">
+        <h3>No coffee matches that search</h3>
+        <p>Try a flavor, an origin or “decaf” — or clear the filters to see the full shelf again.</p>
+      </div>
+      <div class="gift-strip">
+        <span class="gift-strip-label">Gifts &amp; Samples</span>
+        <button type="button" class="gift-strip-item" onclick="openModal(106)">CoffeeTurca Gift Card — from $10</button>
+        <button type="button" class="gift-strip-item" onclick="openModal(107)">Sample Flight — pick 3 or 5 coffees, $15–$25</button>
+        <a class="gift-strip-item" href="#samples">Coffee Sample — any coffee, ground, $5</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- HERO (slim welcome) -->
+  <div class="hero slim" id="coffee-ritual">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <span class="hero-tag"><span class="dot"></span> NOW OPEN FOR ORDERS · COLUMBIA, MARYLAND, USA</span>
+        <h2 class="ritual-heading">World coffees. <span class="gold">Roasted fresh in Maryland.</span></h2>
+        <div class="hero-ctas">
+          <a class="btn btn-hero" href="#shop">Shop the Coffees</a>
+        </div>
+      </div>
+      <div class="hero-stage">
+      <div class="slim-cup"><img loading="lazy" src="photos/9a1a0674ded6.jpg" alt="Turkish coffee pouring from a hammered copper cezve into an ornate cup, steam rising" decoding="async" /><span class="steam" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"><span>COLOMBIA <i>✦</i></span><span>ETHIOPIA <i>✦</i></span><span>SUMATRA <i>✦</i></span><span>BRAZIL <i>✦</i></span><span>COSTA RICA <i>✦</i></span><span>HAZELNUT CREAM <i>✦</i></span><span>ITALIAN ROAST <i>✦</i></span><span>WATER-PROCESSED DECAF <i>✦</i></span><span>SMALL-BATCH · COLUMBIA, MARYLAND <i>✦</i></span><span>COLOMBIA <i>✦</i></span><span>ETHIOPIA <i>✦</i></span><span>SUMATRA <i>✦</i></span><span>BRAZIL <i>✦</i></span><span>COSTA RICA <i>✦</i></span><span>HAZELNUT CREAM <i>✦</i></span><span>ITALIAN ROAST <i>✦</i></span><span>WATER-PROCESSED DECAF <i>✦</i></span><span>SMALL-BATCH · COLUMBIA, MARYLAND <i>✦</i></span></div></div>
+
+  <!-- SAMPLES -->
+<section id="samples">
+  <div class="wrap">
+  <div class="sec-head reveal">
+    <h2>Try a Sample First</h2>
+    <p>Not sure which coffee is yours? Start with a sample bag of any coffee on our shelf — ground, sealed, and ready to brew.</p>
+  </div>
+  <div class="sample-wrap">
+    <div class="sample-photos reveal">
+      <img src="photos/sample-photo-1-standing-bags.webp" alt="CoffeeTurca sample coffee bags standing on a cafe table" loading="lazy">
+      <img src="photos/sample-photo-2-stacked-bags.webp" alt="CoffeeTurca sample coffee bags stacked beside a cup of coffee" loading="lazy">
+    </div>
+    <div class="sample-card reveal">
+      <div class="sample-price">$5.00 <span style="font-size:.9rem;font-family:inherit">per sample bag</span></div>
+      <label for="sampleCoffee">Choose your coffee — all 105 are on the list</label>
+      <select id="sampleCoffee" aria-label="Choose a coffee for your sample">
+          <optgroup label="Flavored Coffee">
+            <option value="amaretto">Amaretto</option>
+            <option value="banana-nut-creme">Banana Nut Creme</option>
+            <option value="bavarian-chocolate">Bavarian Chocolate</option>
+            <option value="birthday-cake">Birthday Cake</option>
+            <option value="blueberry">Blueberry</option>
+            <option value="blueberry-cobbler">Blueberry Cobbler</option>
+            <option value="blueberry-cream-pie">Blueberry Cream Pie</option>
+            <option value="butter-pecan">Butter Pecan</option>
+            <option value="butter-rum">Butter Rum</option>
+            <option value="butterscotch-bourbon-pecan-tort">Butterscotch Bourbon Pecan Tort</option>
+            <option value="butterscotch-toffee">Butterscotch Toffee</option>
+            <option value="caramel-creme">Caramel Creme</option>
+            <option value="caramel-crunch">Caramel Crunch</option>
+            <option value="caramel-hazelnut">Caramel Hazelnut</option>
+            <option value="caramel-nut">Caramel Nut</option>
+            <option value="caramel-vanilla">Caramel Vanilla</option>
+            <option value="cherry-vanilla">Cherry Vanilla</option>
+            <option value="chocolate-cinnamon-hazelnut">Chocolate Cinnamon Hazelnut</option>
+            <option value="chocolate-europa">Chocolate Europa</option>
+            <option value="chocolate-fudge">Chocolate Fudge</option>
+            <option value="chocolate-hazelnut">Chocolate Hazelnut</option>
+            <option value="chocolate-irish-creme">Chocolate Irish Creme</option>
+            <option value="chocolate-macadamia-nut">Chocolate Macadamia Nut</option>
+            <option value="chocolate-raspberry">Chocolate Raspberry</option>
+            <option value="cinnamon">Cinnamon</option>
+            <option value="cinnamon-hazelnut">Cinnamon Hazelnut</option>
+            <option value="cinnamon-sticky-bun">Cinnamon Sticky Bun</option>
+            <option value="coconut-cream">Coconut Cream</option>
+            <option value="creme-brulee">Creme Brulee</option>
+            <option value="dulce-de-leche">Dulce de Leche</option>
+            <option value="english-toffee">English Toffee</option>
+            <option value="fireside-marshmallow">Fireside Marshmallow</option>
+            <option value="french-caramel-creme">French Caramel Creme</option>
+            <option value="french-toast">French Toast</option>
+            <option value="french-vanilla-2">French Vanilla</option>
+            <option value="hawaiian-hazelnut">Hawaiian Hazelnut</option>
+            <option value="hazelnut-cream">Hazelnut Cream</option>
+            <option value="hazelnut-cream-liqueur">Hazelnut Cream Liqueur</option>
+            <option value="heavenly-delight">Heavenly Delight</option>
+            <option value="irish-cream">Irish Cream</option>
+            <option value="juicy-orange">Juicy Orange</option>
+            <option value="macadamia-cream">Macadamia Cream</option>
+            <option value="mexicali-creme">Mexicali Creme</option>
+            <option value="milk-chocolate">Milk Chocolate</option>
+            <option value="orange-creme">Orange Creme</option>
+            <option value="peanut-butter-cup">Peanut Butter Cup</option>
+            <option value="pralines-and-cream">Pralines and Cream</option>
+            <option value="pumpkin-pie">Pumpkin Pie</option>
+            <option value="pumpkin-spice">Pumpkin Spice</option>
+            <option value="raspberry">Raspberry</option>
+            <option value="raspberry-cream">Raspberry Cream</option>
+            <option value="raspberry-creme">Raspberry Creme</option>
+            <option value="sea-salt-caramel-mocha">Sea Salt Caramel Mocha</option>
+            <option value="seaside-caramel-mocha">Seaside Caramel Mocha</option>
+            <option value="sleigh-bell-slider">Sleigh Bell Slider</option>
+            <option value="southern-toasted-pecan">Southern Toasted Pecan</option>
+            <option value="st-paddys-irish-jig">St Paddy's Irish Jig</option>
+            <option value="sticky-bun">Sticky Bun</option>
+            <option value="sticky-toffee-caramel">Sticky Toffee Caramel</option>
+            <option value="swiss-chocolate-almond">Swiss Chocolate Almond</option>
+            <option value="tiramisu">Tiramisu</option>
+            <option value="toasted-almond-cream">Toasted Almond Cream</option>
+            <option value="toasted-chestnut">Toasted Chestnut</option>
+            <option value="vanilla">Vanilla</option>
+            <option value="vanilla-almond">Vanilla Almond</option>
+            <option value="vanilla-nut-cream">Vanilla Nut Cream</option>
+            <option value="winter-wonderland-2">Winter Wonderland</option>
+          </optgroup>
+          <optgroup label="Indonesia">
+            <option value="bali-blue-moon-2">Bali Blue Moon</option>
+            <option value="java-estate">Java Estate</option>
+            <option value="papua-new-guinea">Papua New Guinea</option>
+            <option value="sumatra-mandheling">Sumatra Mandheling</option>
+          </optgroup>
+          <optgroup label="Central & South America">
+            <option value="brazil-monte-carmelo">Brazil Monte Carmelo</option>
+            <option value="colombian-supremo">Colombian Supremo</option>
+            <option value="costa-rican">Costa Rican</option>
+            <option value="costa-rican-decaf-water-processed-2">Costa Rican Decaf – Water Processed</option>
+            <option value="el-salvador">El Salvador</option>
+            <option value="guatemalan-decaf-water-processed">Guatemalan Decaf – Water Processed</option>
+            <option value="nicaraguan-shb">Nicaraguan</option>
+            <option value="panama-shb">Panama SHB</option>
+            <option value="peru-hb-mcm">Peru</option>
+          </optgroup>
+          <optgroup label="Africa">
+            <option value="burundi-kayanza-bourbon">Burundi Kayanza Bourbon</option>
+            <option value="ethiopian-decaf-water-processed">Ethiopian Decaf – Water Processed</option>
+            <option value="ethiopian-yirgacheffe">Ethiopian Yirgacheffe</option>
+            <option value="kenya-aa">Kenya AA</option>
+            <option value="rwanda">Rwanda</option>
+            <option value="uganda">Uganda</option>
+            <option value="yemen-mocha">Yemen Mocha</option>
+          </optgroup>
+          <optgroup label="Holiday Flavors">
+            <option value="candy-cane">Candy Cane</option>
+            <option value="frosties-favorite">Frostie's Favorite</option>
+            <option value="holly-jolly-christmas">Holly Jolly Christmas</option>
+            <option value="jingle-bell-java">Jingle Bell Java</option>
+            <option value="mistletoe-mocha">Mistletoe Mocha</option>
+            <option value="moose-tracks">Moose Tracks</option>
+            <option value="white-christmas">White Christmas</option>
+            <option value="winter-night">Winter Night</option>
+          </optgroup>
+          <optgroup label="Blends & Special Roasts">
+            <option value="espresso-blend">Espresso Blend</option>
+            <option value="espresso-decaf-water-processed">Espresso Decaf – Water Processed</option>
+            <option value="french-roast">French Roast</option>
+            <option value="italian-roast">Italian Roast</option>
+            <option value="mad-city">Mad City</option>
+            <option value="second-city">Second City</option>
+            <option value="yemen-mocha-java">Yemen Mocha Java</option>
+          </optgroup>
+          <optgroup label="Islands">
+            <option value="hawaiian-kona-fancy">Hawaiian Kona Fancy</option>
+            <option value="jamaican-blue-mountain">Jamaican Blue Mountain</option>
+            <option value="puerto-rico-360-reserva">Puerto Rico 360 Reserva</option>
+          </optgroup>
+      </select>
+      <button type="button" class="btn-add" id="sampleAdd">Add Sample to Cart</button>
+      <button type="button" class="sample-details-btn" id="sampleDetailsBtn" aria-expanded="false" aria-controls="sampleDetails">Details <span class="sd-chev" aria-hidden="true">▾</span></button>
+      <div class="sample-details" id="sampleDetails" aria-hidden="true">
+        <div class="sd-in">
+      <p style="font-size:.86rem;color:var(--muted);margin:8px 0 0">Samples ship in a simple protective mailer — the photos show the sealed bags themselves.</p>
+      <div class="sample-meta">
+        <span class="sample-chip">Ground only</span>
+        <span class="sample-chip">0.14 lb sample bag</span>
+        <span class="sample-chip">Sealed bag</span>
+      </div>
+      <p class="sample-note">Every sample comes <b>ground</b> — there is no whole bean option at the sample size, so it goes straight into your brewer. One sample is a tasting size; the same coffee is always here in the full 1 lb bag when you find the one. Shipping extra, calculated at checkout.</p>
+      <p class="sample-note">Sourced, packaged, and roasted by Columbia City Coffee, Baltimore, Maryland.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+  <!-- STORY -->
+
+
+  <!-- GRIND GUIDE -->
+  <section id="grind">
+    <div class="wrap">
+      <div class="hl-row">
+      <div class="sec-head reveal">
+        <h2>Four grinds, one perfect cup</h2>
+        <p>Every CoffeeTurca coffee is available in the same four grinds. Pick yours below — the right grind is half the recipe.</p>
+        <div class="rule"></div>
+      </div>
+      
+        
+      </div>
+      <div class="grind-tabs" id="grindTabs" role="tablist" aria-label="Grind options"></div>
+      <div class="grind-media"><div class="grind-panel reveal" id="grindPanel"></div><div class="kedo-side reveal">
+          <div class="kedo-card">
+            <video class="kedo-video" muted loop playsinline controls preload="none" poster="media/ogutme.jpg" data-webm="media/ogutme.webm" data-mp4="media/ogutme.mp4" aria-label="Kedo grinding coffee beans by hand in a tiny grinder"></video>
+          </div>
+          <p class="kedo-cap">Kedo grinds by hand — choose your grind above and we grind it fresh for your bag.</p>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- BREW GUIDE -->
+  <section id="brew" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Brew Guide — five ways to a perfect cup</h2>
+        <p>Grind, ratio and time for the five brewers we reach for most. Ratios are coffee to water by weight — 1:12 means 1 part coffee to 12 parts water.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="brew-grid">
+        <div class="brew-card reveal">
+          <h3>French Press</h3>
+          <p class="brew-sub">Full-immersion, full body</p>
+          <div class="brew-rows">
+            <div class="row"><span>Grind</span><b>Coarse</b></div>
+            <div class="row"><span>Ratio</span><b>1:12</b></div>
+            <div class="row"><span>Steep</span><b>4 min</b></div>
+          </div>
+        </div>
+        <div class="brew-card reveal">
+          <h3>Drip / Autodrip</h3>
+          <p class="brew-sub">The everyday machine brew</p>
+          <div class="brew-rows">
+            <div class="row"><span>Grind</span><b>Medium</b></div>
+            <div class="row"><span>Ratio</span><b>1:15</b></div>
+            <div class="row"><span>Brew</span><b>Machine cycle</b></div>
+          </div>
+        </div>
+        <div class="brew-card reveal">
+          <h3>Pour Over</h3>
+          <p class="brew-sub">Slow, clean and bright</p>
+          <div class="brew-rows">
+            <div class="row"><span>Grind</span><b>Medium</b></div>
+            <div class="row"><span>Ratio</span><b>1:16</b></div>
+            <div class="row"><span>Pour</span><b>Slow circles</b></div>
+          </div>
+        </div>
+        <div class="brew-card reveal">
+          <h3>Espresso</h3>
+          <p class="brew-sub">Tight, intense, crema-topped</p>
+          <div class="brew-rows">
+            <div class="row"><span>Grind</span><b>Fine</b></div>
+            <div class="row"><span>Ratio</span><b>1:2</b></div>
+            <div class="row"><span>Shot</span><b>25–30 sec</b></div>
+          </div>
+        </div>
+        <div class="brew-card reveal">
+          <h3>Cold Brew</h3>
+          <p class="brew-sub">Patience, rewarded smooth</p>
+          <div class="brew-rows">
+            <div class="row"><span>Grind</span><b>Coarse</b></div>
+            <div class="row"><span>Ratio</span><b>1:8</b></div>
+            <div class="row"><span>Steep</span><b>12–18 hours</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="hl-row" style="margin-top:22px">
+        <div style="flex:1 1 auto;min-width:0"><p class="brew-note reveal">Ordering ground coffee? Match the guide to our four grinds: <b>Coarse → Ground – Coarse</b>, <b>Medium → Ground – Autodrip</b>, <b>Fine → Ground – Fine</b> — the one to pick for a cezve — or choose <b>Whole Bean</b> and grind at home for the freshest cup. See the <a href="#grind">Grind Guide</a> above for the full story on each grind.</p></div>
+        <div class="kedo-side reveal">
+          <div class="kedo-card">
+            <video class="kedo-video" muted loop playsinline controls preload="none" poster="media/cezve.jpg" data-webm="media/cezve.webm" data-mp4="media/cezve.mp4" aria-label="Kedo pouring Turkish coffee from a cezve into a small cup"></video>
+          </div>
+          <p class="kedo-cap">Kedo brews in the cezve — slow, foamy, and worth the wait.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL CELLAR + SHIPPING -->
+  <section id="cellar">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>One cellar, four corners of the coffee world</h2>
+        <p>All 105 coffees are on the shelf above — every one in stock, photographed, and described as it tastes. Our best seller: Hazelnut Cream. Here is how the cellar breaks down:</p>
+        <div class="rule"></div>
+      </div>
+      <div class="cellar-grid">
+        <div class="cellar-card reveal"><span class="num">67</span><b>Flavored Coffees</b><p>From Dulce de Leche and Tiramisu to Fireside Marshmallow — the deepest flavored bench in the cellar.</p></div>
+        <div class="cellar-card reveal"><span class="num">23</span><b>Origins of the World</b><p>9 from Central &amp; South America, 7 from Africa, 4 from Indonesia and 3 from the Islands.</p></div>
+        <div class="cellar-card reveal"><span class="num">7</span><b>Blends &amp; Special Roasts</b><p>House blends and deep roasts, including the Espresso Blend and Italian Roast.</p></div>
+        <div class="cellar-card reveal"><span class="num">8</span><b>Holiday Flavors</b><p>Seasonal favorites — Frostie’s Favorite, Winter Night, Holly Jolly Christmas — on the shelf with everything else.</p></div>
+      </div>
+
+      <div class="ship-band reveal">
+        <span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M3 8h11v9H3zM14 11h4l3 3v3h-7z" stroke="#E8C476" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="19" r="1.8" stroke="#E8C476" stroke-width="1.6"/><circle cx="17" cy="19" r="1.8" stroke="#E8C476" stroke-width="1.6"/></svg></span>
+        <span>
+          <h3>Shipping &amp; pricing — in plain words</h3>
+          <p>Prices on this page are per 1 lb sealed bag and do not include shipping. <b>Shipping calculated at checkout by weight and destination — always paid by the customer.</b> The exact shipping cost for your order is shown at checkout before you pay, based on the total weight and your delivery address.</p>
+        </span>
+      </div>
+
+      <div class="pay-band reveal">
+        <div>
+          <h3>Easy, secure checkout — ordering is open</h3>
+          <p>Add your coffees to the cart and tap <b>Pay securely</b> — you land straight on our secure checkout with your coffees and grinds already in place. Pay with <b>PayPal, Apple Pay or any major card</b>. No account, no forms, no waiting for an email link.</p>
+        </div>
+        <div class="pay-chips" aria-label="Payment methods accepted">
+          <span class="pay-chip">PayPal</span>
+          <span class="pay-chip">Apple Pay</span>
+          <span class="pay-chip">Visa</span>
+          <span class="pay-chip">Mastercard</span>
+          <span class="pay-chip">American Express</span>
+          <span class="pay-chip">Discover</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Good questions</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="faq">
+        <details><summary>What size are the bags?</summary><p>Every coffee comes in a 1 lb (16 oz) sealed bag, in your choice of four grinds: Whole Bean, Ground – Coarse, Ground – Autodrip or Ground – Fine. Bags stay sealed from the roaster to your door — we never open or repackage coffee.</p></details>
+        <details><summary>Will my bag look exactly like the one in the photo?</summary><p>Not always — each photo shows one example, and the bag you receive may differ in color or finish. Most of our bags are black; some batches come in burgundy or silver, and gold appears only rarely. Whatever the bag, what’s inside never changes: the same coffee, a full 1 lb (16 oz), sealed fresh.</p></details>
+        <details><summary>How much is shipping?</summary><p>Shipping extra, calculated at checkout. You see the exact cost at checkout before paying; it is never added into the coffee price and never promised away.</p></details>
+        <details><summary>Which grind should I choose?</summary><p>Whole Bean if you grind at home — it keeps flavor longest. Coarse for French press and cold brew. Autodrip for standard drip machines and pour-over cones. Fine for espresso, moka pot and a cezve. See the Grind Guide above for the full match.</p></details>
+        <details><summary>Are the decafs really full-flavored?</summary><p>Yes — both decafs are water processed, which removes the caffeine while keeping the coffee’s character: the Costa Rican Decaf keeps its low acidity and full body, and the Ethiopian Decaf keeps its rich, winey, well-balanced taste.</p></details>
+        <details><summary>How can I pay?</summary><p>Tap <b>Pay securely</b> in the cart and you go straight to our secure checkout — with your coffees and grinds already in place. There you pay with <b>PayPal, Apple Pay or any major card</b> (Visa, Mastercard, American Express, Discover). No account needed, and card details are only ever entered on that secure page.</p></details>
+        <details><summary>What if my coffee arrives damaged, or I change my mind?</summary><p>Coffee is food, so we don’t take coffee back — opened or unopened. If a bag arrives damaged, we sent the wrong coffee, or it tastes stale, write to info@coffeeturcaus.com within 30 days of delivery: you keep the bag, and we send a replacement or refund you in full, shipping included. Mugs, aprons and other non-coffee gear can be returned unused within 30 days.</p></details>
+        <details><summary>How does ordering &amp; shipping work?</summary><p>Ordering is open. Add coffees to your cart, choose each bag’s grind and quantity, pick your delivery state and the cart shows your shipping right away — calculated from the total weight (1.4 lb per bag, packed) and the distance from Columbia, Maryland, at USPS Ground Advantage level, always paid by the customer; there is no free shipping. Then tap Pay securely: you land on our secure checkout with everything already in place, add your delivery address there, pay — and your coffee ships once payment is confirmed.</p></details>
+        <p style="margin-top:16px">Questions about an order, a grind, or a bag that arrived damaged?<br>Write to us: info@coffeeturcaus.com — CoffeeTurca, Columbia, Maryland, USA.<br>We answer every message ourselves.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RETURNS -->
+  <section id="returns" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Returns &amp; Exchanges</h2>
+        <div class="rule"></div>
+      </div>
+      <p>Coffee is food, so our return rules are simple and honest.</p>
+      <p><b>Coffee — no returns</b><br>Coffee is a perishable food, so we cannot take coffee back — opened or unopened. Order the coffee you want; if you are not sure yet, start with a $5 sample from the Samples section above.</p>
+      <p><b>Damaged, wrong or stale</b><br>If your order arrives damaged, we sent the wrong coffee or the wrong grind, or the coffee tastes stale, contact us within 30 days of delivery at info@coffeeturcaus.com and send a photo of the bag if you can. You do not send anything back — we ship a replacement or refund you in full, including the original shipping cost. The fix is on us.</p>
+      <p><b>Refunds</b><br>Refunds go back to the payment method you used at checkout. We process them within 5 business days of approving a claim, and we email you when the refund is on its way.</p>
+      <p><b>Gear &amp; gifts</b><br>Aprons, mugs and other non-coffee items can be returned unused within 30 days of delivery; return shipping is paid by you. Damaged or wrong items are replaced or refunded in full, shipping included.</p>
+      <p>Questions: info@coffeeturcaus.com — CoffeeTurca, Columbia, Maryland, USA.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding-top:6px">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div>
+          <h2>Your first CoffeeTurca cup is waiting</h2>
+          <p>One hundred five coffees. Four grinds. One promise: true flavors, honestly described, sealed fresh.</p>
+          <a class="btn btn-gold" href="#shop">Browse the shelf &amp; order</a>
+        </div>
+        <img src="photos/46b0766c18fd.jpg" alt="Three CoffeeTurca coffee bags in burgundy, plum and charcoal with gold emblems, on dark wood with roasted beans" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" style="padding-top:20px">
+    <div class="wrap">
+      <div class="story-intro reveal">
+        <p class="tr">Bir kahvenin kırk yıl hatırı vardır — a coffee is remembered for forty years.</p>
+        <p class="lead-dark">The whole cellar, flowing onto one shelf: all 105 small-batch coffees — beloved flavored favorites, legendary single origins, deep roasts, holiday flavors and smooth water-processed decafs — every bag sealed at 1 lb, in your choice of four grinds.</p>
+      </div>
+      <div class="split">
+        <div class="reveal">
+          <div class="sec-head">
+            <h2>From Yemen to Istanbul — how coffee became Turkish</h2>
+            <p>Every cup starts far away, in the highlands of Ethiopia, where legend says a goatherd named Kaldi first noticed his goats dancing after eating bright red cherries. The bean’s real journey, though, begins just across the Red Sea — in Yemen.</p>
+<details class="story-more"><summary>Read the full coffee story</summary><div class="story-more-copy">
+            <p style="margin-top:14px">On Yemen’s terraced mountains, Sufi dervishes were the first to brew coffee as we know it, drinking it through long nights of prayer and remembrance. From the port of Mocha — a name the whole world would one day use for coffee itself — the beans travelled by ship and caravan. And Yemen, in those years, was Ottoman land. When Yemen joined the Ottoman Empire in 1538, coffee did not arrive in Istanbul as a foreign curiosity. It came home, within the empire, as an Ottoman treasure.</p>
+            <p style="margin-top:14px">In 1543, Özdemir Pasha, the Ottoman governor of Yemen, brought coffee to the palace of Sultan Suleiman the Magnificent. The palace gave it ceremony: a chief coffee maker, the <i>kahvecibaşı</i>, with a whole staff beneath him, and a ritual of grinding, brewing and serving refined to an art. A decade later, in 1554, two merchants — Hakem of Aleppo and Şems of Damascus — opened the world’s first coffeehouse, Kiva Han, in Tahtakale, Istanbul. Coffee had found its capital.</p></div></details>
+            <div class="rule"></div>
+          </div>
+          <div class="story-points">
+            <div class="spoint"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M4 20c8 1 15-6 16-16-10 1-17 8-16 16Z" stroke="#EAD9AE" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 20C7 14 11 10 17 6" stroke="#EAD9AE" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><b>Yemen — where it was first brewed</b><p>Grown on mountain terraces and shipped from Mocha, Yemeni coffee was the empire’s coffee — cultivated, traded and protected under Ottoman rule for nearly four centuries.</p></span></div>
+            <div class="spoint"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><rect x="4" y="8" width="16" height="12" rx="2" stroke="#EAD9AE" stroke-width="1.7"/><path d="M4 12h16M9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8" stroke="#EAD9AE" stroke-width="1.7"/></svg></span><span><b>Istanbul — where it became Turkish</b><p>The Turks did not just adopt coffee, they reinvented it: ground finer than flour, brewed slowly in a copper cezve over gentle heat, poured foaming into small cups, unfiltered and unsweetened unless you asked. That method — not just the bean — is what the world came to call Turkish coffee.</p></span></div>
+            <div class="spoint"><span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#EAD9AE" stroke-width="1.7"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5S9.4 5.9 12 3.5Z" stroke="#EAD9AE" stroke-width="1.4"/></svg></span><span><b>From the empire to the world</b><p>From Istanbul, coffee travelled with Ottoman ambassadors, merchants and armies — to Venice, to Paris, to Vienna in 1683, where the coffeehouses of Europe were born from the Ottoman example. Europe learned coffee from the Turks, and learned it the Turkish way first.</p></span></div>
+          </div>
+        </div>
+        <div class="logo-card reveal">
+          <img src="photos/9c163c25b3d9.jpg" alt="CoffeeTurca gold emblem with cezve and cup on deep burgundy — World Coffees, A Turkish Touch, Columbia, Maryland, USA" loading="lazy" decoding="async" />
+          <p>“World coffees · A Turkish touch · Columbia, Maryland, USA”</p>
+        </div>
+      </div>
+
+      <div class="kedo-divider reveal">
+        <div class="kedo-card">
+          <video class="kedo-video" muted loop playsinline controls preload="none" poster="media/dag.jpg" data-webm="media/dag.webm" data-mp4="media/dag.mp4" aria-label="Kedo, the tiny CoffeeTurca barista cat, riding down a mountain of coffee beans"></video>
+        </div>
+        <p class="kedo-cap"><strong>A little journey with Kedo.</strong><span>Kedo rides the bean mountain — every CoffeeTurca bag starts as a small mountain of beans.</span></p>
+      </div>
+      <div class="split" style="margin-top:56px">
+        <div class="photo reveal"><img src="photos/9a1a0674ded6.jpg" alt="Turkish coffee being poured from a hammered copper cezve into an ornate burgundy and gold cup" loading="lazy" decoding="async" /></div>
+        <div class="reveal">
+          <div class="sec-head">
+            <h2>More than a drink — a way of welcoming</h2>
+            <p>In Ottoman lands, coffee quickly became the language of hospitality. It was served to guests before anything else, offered in coffeehouses where poets, merchants and travellers sat side by side, and woven into life’s biggest moments — to this day in Türkiye, a bride-to-be still brews the coffee when a family comes to ask for her hand, and the groom’s cup, famously, may hide a spoonful of salt.</p>
+<details class="story-more"><summary>Read more about our coffee tradition</summary><div class="story-more-copy">
+            <p style="margin-top:14px">That is the touch CoffeeTurca carries to the world’s great coffee regions — Colombia, Ethiopia, Sumatra, Brazil. Every coffee on our shelf is sourced, packaged, and roasted by Columbia City Coffee, Baltimore, Maryland — we choose them, seal the shelf and ship them from Columbia, Maryland. The beans may come from everywhere; the welcome is Turkish. Try our Ground – Fine the original way: cold water in a cezve, one heaped teaspoon per cup, the lowest heat, and pour the moment the foam rises. Never rushed, never merely drunk — shared.</p>
+            <p style="margin-top:14px">CoffeeTurca started in Columbia, Maryland, with a simple idea: the coffees poured every day at a working Baltimore-roaster coffee house deserve a shelf of their own. Our coffees are sourced, packaged, and roasted by Columbia City Coffee in Baltimore, Maryland, and shipped by us in sealed 1 lb bags — whole bean, or ground the way your brewer needs it. A Turkish touch, a Maryland roaster, and 105 coffees we can describe honestly, one bag at a time.</p></div></details>
+            <div class="rule"></div>
+          </div>
+          <div class="hero-ctas">
+            <a class="btn btn-solid" href="#shop">Find your coffee</a>
+            <a class="btn btn-ghost" href="#grind">Match a grind to your brewer</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>COFFEETURCA</b>
+      <p>World coffees with a Turkish touch. Sourced, packaged, and roasted by Columbia City Coffee, Baltimore, Maryland. Prices per 1 lb sealed bag; shipping calculated at checkout by weight and destination — always paid by the customer.</p>
+    </div>
+<div class="kedo-foot">
+          <div class="kedo-card">
+            <video class="kedo-video" muted loop playsinline controls preload="none" poster="media/barista.jpg" data-webm="media/barista.webm" data-mp4="media/barista.mp4" aria-label="Kedo the barista cat pulling an espresso shot"></video>
+          </div>
+          <p class="kedo-cap">Kedo pulls the last shot of the day — your coffee, packed by hand in Columbia, Maryland.</p>
+        </div>
+    <nav aria-label="Footer">
+      <a href="#top" class="home-link">Home</a>
+      <a href="#shop" onclick="openQMenu();return false">Shop</a><a href="#samples">Samples</a><a href="#" onclick="openModal(106);return false">Gift Card</a><a href="#story">Story</a><a href="#grind">Grind Guide</a><a href="#brew">Brew Guide</a><a href="#cellar">Full Cellar</a><a href="#faq">FAQ</a>
+    </nav>
+  </div>
+  <div class="wrap install-strip">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="#B98A2F" stroke-width="1.7"/><path d="M10.5 5h3" stroke="#B98A2F" stroke-width="1.7" stroke-linecap="round"/></svg>
+    <span><b>Add CoffeeTurca to your home screen</b> — iPhone: Share → Add to Home Screen · Android: Install app</span>
+  </div>
+  <div class="wrap" style="margin-top:22px">
+    <p>Questions about an order, a grind, or a bag that arrived damaged?<br>Write to us: info@coffeeturcaus.com — CoffeeTurca, Columbia, Maryland, USA.<br>We answer every message ourselves.</p>
+  </div>
+  <div class="wrap" style="margin-top:22px;font-size:.8rem">© 2026 CoffeeTurca · Columbia, Maryland, USA</div>
+</footer>
+
+<!-- DETAIL MODAL -->
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+  <div class="modal-in" id="modalIn"></div>
+</div>
+
+<!-- CART DRAWER (contents are built by script the first time the cart is opened) -->
+<aside class="drawer" id="drawer" aria-label="My Cart"></aside>
+
+<!-- QUICK SHOP MENU: the full coffee menu as a fast-shopping panel.
+     Opened by the Shop links and the welcome button; the list is built
+     by script from PRODUCTS (see buildQMenu). -->
+<div class="qmenu" id="qmenu" role="dialog" aria-modal="true" aria-label="Coffee menu — quick shop">
+  <div class="qmenu-head">
+    <div style="flex:1;min-width:0">
+      <h3>Coffee Menu</h3>
+      <div class="qmenu-sub">All 105 coffees · tap <b>+</b> to add 1 lb Whole Bean in one tap — tap a coffee for grind &amp; quantity.</div>
+    </div>
+    <button class="x-btn" type="button" id="qmenuClose" aria-label="Close menu">✕</button>
+  </div>
+  <div class="qmenu-search">
+    <input id="qmenuSearch" type="search" placeholder="Search hazelnut, Ethiopia, decaf…" aria-label="Search the coffee menu" />
+  </div>
+  <div class="qmenu-body" id="qmenuBody"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app-v17.js?v=21"></script>
+<script>
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=26").catch(function(){}); }); }
+  // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
+  // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
+  // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
+  document.getElementById("sampleAdd").addEventListener("click", function(){
+    var sel = document.getElementById("sampleCoffee");
+    var name = sel.options[sel.selectedIndex].text;
+    cartOp(cartApi("/cart/add", {slug:"coffee-sample", grind:"Ground \u2014 "+name, qty:"1"}), function(){
+      toast("Sample added: "+name+" (Ground)");
+      openDrawer();
+    });
+  });
+</script>
+<script>
+/* Sample card accordion — details closed by default; the toggle row opens/closes the panel. */
+(function(){
+  var btn = document.getElementById('sampleDetailsBtn');
+  var panel = document.getElementById('sampleDetails');
+  if(!btn || !panel) return;
+  btn.addEventListener('click', function(){
+    var open = panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+  });
+})();
+</script>
+
+<script>
+(function(){
+  const grid=document.getElementById('grid'), feature=document.getElementById('coffee-motion');
+  const search=document.getElementById('searchInput'), sort=document.getElementById('sortSel'), results=document.getElementById('resultsTitle');
+  if(!grid||!feature||!search||!sort||!results) return;
+  const mobile=window.matchMedia('(max-width:620px)');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function mount(){
+    const cards=Array.from(grid.children).filter(el=>el.classList.contains('card'));
+    const full=search.value.trim()===''&&sort.value==='featured'&&results.textContent.trim()==='All 105 coffees'&&cards.length>=6;
+    if(!full){feature.hidden=true;feature.querySelectorAll('video').forEach(v=>v.pause());if(feature.parentNode===grid)feature.remove();return}
+    const after=cards[mobile.matches?2:5]; feature.hidden=false;
+    if(after.nextElementSibling!==feature)after.after(feature);
+  }
+  new MutationObserver(mount).observe(grid,{childList:true});
+  if(mobile.addEventListener)mobile.addEventListener('change',mount);else mobile.addListener(mount);
+  if(!reduced.matches&&'IntersectionObserver'in window){const reveal=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){feature.classList.add('motion-in');reveal.disconnect()}},{threshold:.15});reveal.observe(feature)}
+  mount();
+})();
+</script>
+
+<script>
+/* Kedo videos — lazy + light: sources attach as a card nears the screen; only on-screen clips
+   play (max 2 at once, most visible first); everything pauses off-screen and when the tab hides. */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = Array.prototype.slice.call(document.querySelectorAll('.kedo-video'));
+  var ratios = new Map(), autoPause = new WeakSet(), manualPause = new WeakSet();
+  function stop(v){if(!v.paused){autoPause.add(v);v.pause()}}
+  vids.forEach(function(v){
+    v.addEventListener('pause',function(){
+      if(autoPause.has(v)){autoPause.delete(v);return}
+      if(v.isConnected&&(ratios.get(v)||0)>0&&!document.hidden)manualPause.add(v);
+    });
+    v.addEventListener('play',function(){manualPause.delete(v)});
+  });
+  function enforce(){
+    if(document.hidden){vids.forEach(stop);return}
+    var vis = vids.filter(function(v){ return v.isConnected && v.dataset.loaded && (ratios.get(v) || 0) > .12; });
+    vis.sort(function(a, b){ return (ratios.get(b) || 0) - (ratios.get(a) || 0); });
+    vids.forEach(function(v){
+      if(!v.dataset.loaded) return;
+      var idx = vis.indexOf(v);
+      if(idx >= 0 && idx < 2){
+        if(!reduce&&!manualPause.has(v)&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+      }else stop(v);
+    });
+  }
+  function attach(v){
+    if(v.dataset.loaded) return; v.dataset.loaded = '1';
+    var w = document.createElement('source'); w.src = v.dataset.webm; w.type = 'video/webm';
+    var m = document.createElement('source'); m.src = v.dataset.mp4; m.type = 'video/mp4';
+    v.appendChild(w); v.appendChild(m); v.load();
+    if(reduce) v.controls = true;
+    enforce();
+  }
+  if(!('IntersectionObserver' in window)){
+    vids.forEach(function(v){ attach(v); v.controls=true; });
+    return;
+  }
+  var loader = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ attach(e.target); loader.unobserve(e.target); } });
+  }, { rootMargin: '350px 0px' });
+  var player = new IntersectionObserver(function(es){
+    es.forEach(function(e){ ratios.set(e.target, e.isIntersecting ? e.intersectionRatio : 0); });
+    enforce();
+  }, { threshold: [0, 0.12, 0.35, 0.6] });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ vids.forEach(stop); }
+    else enforce();
+  });
+  vids.forEach(function(v){ loader.observe(v); player.observe(v); });
+})();
+</script>
+</body>
+</html>
