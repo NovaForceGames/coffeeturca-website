@@ -517,6 +517,7 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
     <nav class="main" aria-label="Main">
       <a href="#shop">Shop</a>
       <a href="#samples">Samples</a>
+      <a href="#" onclick="openModal(106);return false">Gift Card</a>
       <a href="#story">Story</a>
       <a href="#grind">Grind Guide</a>
       <a href="#brew">Brew Guide</a>
@@ -528,6 +529,7 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
     <nav class="mnav" aria-label="Quick menu">
       <a href="#shop">Shop</a>
       <a href="#samples">Samples</a>
+      <a href="#" onclick="openModal(106);return false">Gift Card</a>
       <a href="#story">Story</a>
       <a href="#grind">Grind Guide</a>
       <a href="#brew">Brew Guide</a>
@@ -1000,7 +1002,7 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
           <p class="kedo-cap">Kedo pulls the last shot of the day — your coffee, packed by hand in Columbia, Maryland.</p>
         </div>
     <nav aria-label="Footer">
-      <a href="#shop">Shop</a><a href="#samples">Samples</a><a href="#story">Story</a><a href="#grind">Grind Guide</a><a href="#brew">Brew Guide</a><a href="#cellar">Full Cellar</a><a href="#faq">FAQ</a>
+      <a href="#shop">Shop</a><a href="#samples">Samples</a><a href="#" onclick="openModal(106);return false">Gift Card</a><a href="#story">Story</a><a href="#grind">Grind Guide</a><a href="#brew">Brew Guide</a><a href="#cellar">Full Cellar</a><a href="#faq">FAQ</a>
     </nav>
   </div>
   <div class="wrap install-strip">
@@ -1706,7 +1708,7 @@ window.addEventListener("pageshow",function(){ loadServerCart(); });
 })();
 </script>
 <script>
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=4").catch(function(){}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=5").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
   // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
   // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
