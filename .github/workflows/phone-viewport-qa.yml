@@ -1,0 +1,41 @@
+name: CoffeeTurca phone viewport QA
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'sw.js'
+      - 'tests/phone_viewports.py'
+      - '.github/workflows/phone-viewport-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read-only-responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare exact desktop comparison base
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || '2831c10f9949f1e28f6b05eba3365cc556475818' }}
+        run: git worktree add --detach /tmp/coffee-before "$BASE"
+      - name: Install disposable browser test tools
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Syntax and actual source viewport checks (local GET-only server)
+        run: |
+          node --check app-v17.js
+          node --check sw.js
+          python tests/phone_viewports.py --base /tmp/coffee-before --candidate .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coffeeturca-phone-preview
+          path: coffee-mobile-previews/
+          retention-days: 3
