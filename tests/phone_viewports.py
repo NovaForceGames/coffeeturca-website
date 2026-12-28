@@ -59,7 +59,13 @@ with sync_playwright() as pw:
             assert desktop_signature(oldpage)==desktop_signature(page),(desktop_signature(oldpage),desktop_signature(page))
             assert page.locator("#shop .grid").evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==3
         else:
-            assert new_head["h"]<=110, new_head
+            assert new_head["h"]<=145, new_head
+            # All eight menu links are visible without a swipe, each with a full 44px touch target.
+            assert page.locator(nav).evaluate('e=>e.scrollWidth===e.clientWidth')
+            nav_links=page.locator(nav+' a').all()
+            menu_boxes=[a.bounding_box() for a in nav_links]
+            assert len(menu_boxes)==8 and all(b and b['width']>=44 and b['height']>=44 and b['x']>=0 and b['x']+b['width']<=width and b['y']+b['height']<=new_head['bottom'] for b in menu_boxes),menu_boxes
+            assert len(set(round(b['y']) for b in menu_boxes))==2,menu_boxes
             assert page.locator("#toolbarToggle").get_attribute("aria-expanded")=="false"
             assert dims(page,"#toolbarToggle")["h"]>=44
             assert dims(page,nav+" a")["h"]>=44
@@ -117,6 +123,12 @@ with sync_playwright() as pw:
         check_view(page,width,"#samples .sample-card")
         assert "$5.00" in page.locator("#samples .sample-price").inner_text()
         if width==390: page.screenshot(path=str(out/"phone-390-samples.png"),animations="disabled")
+        if width<621:
+            for label,target in [("Grind Guide","#grind"),("Brew Guide","#brew"),("FAQ","#faq")]:
+                page.locator(nav+" a",has_text=label).click()
+                page.wait_for_timeout(250)
+                assert page.evaluate("location.hash")==target,(label,target)
+                assert page.locator(target).is_visible()
         page.locator("#coffee-motion").scroll_into_view_if_needed()
         assert page.locator("#coffee-motion video").count()==2
         for v in page.locator("#coffee-motion video").all():
@@ -126,7 +138,7 @@ with sync_playwright() as pw:
         if width==390: page.screenshot(path=str(out/"phone-390-videos.png"),animations="disabled")
         assert not err,(width,err)
         docwidth(page,width)
-        results.append({"width":width,"cards":105,"oldHeader":old_head["h"],"newHeader":new_head["h"],"oldCard":old_card["h"],"newCard":new_card["h"],"desktopUnchanged":width==1280,"search":True,"quickList":True,"grinds":4,"giftValues":5,"sampleOptions":105,"videos":2,"noPageErrors":True})
+        results.append({"width":width,"cards":105,"oldHeader":old_head["h"],"newHeader":new_head["h"],"oldCard":old_card["h"],"newCard":new_card["h"],"desktopUnchanged":width==1280,"search":True,"quickList":True,"mobileNavLinks":8 if width<621 else None,"grinds":4,"giftValues":5,"sampleOptions":105,"videos":2,"noPageErrors":True})
         print(json.dumps(results[-1],sort_keys=True))
         before.close();after.close()
     browser.close()

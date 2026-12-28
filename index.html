@@ -1102,7 +1102,7 @@ header.top nav a.home-link{font-weight:800;color:var(--burg)}
 /* Phone-only: preserve every image, action, price and all desktop declarations.
    A stable sticky row avoids the old 140px offset leaving a gap under the header. */
 @media (max-width:620px){
-  :root{--ct-phone-head:calc(99px + env(safe-area-inset-top,0px))}
+  :root{--ct-phone-head:calc(143px + env(safe-area-inset-top,0px))}
   header.top{padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
   header.top>.wrap{padding-inline:12px}
   header.top .top-in{height:52px;min-height:52px;padding-block:4px;gap:8px}
@@ -1114,9 +1114,9 @@ header.top nav a.home-link{font-weight:800;color:var(--burg)}
   header.top .brand-sub{font-size:.54rem;letter-spacing:.08em;line-height:1.2;white-space:nowrap}
   header.top .list-btn{padding:7px 10px;min-height:44px;gap:5px;font-size:.78rem;margin-left:auto}
   header.top .list-count{min-width:20px;height:20px;padding-inline:4px;font-size:.72rem}
-  header.top nav.mnav{height:46px;display:flex;flex-wrap:nowrap;align-items:center;gap:3px;padding:0 0 2px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+  header.top nav.mnav{height:90px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,44px);align-items:stretch;gap:0 2px;padding:0 0 2px;overflow:visible}
   header.top nav.mnav::-webkit-scrollbar{display:none}
-  header.top nav.mnav a{flex:none;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:7px 9px;font-size:.76rem;font-weight:750;letter-spacing:0;border-radius:8px;white-space:nowrap}
+  header.top nav.mnav a{min-width:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:4px 3px;font-size:.76rem;font-weight:750;line-height:1.15;letter-spacing:0;border-radius:8px;white-space:normal}
   header.top nav.mnav a.home-link{background:var(--surface2)}
   header.top nav.mnav a:focus-visible,.toolbar-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
   main#top,main#top>#shop,main#top>section:not(#shop),main#top #coffee-ritual{scroll-margin-top:calc(var(--ct-phone-head) + 8px)}
