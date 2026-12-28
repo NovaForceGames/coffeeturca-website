@@ -1263,21 +1263,33 @@ header.top nav a.home-link{font-weight:800;color:var(--burg)}
 /* Restore the original clip · photo · clip composition, including phone portrait.
    One responsive grid shares the available width; no hard minimums can clip a video. */
 main#top #coffee-ritual .hero-stage{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.95fr) minmax(0,1fr);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   align-items:center;justify-content:center;gap:clamp(6px,1.2vw,14px);
   width:min(51%,550px);max-width:none;min-width:0;margin-inline:auto;flex:none;
 }
 main#top #coffee-ritual .hero-kedo{display:block;width:100%;min-width:0;max-width:none;flex:none}
 main#top #coffee-ritual .hero-kedo .kedo-card{width:100%;margin:0;border-radius:clamp(9px,2.3vw,18px);border-color:rgba(232,196,118,.35);box-shadow:none;background:#180810}
 main#top #coffee-ritual .hero-kedo .kedo-video{object-fit:contain}
-main#top #coffee-ritual .slim-cup{width:100%;max-width:none;min-width:0;height:auto;aspect-ratio:4/5;margin:0;flex:none}
-main#top #coffee-ritual .slim-cup img{object-fit:contain}
+/* Every frame is the original portrait video ratio; the still stays whole, over a
+   softly blurred continuation of the same image rather than blank letterboxes. */
+main#top #coffee-ritual .slim-cup{
+  width:100%;max-width:none;min-width:0;height:auto;aspect-ratio:480/854;margin:0;flex:none;
+  border-radius:clamp(9px,2.3vw,18px);border:1px solid rgba(232,196,118,.35);box-shadow:none;
+  isolation:isolate;overflow:hidden;box-sizing:border-box;
+}
+main#top #coffee-ritual .slim-cup::before{
+  content:"";position:absolute;inset:-12px;background:center/cover no-repeat url("photos/9a1a0674ded6.jpg");
+  filter:blur(10px) brightness(.62);z-index:-1;pointer-events:none;
+}
+main#top #coffee-ritual .slim-cup img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+main#top #coffee-ritual .slim-cup .steam{left:64%;bottom:45.4%;transform:translateX(-50%) scale(.65);transform-origin:bottom center}
+main#top #coffee-ritual .hero-kedo .kedo-card{aspect-ratio:480/854;box-sizing:border-box}
 @media(max-width:920px){
   main#top #coffee-ritual .hero-stage{width:100%;max-width:550px;gap:clamp(6px,2vw,12px)}
 }
 @media(max-width:620px){
   main#top #coffee-ritual .hero-stage{max-width:none}
-  main#top #coffee-ritual .slim-cup{border-radius:clamp(10px,3vw,20px)}
+  main#top #coffee-ritual .slim-cup .steam{transform:translateX(-50%) scale(.43)}
 }
 </style>
 </head>
