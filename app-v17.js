@@ -168,6 +168,22 @@ function sampleCardHtml(){
     +'<div class="card-actions"><a class="btn-add sample-go" href="#samples">Choose your coffee \u2192</a></div>'
     +'</article>';
 }
+var ROAST_EMBLEM = '<span class="roast-emblem" aria-hidden="true"><span class="roast-smoke"></span><span class="roast-smoke second"></span><span class="roast-smoke third"></span><svg class="roast-vapour" viewBox="0 0 90 90" preserveAspectRatio="none" focusable="false"><path d="M39 85 C30 72 54 65 43 51 S25 34 42 19 C48 13 48 7 45 3" fill="none" stroke="currentColor" stroke-width="3.2" stroke-opacity=".47" stroke-linecap="round"/><path d="M54 84 C63 67 39 62 53 48 S72 30 61 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-opacity=".38" stroke-linecap="round"/><path d="M30 83 C37 75 27 66 25 59 S33 44 28 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-opacity=".27" stroke-linecap="round"/></svg><span class="roast-pile"></span></span>';
+var roastObserver = null;
+function observeRoastEmblems(grid){
+  if(roastObserver) roastObserver.disconnect();
+  if(!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  roastObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){ entry.target.classList.toggle("roast-active", entry.isIntersecting && !document.hidden); });
+  },{threshold:0.35});
+  grid.querySelectorAll(".roast-emblem").forEach(function(el){ roastObserver.observe(el); });
+}
+document.addEventListener("visibilitychange",function(){
+  var grid = document.getElementById("grid");
+  if(!grid) return;
+  grid.querySelectorAll(".roast-active").forEach(function(el){el.classList.remove("roast-active");});
+  if(!document.hidden) observeRoastEmblems(grid);
+});
 function renderGrid(){
   var list = visibleProducts();
   var grid = $("#grid");
@@ -184,7 +200,7 @@ function renderGrid(){
       photo = '<div class="card-photo"><div class="ph-scene"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy" decoding="async" /></div></div>';
       top = '<div class="card-top"><div class="card-head"><span class="card-cat">'+p.cat+'</span><h3>'+p.name+'</h3>'+(p.badge?'<span class="badge">'+p.badge+'</span>':"")+'</div></div>';
       if(p.digital){
-        priceHtml = '<div class="card-price"><span class="price">'+money(p.price)+'</span><span class="price-per">· $25 · $50 — you choose</span></div>';
+        priceHtml = '<div class="card-price"><span class="price">'+money(p.price)+'</span><span class="price-per">· $25 · $50 · $75 · $100 — you choose</span></div>';
         shipHtml = '<p class="card-ship">Digital delivery by email · no shipping charge</p>';
       } else {
         priceHtml = '<div class="card-price"><span class="price">'+money(p.price)+'</span><span class="price-per">· pick 3 or 5 samples — $5 each</span></div>';
@@ -193,8 +209,9 @@ function renderGrid(){
       detailLabel = 'Details &amp; options';
     } else {
       photo = '<div class="card-photo"><div class="ph-bag"><img src="'+p.img+'" alt="CoffeeTurca '+p.name+' 1 lb coffee bag" loading="lazy" decoding="async" /></div><div class="ph-scene"><img src="'+p.scene+'" alt="'+p.name+' coffee scene" loading="lazy" decoding="async" /></div></div>';
-      top = '<div class="card-top"><img class="bean-pile" src="photos/beans-pile.webp" alt="" loading="lazy" decoding="async" />'
-        +'<div class="card-head"><span class="card-cat">'+p.cat+'</span><h3>'+p.name+'</h3>'+(p.badge?'<span class="badge">'+p.badge+'</span>':"")+'</div></div>';
+      top = '<div class="card-top has-roast">'
+        +'<div class="card-head"><span class="card-cat">'+p.cat+'</span><h3>'+p.name+'</h3>'+(p.badge?'<span class="badge">'+p.badge+'</span>':"")+'</div>'
+        + ROAST_EMBLEM + '</div>';
       priceHtml = '<div class="card-price"><span class="price">'+money(p.price)+'</span><span class="price-per">/ 1 lb bag</span></div>';
       shipHtml = '<p class="card-ship">+ shipping at checkout · by weight &amp; destination · paid by customer</p>';
       detailLabel = 'Full story &amp; grinds';
@@ -251,6 +268,7 @@ function renderGrid(){
       + actions
       +'</article>';
   }).join("");
+  observeRoastEmblems(grid);
   Array.prototype.forEach.call(grid.querySelectorAll("[data-detail]"),function(b){b.addEventListener("click",function(){openModal(+b.getAttribute("data-detail"))})});
   Array.prototype.forEach.call(grid.querySelectorAll("[data-add]"),function(b){b.addEventListener("click",function(){var id=+b.getAttribute("data-add"); var prod=PRODUCTS.filter(function(x){return x.id===id})[0]; addToCart(id,1,null,false,(prod && !prod.gift) ? (state.grindById[id] || "Whole Bean") : null)})});
   Array.prototype.forEach.call(grid.querySelectorAll("[data-cardgrind]"),function(s){s.addEventListener("change",function(){state.grindById[+s.getAttribute("data-cardgrind")]=s.value; renderGrid();})});
