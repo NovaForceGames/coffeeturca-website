@@ -50,6 +50,17 @@ with sync_playwright() as pw:
     for width,height in [(320,700),(390,844),(430,932),(1280,900)]:
         before,oldpage,berr=browser_page(browser,width,height,base)
         after,page,err=browser_page(browser,width,height,candidate)
+        # All 105 customer prices are one dollar below the approved prior source.
+        prices=page.evaluate("PRODUCTS.filter(p=>p.id>=1&&p.id<=105).map(p=>({id:p.id,price:p.price,list:p.listPrice,verified:p.listPriceVerified,etsy:p.etsy,amazon:p.amazon}))")
+        previous=oldpage.evaluate("PRODUCTS.filter(p=>p.id>=1&&p.id<=105).map(p=>({id:p.id,price:p.price,etsy:p.etsy,amazon:p.amazon}))")
+        assert len(prices)==len(previous)==105
+        for cur,old in zip(prices,previous):
+            assert cur['id']==old['id'] and round(cur['price']*100)==round(old['price']*100)-100
+            assert cur['list']==old['price'] and cur['verified'] is False
+            assert cur['etsy']==old['etsy'] and cur['amazon']==old['amazon']
+        assert next(p for p in prices if p['id']==17)['price']==19.95
+        assert page.locator("#grid .verified-price-comparison").count()==0
+        assert page.evaluate("PRODUCTS.filter(p=>p.id>105).map(p=>[p.id,p.price])")==oldpage.evaluate("PRODUCTS.filter(p=>p.id>105).map(p=>[p.id,p.price])")
         nav="nav.mnav" if width<621 else "nav.main"
         assert page.locator(nav+" a").count()==8
         old_head=dims(oldpage,"header.top"); new_head=check_view(page,width,"header.top")
