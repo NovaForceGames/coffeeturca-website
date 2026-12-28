@@ -54,10 +54,10 @@ with sync_playwright() as pw:
         prices=page.evaluate("PRODUCTS.filter(p=>p.id>=1&&p.id<=105).map(p=>({id:p.id,price:p.price,list:p.listPrice,verified:p.listPriceVerified,etsy:p.etsy,amazon:p.amazon}))")
         previous=oldpage.evaluate("PRODUCTS.filter(p=>p.id>=1&&p.id<=105).map(p=>({id:p.id,price:p.price,etsy:p.etsy,amazon:p.amazon}))")
         assert len(prices)==len(previous)==105
-        for cur,old in zip(prices,previous):
-            assert cur['id']==old['id'] and round(cur['price']*100)==round(old['price']*100)-100
-            assert cur['list']==old['price'] and cur['verified'] is False
-            assert cur['etsy']==old['etsy'] and cur['amazon']==old['amazon']
+        for cur,prior in zip(prices,previous):
+            assert cur['id']==prior['id'] and round(cur['price']*100)==round(prior['price']*100)-100
+            assert cur['list']==prior['price'] and cur['verified'] is False
+            assert cur['etsy']==prior['etsy'] and cur['amazon']==prior['amazon']
         assert next(p for p in prices if p['id']==17)['price']==19.95
         assert page.locator("#grid .verified-price-comparison").count()==0
         assert page.evaluate("PRODUCTS.filter(p=>p.id>105).map(p=>[p.id,p.price])")==oldpage.evaluate("PRODUCTS.filter(p=>p.id>105).map(p=>[p.id,p.price])")
