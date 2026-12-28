@@ -1,8 +1,8 @@
-const C='coffeeturca-v27';
+const C='coffeeturca-v28';
 const BRIDGE='https://coffeeturca-bridge-production.up.railway.app';
 // Match the versioned URL in index.html exactly so a fresh offline PWA
 // can populate the product shelf immediately after the cache upgrade.
-const CORE=['/','/index.html','/app-v17.js','/app-v17.js?v=22','/manifest.json','/icon-192.png','/icon-512.png','/photos/p/2eff209c5cd9.jpg','/photos/p/2eab4a634b36.jpg'];
+const CORE=['/','/index.html','/app-v17.js','/app-v17.js?v=23','/manifest.json','/icon-192.png','/icon-512.png','/photos/p/2eff209c5cd9.jpg','/photos/p/2eab4a634b36.jpg'];
 function publicAsset(req){
   const u=new URL(req.url);
   if(u.origin!==self.location.origin || req.method!=='GET')return false;

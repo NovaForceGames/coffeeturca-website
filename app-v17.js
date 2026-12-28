@@ -712,7 +712,7 @@ function openModal(id){
   var g = state.grindById[id] || "Whole Bean";
   var amt = p.amounts ? (state.amtById[id] || p.amounts[0]) : 0;
   var galleryHtml = p.digital
-    ? '<div class="modal-gallery gift-card-hero"><div class="gift-card-mini" role="img" aria-label="CoffeeTurca digital gift card decorative preview"><img class="gift-card-mark" src="icon-192.png" alt="" width="192" height="192"><span class="gift-card-brand">COFFEETURCA</span><span class="gift-card-type">DIGITAL GIFT CARD</span><span class="gift-card-delivery">Delivered by email</span></div><div class="gift-card-copy"><div class="gift-kicker">A thoughtful gift</div><div class="gift-choreography" aria-hidden="true"><div class="gift-phrase outgoing"><span>Give</span> <span>warmth.</span></div><div class="gift-phrase settled"><span>Share</span> <span>joy.</span></div></div><p class="gift-tagline">A gift for every coffee lover.</p></div></div>'
+    ? '<div class="modal-gallery gift-card-hero"><div class="gift-card-mini" role="img" aria-label="CoffeeTurca digital gift card decorative preview"><img class="gift-card-mark" src="icon-192.png" alt="" width="192" height="192"><span class="gift-card-brand">COFFEETURCA</span><span class="gift-card-type">DIGITAL GIFT CARD</span><span class="gift-card-delivery">Delivered by email</span></div><div class="gift-card-copy"><div class="gift-kicker">A thoughtful gift</div><button type="button" class="gift-motion-toggle" aria-label="Pause gift animation" title="Pause animation" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button><div class="gift-choreography" aria-hidden="true"><div class="gift-phrase loop-phase gift-phase-one"><span>Give</span> <span>warmth.</span></div><div class="gift-phrase loop-phase gift-phase-two"><span>Share</span> <span>joy.</span></div><div class="gift-phrase loop-phase gift-phase-three"><span>Brew</span> <span>smiles.</span></div></div><p class="gift-tagline">A gift for every coffee lover.</p></div></div>'
     : p.gift
     ? '<div class="modal-gallery"><img class="mg-scene" src="'+p.img+'" alt="'+p.alt+'" loading="lazy" decoding="async" /></div>'
     : '<div class="modal-gallery"><img class="mg-bag" src="'+p.img+'" alt="CoffeeTurca '+p.name+' 1 lb coffee bag" loading="lazy" decoding="async" /><img class="mg-scene" src="'+p.scene+'" alt="'+p.name+' coffee scene" loading="lazy" decoding="async" /></div>';
@@ -791,6 +791,14 @@ function openModal(id){
     if(el.matches(".bag-note, .modal-desc, .card-notes")) modalDetails.appendChild(el);
   });
   modalIn.appendChild(modalDetails);
+  var giftMotion = modalIn.querySelector(".gift-motion-toggle");
+  if(giftMotion) giftMotion.addEventListener("click",function(){
+    var paused = giftMotion.closest(".gift-card-hero").classList.toggle("gift-motion-paused");
+    giftMotion.setAttribute("aria-pressed",String(paused));
+    giftMotion.setAttribute("aria-label",paused?"Play gift animation":"Pause gift animation");
+    giftMotion.title=paused?"Play animation":"Pause animation";
+    giftMotion.querySelector("span").textContent=paused?"▶":"Ⅱ";
+  });
   $("#modal").classList.add("open"); $("#overlay").classList.add("open"); document.body.style.overflow="hidden";
   $("#closeModal").addEventListener("click",closeAll);
   function updateWhatYouGet(gname){

@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="CoffeeTurca — World Coffees, A Turkish Touch" />
 <meta name="twitter:description" content="All 105 small-batch coffees on one shelf — flavored favorites, single origins, blends, holiday flavors and decafs. 1 lb sealed bags, four grinds, from Columbia, Maryland." />
 <meta name="twitter:image" content="https://coffeeturcaus.com/assets/logo-emblem.webp" />
-<link rel="preload" as="script" href="app-v17.js?v=22" />
+<link rel="preload" as="script" href="app-v17.js?v=23" />
 <link rel="preload" as="image" href="photos/p/2eff209c5cd9.jpg" />
 <link rel="preload" as="image" href="photos/p/2eab4a634b36.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1071,6 +1071,33 @@ header.top nav a.home-link{font-weight:800;color:var(--burg)}
 @media(max-width:360px){.modal .modal-gallery.gift-card-hero{gap:8px;padding:9px;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}.gift-card-mini{border-radius:7%;padding:4%}.gift-card-mini .gift-card-brand{font-size:.55rem}.gift-card-copy .gift-tagline{font-size:.63rem}.gift-choreography{font-size:.98rem}}
 @media(prefers-reduced-motion:reduce){.gift-card-mini::after,.gift-phrase,.gift-phrase span{animation:none!important}.gift-phrase.outgoing{display:none}.gift-phrase.settled{opacity:1;visibility:visible;transform:none;filter:none}}
 </style>
+
+<style id="gift-card-continuous-motion">
+/* One continuous 9.6s cycle, with an accessible pause control and still reduced-motion state. */
+.gift-card-mini::after{animation:giftCardLoopSheen 9.6s ease-in-out infinite}
+@keyframes giftCardLoopSheen{0%,5%{left:-80%;opacity:0}12%{opacity:1}26%{left:145%;opacity:0}100%{left:145%;opacity:0}}
+.gift-card-copy{overflow:visible;position:relative}
+.gift-card-copy .gift-kicker{padding-right:35px}
+.gift-motion-toggle{position:absolute;z-index:3;top:-8px;right:-7px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;color:var(--ink2);cursor:pointer;font-family:inherit;font-size:.8rem;line-height:1}
+.gift-motion-toggle span{display:grid;place-items:center;width:23px;height:23px;border:1px solid rgba(185,138,47,.45);border-radius:50%;background:var(--surface);color:var(--burg);font-weight:800}
+.gift-motion-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.gift-choreography{min-height:2.3em;position:relative;isolation:isolate}
+.gift-choreography::before,.gift-choreography::after{content:"✦";position:absolute;pointer-events:none;color:#b68731;font-size:.76rem;text-shadow:0 0 6px #e8c476;opacity:.24;z-index:-1;animation:giftDust 3.2s ease-in-out infinite}
+.gift-choreography::before{right:3px;top:0;animation-delay:-.4s}
+.gift-choreography::after{right:17px;bottom:4px;font-size:.5rem;animation-delay:-1.5s}
+@keyframes giftDust{0%,100%{opacity:0;transform:translateY(3px) scale(.5) rotate(-8deg)}38%{opacity:.72;transform:translateY(-2px) scale(1) rotate(12deg)}75%{opacity:.16;transform:translateY(-8px) scale(.8) rotate(30deg)}}
+.gift-phrase.loop-phase{grid-area:1/1;transform-origin:left center;opacity:0;visibility:visible;animation:giftPhraseLoop 9.6s linear infinite both;animation-delay:var(--gift-delay);overflow:visible}
+.gift-phrase.loop-phase span{--gift-x:-9px;--gift-y:-7px;--gift-r:-7deg;animation:giftWordLoop 9.6s cubic-bezier(.18,.78,.22,1) infinite both;animation-delay:var(--gift-delay);will-change:transform,opacity}
+.gift-phrase.loop-phase span:nth-child(2){--gift-x:11px;--gift-y:8px;--gift-r:8deg;animation-delay:calc(var(--gift-delay) + .13s)}
+.gift-phase-one{--gift-delay:0s}
+.gift-phase-two{--gift-delay:-6.4s}
+.gift-phase-three{--gift-delay:-3.2s}
+@keyframes giftPhraseLoop{0%{opacity:.08}6%,25%{opacity:1}33.333%,100%{opacity:0}}
+@keyframes giftWordLoop{0%{opacity:0;transform:translate(var(--gift-x),var(--gift-y)) rotate(var(--gift-r)) scale(.88);filter:blur(2px)}8%,25%{opacity:1;transform:none;filter:none}34%,100%{opacity:0;transform:translate(calc(var(--gift-x) * -1),calc(var(--gift-y) * -1)) rotate(calc(var(--gift-r) * -1)) scale(.95);filter:blur(2px)}}
+.gift-card-hero.gift-motion-paused :is(.gift-phrase,.gift-phrase span,.gift-card-mini)::after,.gift-card-hero.gift-motion-paused :is(.gift-phrase,.gift-phrase span),.gift-card-hero.gift-motion-paused .gift-choreography::before,.gift-card-hero.gift-motion-paused .gift-choreography::after{animation-play-state:paused!important}
+.gift-card-hero.gift-motion-paused .gift-card-mini::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.gift-motion-toggle{display:none}.gift-card-copy .gift-kicker{padding-right:0}.gift-card-mini::after,.gift-phrase.loop-phase,.gift-phrase.loop-phase span,.gift-choreography::before,.gift-choreography::after{animation:none!important}.gift-phrase.loop-phase{display:none;visibility:visible;opacity:1;transform:none;filter:none}.gift-phrase.gift-phase-two{display:block}.gift-phrase.gift-phase-two span{opacity:1;transform:none;filter:none}.gift-choreography::before,.gift-choreography::after{opacity:0}}
+</style>
 </head>
 <body>
 
@@ -1640,9 +1667,9 @@ header.top nav a.home-link{font-weight:800;color:var(--burg)}
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app-v17.js?v=22"></script>
+<script src="app-v17.js?v=23"></script>
 <script>
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=27").catch(function(){}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=28").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
   // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
   // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
