@@ -526,6 +526,8 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
 .hero.slim .slim-cup .steam i:nth-child(1){left:6px}
 .hero.slim .slim-cup .steam i:nth-child(2){left:22px;height:44px}
 .hero.slim .slim-cup .steam i:nth-child(3){left:38px}
+/* Samples heading centred (owner 2026-12-27); the section now sits in the standard .wrap like every other section */
+#samples .sec-head{margin-inline:auto;text-align:center}
 </style>
 </head>
 <body>
@@ -584,6 +586,7 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
 
   <!-- SAMPLES -->
 <section id="samples">
+  <div class="wrap">
   <div class="sec-head reveal">
     <h2>Try a Sample First</h2>
     <p>Not sure which coffee is yours? Start with a sample bag of any coffee on our shelf — ground, sealed, and ready to brew.</p>
@@ -728,6 +731,7 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
       <button type="button" class="btn-add" id="sampleAdd">Add Sample to Cart</button>
     </div>
   </div>
+</div>
 </section>
 
   <!-- SHOP -->
@@ -1734,7 +1738,7 @@ window.addEventListener("pageshow",function(){ loadServerCart(); });
 })();
 </script>
 <script>
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=7").catch(function(){}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=8").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
   // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
   // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
