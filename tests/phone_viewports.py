@@ -136,6 +136,30 @@ with sync_playwright() as pw:
             box=v.bounding_box()
             assert box and box["x"]>=-1 and box["x"]+box["width"]<=width+1
         if width==390: page.screenshot(path=str(out/"phone-390-videos.png"),animations="disabled")
+        # A separate regression: the actual cezve hero, not the editorial clips.
+        hero=page.locator("#coffee-ritual .hero-stage")
+        hero.scroll_into_view_if_needed()
+        assert hero.locator(".hero-kedo video").count()==2
+        assert hero.locator(".slim-cup img").count()==1
+        row=hero.bounding_box()
+        left,photo,right=[hero.locator(selector).first.bounding_box() for selector in (".hero-kedo:first-child",".slim-cup",".hero-kedo:last-child")]
+        assert row and left and photo and right,(width,row,left,photo,right)
+        assert row['x']>=-1 and row['x']+row['width']<=width+1,(width,row)
+        assert left['width']>50 and right['width']>50 and photo['width']>left['width'],(width,left,photo,right)
+        assert left['x']+left['width']<=photo['x']+1 and photo['x']+photo['width']<=right['x']+1,(width,left,photo,right)
+        assert abs(left['width']-right['width'])<=1,(width,left,right)
+        for video,stem in zip(hero.locator(".hero-kedo video").all(),("cezve","demleme")):
+            assert video.is_visible()
+            assert video.get_attribute("poster")=="media/"+stem+".jpg"
+            assert video.get_attribute("playsinline") is not None and video.get_attribute("muted") is not None
+            video.locator("source").first.wait_for(state="attached")
+            assert video.locator("source").first.get_attribute("src")=="media/"+stem+".mp4"
+            assert video.evaluate("v=>v.muted && v.playsInline")
+            # Reduced-motion mode must not autoplay, but manual playback must decode a real clip.
+            video.evaluate("v=>v.play()")
+            assert video.evaluate("v=>v.readyState>=2 && v.videoWidth>0 && !v.error && !v.paused")
+            video.evaluate("v=>v.pause()")
+        hero.screenshot(path=str(out/("hero-%s.png"%width)),animations="disabled")
         assert not err,(width,err)
         docwidth(page,width)
         results.append({"width":width,"cards":105,"oldHeader":old_head["h"],"newHeader":new_head["h"],"oldCard":old_card["h"],"newCard":new_card["h"],"desktopUnchanged":width==1280,"search":True,"quickList":True,"mobileNavLinks":8 if width<621 else None,"grinds":4,"giftValues":5,"sampleOptions":105,"videos":2,"noPageErrors":True})
