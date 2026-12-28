@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="CoffeeTurca — World Coffees, A Turkish Touch" />
 <meta name="twitter:description" content="All 105 small-batch coffees on one shelf — flavored favorites, single origins, blends, holiday flavors and decafs. 1 lb sealed bags, four grinds, from Columbia, Maryland." />
 <meta name="twitter:image" content="https://coffeeturcaus.com/assets/logo-emblem.webp" />
-<link rel="preload" as="script" href="app-v17.js?v=17" />
+<link rel="preload" as="script" href="app-v17.js?v=18" />
 <link rel="preload" as="image" href="photos/p/2eff209c5cd9.jpg" />
 <link rel="preload" as="image" href="photos/p/2eab4a634b36.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -842,7 +842,7 @@ main>section:not(#shop){padding-top:72px !important;padding-bottom:72px !importa
       <span><span class="brand-name">COFFEE<em>TURCA</em></span><span class="brand-sub" style="display:block">WORLD COFFEES · A TURKISH TOUCH</span></span>
     </a>
     <nav class="main" aria-label="Main">
-      <a href="#shop">Shop</a>
+      <a href="#shop" onclick="openQMenu();return false">Shop</a>
       <a href="#samples">Samples</a>
       <a href="#" onclick="openModal(106);return false">Gift Card</a>
       <a href="#story">Story</a>
@@ -854,7 +854,7 @@ main>section:not(#shop){padding-top:72px !important;padding-bottom:72px !importa
   </div>
   <div class="wrap">
     <nav class="mnav" aria-label="Quick menu">
-      <a href="#shop">Shop</a>
+      <a href="#shop" onclick="openQMenu();return false">Shop</a>
       <a href="#samples">Samples</a>
       <a href="#" onclick="openModal(106);return false">Gift Card</a>
       <a href="#story">Story</a>
@@ -1339,7 +1339,7 @@ main>section:not(#shop){padding-top:72px !important;padding-bottom:72px !importa
           <p class="kedo-cap">Kedo pulls the last shot of the day — your coffee, packed by hand in Columbia, Maryland.</p>
         </div>
     <nav aria-label="Footer">
-      <a href="#shop">Shop</a><a href="#samples">Samples</a><a href="#" onclick="openModal(106);return false">Gift Card</a><a href="#story">Story</a><a href="#grind">Grind Guide</a><a href="#brew">Brew Guide</a><a href="#cellar">Full Cellar</a><a href="#faq">FAQ</a>
+      <a href="#shop" onclick="openQMenu();return false">Shop</a><a href="#samples">Samples</a><a href="#" onclick="openModal(106);return false">Gift Card</a><a href="#story">Story</a><a href="#grind">Grind Guide</a><a href="#brew">Brew Guide</a><a href="#cellar">Full Cellar</a><a href="#faq">FAQ</a>
     </nav>
   </div>
   <div class="wrap install-strip">
@@ -1380,9 +1380,9 @@ main>section:not(#shop){padding-top:72px !important;padding-bottom:72px !importa
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app-v17.js?v=17"></script>
+<script src="app-v17.js?v=18"></script>
 <script>
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=19").catch(function(){}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=21").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
   // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
   // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
