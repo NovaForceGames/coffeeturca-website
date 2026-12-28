@@ -587,6 +587,32 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
   .hero.slim .slim-cup{width:clamp(200px,17.5vw,244px);height:auto}
 }
 </style>
+<script>
+/* Boot guard (2026-12-27): this page ships as one large file and the whole
+   app script sits near the end of it. An incomplete download (deploy
+   propagation window, dropped transfer) leaves only the skeleton: nav and
+   headings render, but the product grid stays empty and menu handlers are
+   undefined. If the app has not booted shortly after the document finishes
+   loading, reload ONCE from a cache-busting URL so the browser pulls a
+   fresh, complete copy. The ctboot marker in the URL (plus a session flag)
+   makes a reload loop impossible. */
+(function(){
+  function booted(){ return typeof window.openQMenu === "function"; }
+  function check(){
+    if(booted()){ try{ sessionStorage.removeItem("ctBootRetry"); }catch(e){} return; }
+    if(/[?&]ctboot=/.test(location.search)) return;
+    try{
+      if(sessionStorage.getItem("ctBootRetry")) return;
+      sessionStorage.setItem("ctBootRetry","1");
+    }catch(e){}
+    location.replace(location.pathname + "?ctboot=" + Date.now() + location.hash);
+  }
+  function arm(ms){ setTimeout(check, ms); }
+  if(document.readyState !== "loading") arm(2500);
+  document.addEventListener("DOMContentLoaded", function(){ arm(2500); });
+  window.addEventListener("load", function(){ arm(1200); });
+})();
+</script>
 </head>
 <body>
 
@@ -1879,7 +1905,7 @@ window.addEventListener("pageshow",function(){ loadServerCart(); });
 })();
 </script>
 <script>
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=13").catch(function(){}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=14").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
   // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
   // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
