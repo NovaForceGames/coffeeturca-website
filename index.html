@@ -588,6 +588,66 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
 }
 </style>
 <script>
+/* Early-click queue (2026-12-27): the app code loads from the external
+   app-v16.js at the end of the body. A visitor who taps Shop, Gift Card or
+   a gift-strip button BEFORE that file arrives hits an inline onclick whose
+   function is not defined yet — a ReferenceError, and the tap is lost. This
+   head stub listens for clicks in the capture phase: while the handler
+   named in the element's inline onclick is not yet a function, it stops
+   the click (no error, no "#" jump) and queues the call; a short poll then
+   replays each queued call, in order, as soon as the real app function
+   exists — an early Shop tap finds the menu open once loading finishes.
+   Once the app is loaded the stub never interferes, so behaviour is
+   unchanged. It deliberately defines NO global handler names, so the boot
+   guard below still sees the app as not-booted until the real script runs. */
+(function(){
+  var queue = [], timer = null, deadline = 0;
+  function parseCall(attr){
+    var m = /^\s*([A-Za-z_$][\w$]*)\s*\(([\s\S]*?)\)\s*;?\s*(?:return\s+false\s*;?)?\s*$/.exec(attr || "");
+    if(!m) return null;
+    var args = [], raw = m[2].replace(/^\s+|\s+$/g, ""), i, s, q;
+    if(raw){
+      var parts = raw.split(",");
+      for(i = 0; i < parts.length; i++){
+        s = parts[i].replace(/^\s+|\s+$/g, "");
+        if(/^-?\d+(\.\d+)?$/.test(s)) args.push(Number(s));
+        else if((q = /^'([\s\S]*)'$/.exec(s)) || (q = /^"([\s\S]*)"$/.exec(s))) args.push(q[1]);
+        else if(s === "true") args.push(true);
+        else if(s === "false") args.push(false);
+        else args.push(undefined);
+      }
+    }
+    return { name: m[1], args: args };
+  }
+  function arm(){
+    if(timer) return;
+    deadline = Date.now() + 60000;
+    timer = setInterval(function(){
+      var i = 0;
+      while(i < queue.length){
+        var c = queue[i];
+        if(typeof window[c.name] === "function"){
+          queue.splice(i, 1);
+          try{ window[c.name].apply(null, c.args); }catch(e){}
+        } else i++;
+      }
+      if(!queue.length || Date.now() > deadline){ clearInterval(timer); timer = null; }
+    }, 50);
+  }
+  document.addEventListener("click", function(e){
+    var el = (e.target && e.target.closest) ? e.target.closest("[onclick]") : null;
+    if(!el) return;
+    var call = parseCall(el.getAttribute("onclick"));
+    if(!call) return;
+    if(typeof window[call.name] === "function") return;
+    e.preventDefault();
+    e.stopPropagation();
+    queue.push(call);
+    arm();
+  }, true);
+})();
+</script>
+<script>
 /* Boot guard (2026-12-27): this page ships as one large file and the whole
    app script sits near the end of it. An incomplete download (deploy
    propagation window, dropped transfer) leaves only the skeleton: nav and
@@ -1164,7 +1224,7 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
 
 <script src="app-v16.js?v=16"></script>
 <script>
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=16").catch(function(){}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=17").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
   // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
   // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
