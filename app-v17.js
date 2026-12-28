@@ -746,6 +746,31 @@ function openModal(id){
     +'<div class="modal-qty-row"><span class="m-label">QUANTITY</span><span class="qty-ctl lg"><button type="button" id="modalQtyDec" aria-label="One less">−</button><b id="modalQtyVal">1</b><button type="button" id="modalQtyInc" aria-label="One more">+</button></span><span style="font-size:.82rem;color:var(--muted);font-weight:700" id="modalQtyHint"></span></div>'
     +(productLine(id)?'<div class="modal-incart"><span>✓ <b>'+productQty(id)+' already in your cart</b>'+(p.gift?'':' · '+(productLine(id).grind||"Whole Bean"))+' · '+money(productLines(id).reduce(function(a,l){return a+unitPrice(p,l)*l.qty},0))+'</span><button type="button" class="d-remove" id="modalRemove">Remove from cart</button></div>':"")
     +'<div class="modal-actions"><button type="button" class="btn btn-solid" id="modalAdd" style="flex:1;justify-content:center">Add to Cart</button>'+(productLine(id)?'<button type="button" class="btn btn-ghost" id="modalViewCart" style="flex:1;justify-content:center">View Cart →</button>':"")+'</div>';
+  // Compact product sheet: put the essential purchase facts and controls first.
+  // Existing disclosures remain accessible, existing dynamic nodes retain their IDs.
+  var modalIn = $("#modalIn");
+  var modalFacts = document.createElement("p");
+  modalFacts.className = "modal-summary";
+  modalFacts.textContent = p.digital
+    ? "Digital gift card · Delivered by email · No shipping charge."
+    : p.flightSizes
+      ? "Choose 3 or 5 coffees · Each 0.14 lb, ground and sealed · Shipping calculated at checkout."
+      : p.sample
+        ? "0.14 lb ground sample · Sealed bag · Shipping calculated at checkout."
+        : p.gift
+          ? "Shipping calculated at checkout."
+          : "1 lb sealed bag · Choose your grind · Shipping calculated at checkout.";
+  var modalGallery = modalIn.querySelector(".modal-gallery");
+  (modalGallery || modalIn.querySelector(".modal-top")).after(modalFacts);
+  var modalDetails = document.createElement("details");
+  modalDetails.className = "modal-full-details";
+  var modalSummary = document.createElement("summary");
+  modalSummary.textContent = "Product details & what you get";
+  modalDetails.appendChild(modalSummary);
+  Array.prototype.forEach.call(Array.from(modalIn.children), function(el){
+    if(el.matches(".bag-note, .modal-desc, .card-notes")) modalDetails.appendChild(el);
+  });
+  modalIn.appendChild(modalDetails);
   $("#modal").classList.add("open"); $("#overlay").classList.add("open"); document.body.style.overflow="hidden";
   $("#closeModal").addEventListener("click",closeAll);
   function updateWhatYouGet(gname){
@@ -761,6 +786,7 @@ function openModal(id){
       var wp = $("#modalWebPrice"); if(wp) wp.textContent = money(a);
     } else {
       var spec = flightSpecOf(p);
+      var flightPrice = $("#modalWebPrice"); if(flightPrice) flightPrice.textContent = money(spec.price);
       $("#whatYouGet").innerHTML = beanSVG(19,"#B98A2F")
         +'<span><b>What you get — exactly:</b> <b>'+spec.count+' sealed sample bags</b> of the coffees YOU pick above — each one <b>0.14 lb, ground</b>, sealed in the shop and never opened by us. Shipping weight: <b>'+spec.shipLb+' lb</b>. Samples ship in a simple protective mailer — the photos show the sealed bags themselves.</span>';
     }
