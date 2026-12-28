@@ -1375,7 +1375,15 @@ function applyServerState(st){
 }
 function cartApi(path, fields){
   return fetch(path+"?json=1",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:new URLSearchParams(fields).toString(),credentials:"same-origin"})
-    .then(function(r){ return r.json(); })
+    .then(function(r){
+      return r.json().catch(function(){ return null; }).then(function(st){
+        /* An HTTP failure (503 etc.) without an error message in the body
+           is a failure, never a success: reject so cartOp shows its error
+           toast and success callbacks (check marks, cha-ching) do not run. */
+        if(!r.ok && !(st && st.error)) throw new Error("HTTP " + r.status);
+        return st;
+      });
+    })
     .then(function(st){ if(st && !st.error) applyServerState(st); return st; });
 }
 function cartChanged(){ syncListUI(); renderGrid(); }
@@ -1714,9 +1722,15 @@ $("#qmenuBody").addEventListener("click",function(e){
   var add = (t.closest ? t.closest("[data-qm-add]") : null);
   if(add){
     e.stopPropagation();
-    add.classList.add("added"); add.textContent = "✓";
-    setTimeout(function(){ add.classList.remove("added"); add.textContent = "+"; }, 1300);
-    addToCart(+add.getAttribute("data-qm-add"), 1, null, false, "Whole Bean");
+    /* The check mark is a success claim, so it is shown ONLY from the
+       addToCart success callback (server-confirmed via cartOp). On a
+       503 / network failure the button stays "+" and the error toast
+       from cartOp is the only feedback. */
+    var qmBtn = add;
+    addToCart(+qmBtn.getAttribute("data-qm-add"), 1, function(){
+      qmBtn.classList.add("added"); qmBtn.textContent = "✓";
+      setTimeout(function(){ qmBtn.classList.remove("added"); qmBtn.textContent = "+"; }, 1300);
+    }, false, "Whole Bean");
     return;
   }
   var row = (t.closest ? t.closest("[data-qm-open]") : null);
@@ -1905,7 +1919,7 @@ window.addEventListener("pageshow",function(){ loadServerCart(); });
 })();
 </script>
 <script>
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=14").catch(function(){}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=15").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
   // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
   // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
