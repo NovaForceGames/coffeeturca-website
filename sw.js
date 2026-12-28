@@ -1,8 +1,25 @@
 const C='coffeeturca-v19';
 const BRIDGE='https://coffeeturca-bridge-production.up.railway.app';
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/index.html','/app-v17.js','/manifest.json','/icon-192.png','/icon-512.png'])))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim()))});
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cl=r.clone();caches.open(C).then(c=>c.put(e.request,cl));return r}).catch(()=>caches.match(e.request)))});
+// Match the versioned URL in index.html exactly so a fresh offline PWA
+// can populate the product shelf immediately after the cache upgrade.
+const CORE=['/','/index.html','/app-v17.js','/app-v17.js?v=17','/manifest.json','/icon-192.png','/icon-512.png','/photos/p/2eff209c5cd9.jpg','/photos/p/2eab4a634b36.jpg'];
+function publicAsset(req){
+  const u=new URL(req.url);
+  if(u.origin!==self.location.origin || req.method!=='GET')return false;
+  return CORE.includes(u.pathname+u.search) ||
+    (/^\/(photos|media)\//.test(u.pathname)&&!u.search);
+}
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('coffeeturca-')&&k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim()))});
+self.addEventListener('fetch',e=>{
+  // Network only for cart, checkout, private/account and cross-origin requests.
+  // A cached empty cart or an old checkout response is never a valid fallback.
+  if(!publicAsset(e.request))return;
+  e.respondWith(fetch(e.request).then(r=>{
+    if(r.ok&&!r.redirected){const cl=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,cl)).catch(()=>{}))}
+    return r
+  }).catch(()=>caches.match(e.request)));
+});
 self.addEventListener('push',e=>{
   let d={title:'🔔 CoffeeTurca — Yeni Sipariş!',body:'Yeni bir sipariş geldi.',badge:1};
   try{const j=e.data.json(); d.title=j.title||d.title; d.body=j.body||d.body; if(j.badge)d.badge=j.badge;}catch(_){}
