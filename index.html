@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="CoffeeTurca — World Coffees, A Turkish Touch" />
 <meta name="twitter:description" content="All 105 small-batch coffees on one shelf — flavored favorites, single origins, blends, holiday flavors and decafs. 1 lb sealed bags, four grinds, from Columbia, Maryland." />
 <meta name="twitter:image" content="https://coffeeturcaus.com/assets/logo-emblem.webp" />
-<link rel="preload" as="script" href="app-v17.js?v=18" />
+<link rel="preload" as="script" href="app-v17.js?v=19" />
 <link rel="preload" as="image" href="photos/p/2eff209c5cd9.jpg" />
 <link rel="preload" as="image" href="photos/p/2eab4a634b36.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -867,6 +867,141 @@ main>section:not(#shop){padding-top:72px !important;padding-bottom:72px !importa
   window.addEventListener("load", function(){ arm(1200); });
 })();
 </script>
+
+<style id="compact-section-system">
+/* Shared rhythm for non-shopping content; retain original type, images and commerce. */
+:root{--section-gap:clamp(24px,3.5vw,42px);--panel-gap:clamp(12px,2vw,20px);--panel-pad:clamp(14px,2vw,22px);--section-title:clamp(1.48rem,2.5vw,2rem)}
+main#top>section:not(#shop){padding-block:var(--section-gap)!important;scroll-margin-top:96px}
+main#top>#shop{scroll-margin-top:96px}
+main#top>section:not(#shop) .wrap{max-width:1120px}
+main#top>section:not(#shop) .sec-head{max-width:55rem}
+main#top>section:not(#shop) .sec-head h2{font-size:var(--section-title);line-height:1.14;margin:0 0 8px}
+main#top>section:not(#shop) .sec-head p{font-size:.95rem;line-height:1.55}
+main#top>section:not(#shop) .rule{margin-top:12px;width:60px}
+#samples .sample-wrap{margin-top:14px;gap:var(--panel-gap);grid-template-columns:minmax(240px,1fr) minmax(280px,1fr);align-items:start;max-width:900px;margin-inline:auto}
+#samples .sample-photos{display:flex;justify-content:center;align-items:center;gap:12px}
+#samples .sample-photos img{height:clamp(130px,17vw,205px);width:auto;max-width:47%;aspect-ratio:auto;object-fit:contain;background:var(--surface2);border-radius:14px}
+#samples .sample-card{padding:var(--panel-pad);gap:8px;border-radius:16px}
+#samples .sample-price{font-size:1.55rem;line-height:1.25}
+#samples .sample-card select{min-height:46px;font-size:16px;padding:8px 12px}
+#samples .sample-card .btn-add,#samples .sample-details-btn{min-height:44px}
+#samples .sample-details-btn{padding:8px 4px 0}
+#grind .grind-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+#grind .gtab{min-height:52px;padding:10px 12px;border-radius:13px}
+#grind .gtab b{font-size:1rem;line-height:1.15}
+#grind .gtab span{font-size:.76rem;line-height:1.3}
+#grind .grind-panel{padding:var(--panel-pad);gap:14px;border-radius:16px;grid-template-columns:52px minmax(0,1fr) minmax(0,auto)}
+#grind .grind-panel .big-bean{width:48px;height:48px}
+#grind .big-bean svg{width:30px;height:30px}
+#grind .grind-panel h3{font-size:1.22rem}
+#grind .grind-panel p{font-size:.88rem;line-height:1.5}
+#grind .grind-meta b{font-size:1rem}
+#grind .grind-meta span{font-size:.73rem}
+#brew .brew-grid,#cellar .cellar-grid{gap:var(--panel-gap);margin-top:16px}
+#brew .brew-card,#cellar .cellar-card{border-radius:16px;padding:var(--panel-pad)}
+#brew .brew-card h3{font-size:1.2rem;line-height:1.15}
+#brew .brew-card .brew-sub{margin-bottom:8px;font-size:.8rem}
+#brew .brew-rows{gap:4px}
+#brew .brew-rows .row{font-size:.82rem;gap:6px;padding-top:5px;overflow-wrap:anywhere}
+#brew .brew-note{font-size:.9rem;line-height:1.55;margin-top:4px}
+#cellar .cellar-card .num{font-size:1.85rem}
+#cellar .cellar-card b{margin-top:5px;font-size:.95rem}
+#cellar .cellar-card p{font-size:.85rem;line-height:1.48}
+#cellar .ship-band,#cellar .pay-band{margin-top:14px;padding:var(--panel-pad);gap:14px;border-radius:16px}
+#cellar .ship-band{grid-template-columns:42px minmax(0,1fr)}
+#cellar .ship-band .ic{width:40px;height:40px;border-radius:10px}
+#cellar .ship-band h3,#cellar .pay-band h3{font-size:1.22rem}
+#cellar .ship-band p,#cellar .pay-band p{font-size:.88rem;line-height:1.5}
+#cellar .pay-chips{gap:6px;margin-left:0}
+#cellar .pay-chip{font-size:.76rem;padding:6px 9px}
+#faq .faq{margin-top:14px;gap:8px;max-width:900px}
+#faq details,.story-more{padding:0 14px;border-radius:14px;box-shadow:none}
+#faq summary,.story-more summary{font-family:inherit;font-size:.94rem;line-height:1.35;min-height:44px;padding:9px 0}
+#faq details p,.story-more-copy p{margin:0 0 12px;font-size:.9rem;line-height:1.55}
+#returns>.wrap>p{max-width:850px;font-size:.91rem;line-height:1.55;margin:12px 0}
+main .cta{padding:var(--panel-pad);gap:var(--panel-gap);border-radius:18px;grid-template-columns:minmax(0,1fr) minmax(120px,.48fr)}
+main .cta h2{font-size:var(--section-title);line-height:1.2}
+main .cta p{font-size:.9rem}
+main .cta img{height:clamp(125px,15vw,190px);object-fit:contain;background:rgba(255,255,255,.06)}
+main .cta .btn-gold{margin-top:12px;min-height:44px}
+#story .story-intro{margin:0 auto 18px}
+#story .story-intro .tr{font-size:1rem}
+#story .story-intro .lead-dark{font-size:.92rem;line-height:1.55;margin-top:6px}
+#story .split{gap:var(--panel-gap);align-items:start}
+#story .split+.split,#story .kedo-divider+.split{margin-top:20px!important}
+#story .story-more{margin-top:12px;border:1px solid var(--line-soft)}
+#story .story-more-copy p{margin-top:8px!important}
+#story .story-points{margin-top:14px;gap:8px}
+#story .spoint{padding:12px;gap:10px;border-radius:14px}
+#story .spoint .ic{width:34px;height:34px;border-radius:10px}
+#story .spoint b{font-size:.91rem}
+#story .spoint p{font-size:.84rem;line-height:1.5}
+#story .logo-card,#story .split .photo{border-radius:16px;max-width:360px;width:100%;margin-inline:auto}
+#story .logo-card{padding:14px}
+#story .logo-card img,#story .split .photo img{height:clamp(155px,22vw,260px);object-fit:contain;background:var(--burg-deep)}
+#story .logo-card p{font-size:.84rem;margin:10px 2px 2px}
+#story .kedo-divider{margin-block:16px}
+#story .hero-ctas{gap:10px;margin-top:15px;flex-wrap:wrap}
+#story .hero-ctas .btn{font-size:.84rem;min-height:44px}
+footer{padding-block:24px}
+footer .foot{gap:16px}
+footer .foot nav{gap:6px 12px}
+footer .foot nav a{font-size:.82rem;min-height:44px;padding:10px 4px;display:inline-flex;align-items:center}
+.modal .modal-in{padding:20px}
+.modal .modal-top{gap:12px}
+.modal .modal-gallery{margin-top:12px}
+.modal .modal-gallery :is(.mg-bag,.mg-scene){height:clamp(120px,23vh,210px);object-fit:contain;background:var(--surface2)}
+.modal .modal-desc{font-size:.92rem;margin-top:10px}
+.modal .modal-price{font-size:1.85rem}
+.modal .modal-actions{margin-top:12px}
+.modal .modal-top h3{font-size:clamp(1.35rem,2.5vw,1.75rem);line-height:1.14;margin:3px 0 5px}
+.modal .modal-gallery :is(.mg-bag,.mg-scene){height:clamp(105px,16vh,150px)}
+.modal .modal-summary{font-size:.85rem;line-height:1.5;color:var(--ink2);margin:10px 0 0}
+.modal .m-label{margin-top:14px}
+.modal .modal-qty-row{margin-top:12px;gap:8px}
+.modal .modal-full-details{margin-top:12px;padding:0 12px;box-shadow:none;border-radius:14px}
+.modal .modal-full-details summary{font-family:inherit;font-size:.9rem;min-height:44px;padding:8px 0}
+.modal .modal-full-details .bag-note{margin-top:8px;padding:10px;gap:8px;font-size:.85rem}
+.modal .modal-full-details .card-notes{margin-bottom:10px}
+.modal .modal-full-details .modal-desc{margin:8px 0;font-size:.88rem}
+@media(max-width:820px){.modal .modal-in{padding:14px 16px 20px}.modal .modal-qty-row .m-label{margin-top:0}.modal .modal-gallery{margin-top:8px}}
+@media(max-width:820px){
+  main#top>section:not(#shop),main#top>#shop{scroll-margin-top:116px}
+  main#top>section:not(#shop) .wrap{padding-inline:14px}
+  #samples .sample-wrap{grid-template-columns:1fr;max-width:560px;gap:12px}
+  #samples .sample-card{order:0}
+  #samples .sample-photos{order:1}
+  #samples .sample-photos img{height:108px}
+  #grind .grind-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #grind .grind-panel{grid-template-columns:44px minmax(0,1fr)}
+  #grind .grind-panel .big-bean{width:42px;height:42px;align-self:start}
+  #grind .grind-panel>span:not([class]){display:contents}
+  #grind .grind-panel h3{align-self:center;margin:0}
+  #grind .grind-panel p,#grind .grind-meta{grid-column:1/-1;text-align:left}
+  #grind .grind-meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+  #grind .grind-meta span:nth-of-type(2){grid-column:2;grid-row:1}
+  #grind .grind-meta b:nth-of-type(1){grid-column:1;grid-row:2}
+  #grind .grind-meta b:nth-of-type(2){grid-column:2;grid-row:2}
+  #grind .grind-media{gap:10px}
+  #brew .brew-grid,#cellar .cellar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #brew .brew-card,#cellar .cellar-card{padding:12px}
+  #brew .brew-rows .row{flex-wrap:wrap;gap:2px 5px}
+  #brew .brew-rows .row b{margin-left:auto}
+  #story .split{grid-template-columns:1fr}
+  #story .logo-card,#story .split .photo{max-width:100%}
+  #story .logo-card img,#story .split .photo img{height:165px}
+  main .cta{grid-template-columns:1fr}
+  main .cta img{height:126px}
+  footer .foot nav{gap:2px 10px}
+}
+@media(max-width:360px){
+  #brew .brew-grid,#cellar .cellar-grid{grid-template-columns:1fr}
+  #samples .sample-photos img{height:92px}
+  header.top nav.mnav{overflow-x:auto;scrollbar-width:thin;gap:6px;padding:0 0 4px}
+  header.top nav.mnav a{flex:none;min-width:44px;min-height:38px;font-size:.72rem;padding:8px 5px;white-space:nowrap}
+}
+</style>
+
 </head>
 <body>
 
@@ -1335,8 +1470,9 @@ main>section:not(#shop){padding-top:72px !important;padding-bottom:72px !importa
           <div class="sec-head">
             <h2>From Yemen to Istanbul — how coffee became Turkish</h2>
             <p>Every cup starts far away, in the highlands of Ethiopia, where legend says a goatherd named Kaldi first noticed his goats dancing after eating bright red cherries. The bean’s real journey, though, begins just across the Red Sea — in Yemen.</p>
+<details class="story-more"><summary>Read the full coffee story</summary><div class="story-more-copy">
             <p style="margin-top:14px">On Yemen’s terraced mountains, Sufi dervishes were the first to brew coffee as we know it, drinking it through long nights of prayer and remembrance. From the port of Mocha — a name the whole world would one day use for coffee itself — the beans travelled by ship and caravan. And Yemen, in those years, was Ottoman land. When Yemen joined the Ottoman Empire in 1538, coffee did not arrive in Istanbul as a foreign curiosity. It came home, within the empire, as an Ottoman treasure.</p>
-            <p style="margin-top:14px">In 1543, Özdemir Pasha, the Ottoman governor of Yemen, brought coffee to the palace of Sultan Suleiman the Magnificent. The palace gave it ceremony: a chief coffee maker, the <i>kahvecibaşı</i>, with a whole staff beneath him, and a ritual of grinding, brewing and serving refined to an art. A decade later, in 1554, two merchants — Hakem of Aleppo and Şems of Damascus — opened the world’s first coffeehouse, Kiva Han, in Tahtakale, Istanbul. Coffee had found its capital.</p>
+            <p style="margin-top:14px">In 1543, Özdemir Pasha, the Ottoman governor of Yemen, brought coffee to the palace of Sultan Suleiman the Magnificent. The palace gave it ceremony: a chief coffee maker, the <i>kahvecibaşı</i>, with a whole staff beneath him, and a ritual of grinding, brewing and serving refined to an art. A decade later, in 1554, two merchants — Hakem of Aleppo and Şems of Damascus — opened the world’s first coffeehouse, Kiva Han, in Tahtakale, Istanbul. Coffee had found its capital.</p></div></details>
             <div class="rule"></div>
           </div>
           <div class="story-points">
@@ -1363,8 +1499,9 @@ main>section:not(#shop){padding-top:72px !important;padding-bottom:72px !importa
           <div class="sec-head">
             <h2>More than a drink — a way of welcoming</h2>
             <p>In Ottoman lands, coffee quickly became the language of hospitality. It was served to guests before anything else, offered in coffeehouses where poets, merchants and travellers sat side by side, and woven into life’s biggest moments — to this day in Türkiye, a bride-to-be still brews the coffee when a family comes to ask for her hand, and the groom’s cup, famously, may hide a spoonful of salt.</p>
+<details class="story-more"><summary>Read more about our coffee tradition</summary><div class="story-more-copy">
             <p style="margin-top:14px">That is the touch CoffeeTurca carries to the world’s great coffee regions — Colombia, Ethiopia, Sumatra, Brazil. Every coffee on our shelf is sourced, packaged, and roasted by Columbia City Coffee, Baltimore, Maryland — we choose them, seal the shelf and ship them from Columbia, Maryland. The beans may come from everywhere; the welcome is Turkish. Try our Ground – Fine the original way: cold water in a cezve, one heaped teaspoon per cup, the lowest heat, and pour the moment the foam rises. Never rushed, never merely drunk — shared.</p>
-            <p style="margin-top:14px">CoffeeTurca started in Columbia, Maryland, with a simple idea: the coffees poured every day at a working Baltimore-roaster coffee house deserve a shelf of their own. Our coffees are sourced, packaged, and roasted by Columbia City Coffee in Baltimore, Maryland, and shipped by us in sealed 1 lb bags — whole bean, or ground the way your brewer needs it. A Turkish touch, a Maryland roaster, and 105 coffees we can describe honestly, one bag at a time.</p>
+            <p style="margin-top:14px">CoffeeTurca started in Columbia, Maryland, with a simple idea: the coffees poured every day at a working Baltimore-roaster coffee house deserve a shelf of their own. Our coffees are sourced, packaged, and roasted by Columbia City Coffee in Baltimore, Maryland, and shipped by us in sealed 1 lb bags — whole bean, or ground the way your brewer needs it. A Turkish touch, a Maryland roaster, and 105 coffees we can describe honestly, one bag at a time.</p></div></details>
             <div class="rule"></div>
           </div>
           <div class="hero-ctas">
@@ -1431,9 +1568,9 @@ main>section:not(#shop){padding-top:72px !important;padding-bottom:72px !importa
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app-v17.js?v=18"></script>
+<script src="app-v17.js?v=19"></script>
 <script>
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=22").catch(function(){}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=23").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
   // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
   // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
