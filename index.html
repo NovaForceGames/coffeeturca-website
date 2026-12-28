@@ -564,6 +564,19 @@ main#top #shop .pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;marg
   #shop .card-ship{font-size:.74rem}
 }
 
+
+/* Keep the owner's portrait video flank fully inside the available stage.
+   Match sticky anchor offset to the compact mobile header. */
+@media (max-width:920px) and (orientation:portrait){
+  .hero.slim .hero-stage{gap:8px}
+  .hero.slim .hero-kedo{width:calc(24% - 4px);min-width:0}
+  .hero.slim .slim-cup{width:calc(52% - 8px);max-width:340px;min-width:0}
+}
+@media(max-width:620px){
+  #shop,#coffee-ritual,#samples{scroll-margin-top:148px}
+  #shop .toolbar{top:140px}
+}
+
 </style>
 <style id="beautify-layer">
 /* ===== CoffeeTurca beautify layer — slim hero, Kedo videos, spacing rhythm (layout live 2026-12-27) ===== */
