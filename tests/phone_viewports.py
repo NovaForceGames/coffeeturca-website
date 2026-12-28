@@ -151,7 +151,7 @@ with sync_playwright() as pw:
         assert max(f['height'] for f in frames)-min(f['height'] for f in frames)<=1,(width,frames)
         assert max(f['y'] for f in frames)-min(f['y'] for f in frames)<=1,(width,frames)
         assert hero.locator(".slim-cup img").evaluate("i=>getComputedStyle(i).objectFit")== "contain"
-        assert all(abs(f['width']/f['height']-480/854)<0.02 for f in frames),(width,frames)
+        assert all(abs(f['width']/f['height']-4/5)<0.02 for f in frames),(width,frames)
         assert left['x']+left['width']<=photo['x']+1 and photo['x']+photo['width']<=right['x']+1,(width,left,photo,right)
         assert abs(left['width']-right['width'])<=1,(width,left,right)
         for video,stem in zip(hero.locator(".hero-kedo video").all(),("cezve","demleme")):
