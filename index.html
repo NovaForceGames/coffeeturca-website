@@ -1259,6 +1259,27 @@ header.top nav a.home-link{font-weight:800;color:var(--burg)}
   #grind .gtab{min-height:52px;padding:8px}
 }
 </style>
+<style id="coffee-hero-flanks-v1">
+/* Restore the original clip · photo · clip composition, including phone portrait.
+   One responsive grid shares the available width; no hard minimums can clip a video. */
+main#top #coffee-ritual .hero-stage{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.95fr) minmax(0,1fr);
+  align-items:center;justify-content:center;gap:clamp(6px,1.2vw,14px);
+  width:min(51%,550px);max-width:none;min-width:0;margin-inline:auto;flex:none;
+}
+main#top #coffee-ritual .hero-kedo{display:block;width:100%;min-width:0;max-width:none;flex:none}
+main#top #coffee-ritual .hero-kedo .kedo-card{width:100%;margin:0;border-radius:clamp(9px,2.3vw,18px);border-color:rgba(232,196,118,.35);box-shadow:none;background:#180810}
+main#top #coffee-ritual .hero-kedo .kedo-video{object-fit:contain}
+main#top #coffee-ritual .slim-cup{width:100%;max-width:none;min-width:0;height:auto;aspect-ratio:4/5;margin:0;flex:none}
+main#top #coffee-ritual .slim-cup img{object-fit:contain}
+@media(max-width:920px){
+  main#top #coffee-ritual .hero-stage{width:100%;max-width:550px;gap:clamp(6px,2vw,12px)}
+}
+@media(max-width:620px){
+  main#top #coffee-ritual .hero-stage{max-width:none}
+  main#top #coffee-ritual .slim-cup{border-radius:clamp(10px,3vw,20px)}
+}
+</style>
 </head>
 <body>
 
@@ -1371,8 +1392,9 @@ header.top nav a.home-link{font-weight:800;color:var(--burg)}
         </div>
       </div>
       <div class="hero-stage">
-      <div class="slim-cup"><img loading="lazy" src="photos/9a1a0674ded6.jpg" alt="Turkish coffee pouring from a hammered copper cezve into an ornate cup, steam rising" decoding="async" /><span class="steam" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        
+        <div class="hero-kedo"><div class="kedo-card"><video class="kedo-video" muted loop playsinline preload="none" poster="media/cezve.jpg" data-webm="media/cezve.webm" data-mp4="media/cezve.mp4" aria-label="Kedo pouring Turkish coffee from a cezve into a small cup"></video></div></div>
+        <div class="slim-cup"><img loading="lazy" src="photos/9a1a0674ded6.jpg" alt="Turkish coffee pouring from a hammered copper cezve into an ornate cup, steam rising" decoding="async" /><span class="steam" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="hero-kedo"><div class="kedo-card"><video class="kedo-video" muted loop playsinline preload="none" poster="media/demleme.jpg" data-webm="media/demleme.webm" data-mp4="media/demleme.mp4" aria-label="Filter coffee brewing pour-over style — hot water poured over fresh grounds, dripping into a glass server"></video></div></div>
       </div>
     </div>
   </div>
@@ -1901,7 +1923,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load",function(){ nav
       if(!v.dataset.loaded) return;
       var idx = vis.indexOf(v);
       if(idx >= 0 && idx < 2){
-        if(!reduce&&!manualPause.has(v)&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+        if(!reduce&&!manualPause.has(v)&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){if(v.closest('.hero-kedo'))v.controls=true})}
       }else stop(v);
     });
   }
@@ -1909,7 +1931,7 @@ if("serviceWorker" in navigator){ window.addEventListener("load",function(){ nav
     if(v.dataset.loaded) return; v.dataset.loaded = '1';
     var w = document.createElement('source'); w.src = v.dataset.webm; w.type = 'video/webm';
     var m = document.createElement('source'); m.src = v.dataset.mp4; m.type = 'video/mp4';
-    v.appendChild(w); v.appendChild(m); v.load();
+    if(v.closest('.hero-kedo')){ v.defaultMuted=true; v.muted=true; v.playsInline=true; v.appendChild(m); v.appendChild(w); }else{ v.appendChild(w); v.appendChild(m); } v.load();
     if(reduce) v.controls = true;
     enforce();
   }
