@@ -541,6 +541,23 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
 .sample-details.open{grid-template-rows:1fr}
 .sample-details>.sd-in{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:12px}
 @media (prefers-reduced-motion: reduce){.sample-details,.sample-details-btn .sd-chev{transition:none}}
+/* --- Owner pass 2026-12-27 (6): the hero photo fills the screen on portrait phones
+       (owner correction 21:08: the screenshot was PORTRAIT — the photo sat at 200px in
+       the middle with dark voids either side). Full frame, never cropped; height follows
+       the 4/5 ratio. The flanking videos stay only where the layout genuinely has room:
+       landscape mid widths and the wide row layout. --- */
+@media (max-width:920px) and (orientation:portrait){
+  .hero.slim .slim-cup{width:min(92vw,700px);height:auto;flex:none}
+}
+@media (min-width:700px) and (max-width:920px) and (orientation:landscape){
+  .hero-kedo{display:block;flex:none;width:clamp(130px,20vw,180px)}
+  .hero.slim .hero-stage{width:100%;justify-content:space-between;gap:14px}
+  .hero.slim .slim-cup{width:min(315px,37vw);height:auto;margin:0}
+}
+@media (min-width:921px){
+  .hero-kedo{width:clamp(140px,13.5vw,180px)}
+  .hero.slim .slim-cup{width:clamp(200px,17.5vw,244px);height:auto}
+}
 </style>
 </head>
 <body>
@@ -1757,7 +1774,7 @@ window.addEventListener("pageshow",function(){ loadServerCart(); });
 })();
 </script>
 <script>
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=10").catch(function(){}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=11").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
   // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
   // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
