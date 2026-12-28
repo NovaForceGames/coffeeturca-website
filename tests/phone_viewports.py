@@ -145,7 +145,13 @@ with sync_playwright() as pw:
         left,photo,right=[hero.locator(selector).first.bounding_box() for selector in (".hero-kedo:first-child",".slim-cup",".hero-kedo:last-child")]
         assert row and left and photo and right,(width,row,left,photo,right)
         assert row['x']>=-1 and row['x']+row['width']<=width+1,(width,row)
-        assert left['width']>50 and right['width']>50 and photo['width']>left['width'],(width,left,photo,right)
+        assert min(left['width'],photo['width'],right['width'])>50,(width,left,photo,right)
+        frames=[hero.locator(selector).first.bounding_box() for selector in (".hero-kedo:first-child .kedo-card",".slim-cup",".hero-kedo:last-child .kedo-card")]
+        assert max(f['width'] for f in frames)-min(f['width'] for f in frames)<=1,(width,frames)
+        assert max(f['height'] for f in frames)-min(f['height'] for f in frames)<=1,(width,frames)
+        assert max(f['y'] for f in frames)-min(f['y'] for f in frames)<=1,(width,frames)
+        assert hero.locator(".slim-cup img").evaluate("i=>getComputedStyle(i).objectFit")== "contain"
+        assert all(abs(f['width']/f['height']-4/5)<0.02 for f in frames),(width,frames)
         assert left['x']+left['width']<=photo['x']+1 and photo['x']+photo['width']<=right['x']+1,(width,left,photo,right)
         assert abs(left['width']-right['width'])<=1,(width,left,right)
         for video,stem in zip(hero.locator(".hero-kedo video").all(),("cezve","demleme")):
