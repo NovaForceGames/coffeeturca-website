@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="CoffeeTurca — World Coffees, A Turkish Touch" />
 <meta name="twitter:description" content="All 105 small-batch coffees on one shelf — flavored favorites, single origins, blends, holiday flavors and decafs. 1 lb sealed bags, four grinds, from Columbia, Maryland." />
 <meta name="twitter:image" content="https://coffeeturcaus.com/assets/logo-emblem.webp" />
-<link rel="preload" as="script" href="app-v17.js?v=19" />
+<link rel="preload" as="script" href="app-v17.js?v=20" />
 <link rel="preload" as="image" href="photos/p/2eff209c5cd9.jpg" />
 <link rel="preload" as="image" href="photos/p/2eab4a634b36.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1002,6 +1002,24 @@ footer .foot nav a{font-size:.82rem;min-height:44px;padding:10px 4px;display:inl
 }
 </style>
 
+
+<style id="coffee-card-roast-emblem">
+/* Decorative lightweight original illustration. No video downloads or layout overlay on controls. */
+#shop .card-top.has-roast{padding-right:108px;min-height:61px}
+#shop .roast-emblem{width:84px;height:84px;position:absolute;right:15px;top:9px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(185,138,47,.32);border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff5d8 0%,#f4e3bf 55%,#ecd8ae 100%);pointer-events:none;overflow:hidden;isolation:isolate}
+#shop .roast-emblem svg{width:100%;height:100%;display:block}
+#shop .roast-beans{transform-origin:48px 53px;transform-box:view-box}
+#shop .roast-emblem.roast-active .roast-beans{animation:roastSway 3.8s ease-in-out infinite}
+#shop .roast-emblem .roast-steam{opacity:.4;transform-origin:center}
+#shop .roast-emblem.roast-active .roast-steam{animation:roastSteam 2.7s ease-in-out infinite}
+#shop .roast-emblem.roast-active .roast-steam.second{animation-delay:.8s}
+@keyframes roastSway{0%,100%{transform:rotate(-4deg) translateY(1px)}50%{transform:rotate(4deg) translateY(-1px)}}
+@keyframes roastSteam{0%,100%{opacity:.12;transform:translateY(3px)}50%{opacity:.8;transform:translateY(-3px)}}
+@media(prefers-color-scheme:dark){#shop .roast-emblem{background:radial-gradient(circle at 40% 35%,#6a4325,#422119 75%);border-color:#9b743e}}
+@media(max-width:360px){#shop .card-top.has-roast{padding-right:85px;min-height:55px}#shop .roast-emblem{width:64px;height:64px;right:12px;top:10px}}
+@media(prefers-reduced-motion:reduce){#shop .roast-emblem *{animation:none!important}}
+</style>
+
 </head>
 <body>
 
@@ -1568,9 +1586,9 @@ footer .foot nav a{font-size:.82rem;min-height:44px;padding:10px 4px;display:inl
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app-v17.js?v=19"></script>
+<script src="app-v17.js?v=20"></script>
 <script>
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=23").catch(function(){}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=24").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
   // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
   // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
