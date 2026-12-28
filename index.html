@@ -528,6 +528,19 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
 .hero.slim .slim-cup .steam i:nth-child(3){left:38px}
 /* Samples heading centred (owner 2026-12-27); the section now sits in the standard .wrap like every other section */
 #samples .sec-head{margin-inline:auto;text-align:center}
+/* --- Owner pass 2026-12-27 (5): video cards filled edge-to-edge (card = ratio box in the
+       video's own 480:854 ratio; the video absolutely fills it, so no empty band can appear
+       in any browser) + sample card accordion (details closed by default, card slims down) --- */
+.kedo-card{position:relative;aspect-ratio:480/854}
+.kedo-card .kedo-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sample-details-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:none;border:none;border-top:1px solid var(--line-soft);padding:12px 4px 0;font:inherit;font-weight:800;font-size:.92rem;color:var(--burg);cursor:pointer}
+@media (prefers-color-scheme: dark){.sample-details-btn{color:var(--gold-bright)}}
+.sample-details-btn .sd-chev{display:inline-block;transition:transform .25s ease}
+.sample-details-btn[aria-expanded="true"] .sd-chev{transform:rotate(180deg)}
+.sample-details{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.sample-details.open{grid-template-rows:1fr}
+.sample-details>.sd-in{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:12px}
+@media (prefers-reduced-motion: reduce){.sample-details,.sample-details-btn .sd-chev{transition:none}}
 </style>
 </head>
 <body>
@@ -598,7 +611,6 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
     </div>
     <div class="sample-card reveal">
       <div class="sample-price">$5.00 <span style="font-size:.9rem;font-family:inherit">per sample bag</span></div>
-      <p style="font-size:.86rem;color:var(--muted);margin:8px 0 0">Samples ship in a simple protective mailer — the photos show the sealed bags themselves.</p>
       <label for="sampleCoffee">Choose your coffee — all 105 are on the list</label>
       <select id="sampleCoffee" aria-label="Choose a coffee for your sample">
           <optgroup label="Flavored Coffee">
@@ -721,6 +733,11 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
             <option value="puerto-rico-360-reserva">Puerto Rico 360 Reserva</option>
           </optgroup>
       </select>
+      <button type="button" class="btn-add" id="sampleAdd">Add Sample to Cart</button>
+      <button type="button" class="sample-details-btn" id="sampleDetailsBtn" aria-expanded="false" aria-controls="sampleDetails">Details <span class="sd-chev" aria-hidden="true">▾</span></button>
+      <div class="sample-details" id="sampleDetails" aria-hidden="true">
+        <div class="sd-in">
+      <p style="font-size:.86rem;color:var(--muted);margin:8px 0 0">Samples ship in a simple protective mailer — the photos show the sealed bags themselves.</p>
       <div class="sample-meta">
         <span class="sample-chip">Ground only</span>
         <span class="sample-chip">0.14 lb sample bag</span>
@@ -728,7 +745,8 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
       </div>
       <p class="sample-note">Every sample comes <b>ground</b> — there is no whole bean option at the sample size, so it goes straight into your brewer. One sample is a tasting size; the same coffee is always here in the full 1 lb bag when you find the one. Shipping extra, calculated at checkout.</p>
       <p class="sample-note">Sourced, packaged, and roasted by Columbia City Coffee, Baltimore, Maryland.</p>
-      <button type="button" class="btn-add" id="sampleAdd">Add Sample to Cart</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1738,7 +1756,7 @@ window.addEventListener("pageshow",function(){ loadServerCart(); });
 })();
 </script>
 <script>
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=8").catch(function(){}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=9").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
   // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
   // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
@@ -1752,32 +1770,59 @@ if("serviceWorker" in navigator){ window.addEventListener("load",function(){ nav
   });
 </script>
 <script>
-/* Kedo videos — lazy: sources attach as a card nears the screen, then play muted on loop; pause off-screen. */
+/* Sample card accordion — details closed by default; the toggle row opens/closes the panel. */
+(function(){
+  var btn = document.getElementById('sampleDetailsBtn');
+  var panel = document.getElementById('sampleDetails');
+  if(!btn || !panel) return;
+  btn.addEventListener('click', function(){
+    var open = panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+  });
+})();
+</script>
+<script>
+/* Kedo videos — lazy + light: sources attach as a card nears the screen; only on-screen clips
+   play (max 2 at once, most visible first); everything pauses off-screen and when the tab hides. */
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = Array.prototype.slice.call(document.querySelectorAll('.kedo-video'));
+  var ratios = new Map();
+  function enforce(){
+    if(reduce) return;
+    var vis = vids.filter(function(v){ return v.dataset.loaded && (ratios.get(v) || 0) > 0; });
+    vis.sort(function(a, b){ return (ratios.get(b) || 0) - (ratios.get(a) || 0); });
+    vids.forEach(function(v){
+      if(!v.dataset.loaded) return;
+      var idx = vis.indexOf(v);
+      if(idx >= 0 && idx < 2){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
+      else if(!v.paused) v.pause();
+    });
+  }
   function attach(v){
     if(v.dataset.loaded) return; v.dataset.loaded = '1';
     var w = document.createElement('source'); w.src = v.dataset.webm; w.type = 'video/webm';
     var m = document.createElement('source'); m.src = v.dataset.mp4; m.type = 'video/mp4';
     v.appendChild(w); v.appendChild(m); v.load();
     if(reduce) v.controls = true;
+    enforce();
   }
-  var vids = Array.prototype.slice.call(document.querySelectorAll('.kedo-video'));
   if(!('IntersectionObserver' in window)){
     vids.forEach(function(v){ attach(v); if(!reduce){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } });
     return;
   }
   var loader = new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ attach(e.target); loader.unobserve(e.target); } });
-  }, { rootMargin: '600px 0px' });
+  }, { rootMargin: '350px 0px' });
   var player = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      var v = e.target;
-      if(reduce || !v.dataset.loaded) return;
-      if(e.isIntersecting){ var p = v.play(); if(p && p.catch) p.catch(function(){}); }
-      else v.pause();
-    });
-  }, { threshold: 0.12 });
+    es.forEach(function(e){ ratios.set(e.target, e.isIntersecting ? e.intersectionRatio : 0); });
+    enforce();
+  }, { threshold: [0, 0.12, 0.35, 0.6] });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ vids.forEach(function(v){ if(!v.paused) v.pause(); }); }
+    else enforce();
+  });
   vids.forEach(function(v){ loader.observe(v); player.observe(v); });
 })();
 </script>
