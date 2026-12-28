@@ -1,4 +1,4 @@
-const C='coffeeturca-v12';
+const C='coffeeturca-v13';
 const BRIDGE='https://coffeeturca-bridge-production.up.railway.app';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/index.html','/manifest.json','/icon-192.png','/icon-512.png'])))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim()))});

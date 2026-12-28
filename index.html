@@ -415,6 +415,34 @@
   @media (prefers-color-scheme: dark){.order-no{color:var(--gold-bright)}}
   .order-lines{text-align:left;margin-top:16px}
 
+  /* ---------- quick shop menu (owner 2026-12-27): Shop opens the coffee
+     menu in place — no scrolling. Desktop: dropdown under the header.
+     Phone: full-width bottom sheet. Rows open the product window; the
+     round + adds 1 lb Whole Bean in one tap. ---------- */
+  .qmenu{position:fixed;inset:auto 0 0 0;z-index:97;background:var(--surface);border-radius:26px 26px 0 0;max-height:92vh;display:none;flex-direction:column;box-shadow:0 -20px 60px rgba(24,5,12,.35);overflow:hidden}
+  .qmenu.open{display:flex}
+  @media (min-width:760px){.qmenu{inset:84px auto auto 50%;transform:translateX(-50%);width:min(700px,calc(100vw - 40px));max-height:min(80vh,780px);border-radius:24px;border:1px solid var(--line-soft)}}
+  .qmenu-head{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 8px;flex:none}
+  .qmenu-head h3{margin:0;font-size:1.45rem;line-height:1.15}
+  .qmenu-sub{color:var(--muted);font-size:.84rem;font-weight:600;margin-top:3px;line-height:1.45}
+  .qmenu-sub b{color:var(--burg)}
+  @media (prefers-color-scheme: dark){.qmenu-sub b{color:var(--gold-bright)}}
+  .qmenu-search{padding:4px 20px 12px;border-bottom:1px solid var(--line-soft);flex:none}
+  .qmenu-search input{width:100%;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:11px 16px;font:inherit;font-size:.95rem;color:var(--ink)}
+  .qmenu-search input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .qmenu-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 12px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));flex:1 1 auto;min-height:0}
+  .qm-cat{font-size:.72rem;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;margin:16px 8px 4px}
+  .qm-row{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;cursor:pointer}
+  .qm-row:hover,.qm-row:active{background:var(--surface2)}
+  .qm-name{flex:1 1 auto;font-weight:700;font-size:.97rem;line-height:1.25;color:var(--ink);min-width:0}
+  .qm-tag{display:inline-block;vertical-align:2px;margin-left:7px;font-size:.64rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 7px}
+  .qm-price{font-family:"Playfair Display",serif;font-weight:800;font-size:1.02rem;color:var(--burg);flex:none}
+  @media (prefers-color-scheme: dark){.qm-price{color:var(--gold-bright)}}
+  .qm-add{flex:none;width:42px;height:42px;border-radius:50%;background:var(--burg);color:#FFF6E3;font-size:1.4rem;line-height:1;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0}
+  .qm-add:active{transform:scale(.92)}
+  .qm-add.added{background:var(--gold);color:#2A1210}
+  .qm-empty{padding:28px 12px;text-align:center;color:var(--muted);font-weight:600}
+
   .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);opacity:0;visibility:hidden;pointer-events:none;background:var(--burg-deep);color:#FFF6E3;border:1px solid var(--gold);padding:13px 46px 13px 22px;border-radius:999px;font-weight:800;font-size:.92rem;z-index:120;transition:transform .35s ease,opacity .3s ease,visibility 0s linear .4s;box-shadow:0 16px 40px rgba(0,0,0,.35);max-width:92vw;text-align:center}
   .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .35s ease,opacity .3s ease,visibility 0s}
   .toast .t-close{position:absolute;top:50%;right:7px;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid rgba(234,217,174,.55);background:transparent;color:#EAD9AE;font-size:.95rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;font-family:inherit}
@@ -571,7 +599,7 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
       <span><span class="brand-name">COFFEE<em>TURCA</em></span><span class="brand-sub" style="display:block">WORLD COFFEES · A TURKISH TOUCH</span></span>
     </a>
     <nav class="main" aria-label="Main">
-      <a href="#shop">Shop</a>
+      <a href="#" onclick="openQMenu();return false">Shop</a>
       <a href="#samples">Samples</a>
       <a href="#" onclick="openModal(106);return false">Gift Card</a>
       <a href="#story">Story</a>
@@ -583,7 +611,7 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
   </div>
   <div class="wrap">
     <nav class="mnav" aria-label="Quick menu">
-      <a href="#shop">Shop</a>
+      <a href="#" onclick="openQMenu();return false">Shop</a>
       <a href="#samples">Samples</a>
       <a href="#" onclick="openModal(106);return false">Gift Card</a>
       <a href="#story">Story</a>
@@ -602,7 +630,7 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
         <span class="hero-tag"><span class="dot"></span> NOW OPEN FOR ORDERS · COLUMBIA, MARYLAND, USA</span>
         <h1>World coffees. <span class="gold">Roasted fresh in Maryland.</span></h1>
         <div class="hero-ctas">
-          <a class="btn btn-hero" href="#shop">Shop the Coffees ↓</a>
+          <a class="btn btn-hero" href="#" onclick="openQMenu();return false">Shop the Coffees</a>
         </div>
       </div>
       <div class="hero-stage"><div class="hero-kedo"><div class="kedo-card"><video class="kedo-video" muted loop playsinline preload="none" poster="media/cezve.jpg" data-webm="media/cezve.webm" data-mp4="media/cezve.mp4" aria-label="Kedo pouring Turkish coffee from a cezve into a small cup"></video></div></div>
@@ -1088,6 +1116,23 @@ main>section{padding-top:72px !important;padding-bottom:72px !important}
 
 <!-- CART DRAWER (contents are built by script the first time the cart is opened) -->
 <aside class="drawer" id="drawer" aria-label="My Cart"></aside>
+
+<!-- QUICK SHOP MENU: the full coffee menu as a fast-shopping panel.
+     Opened by the Shop links and the welcome button; the list is built
+     by script from PRODUCTS (see buildQMenu). -->
+<div class="qmenu" id="qmenu" role="dialog" aria-modal="true" aria-label="Coffee menu — quick shop">
+  <div class="qmenu-head">
+    <div style="flex:1;min-width:0">
+      <h3>Coffee Menu</h3>
+      <div class="qmenu-sub">All 105 coffees · tap <b>+</b> to add 1 lb Whole Bean in one tap — tap a coffee for grind &amp; quantity.</div>
+    </div>
+    <button class="x-btn" type="button" id="qmenuClose" aria-label="Close menu">✕</button>
+  </div>
+  <div class="qmenu-search">
+    <input id="qmenuSearch" type="search" placeholder="Search hazelnut, Ethiopia, decaf…" aria-label="Search the coffee menu" />
+  </div>
+  <div class="qmenu-body" id="qmenuBody"></div>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 
@@ -1593,10 +1638,70 @@ function renderCartFoot(){
   var cbc=$("#continueCheckout"); if(cbc) cbc.addEventListener("click",continueShopping);
 }
 function openDrawer(){buildDrawer();syncListUI();$("#drawer").classList.add("open");$("#overlay").classList.add("open");document.body.style.overflow="hidden"}
-function closeAll(){$("#drawer").classList.remove("open");$("#modal").classList.remove("open");$("#overlay").classList.remove("open");document.body.style.overflow=""}
+function closeAll(){$("#drawer").classList.remove("open");$("#modal").classList.remove("open");var qm=$("#qmenu");if(qm)qm.classList.remove("open");$("#overlay").classList.remove("open");document.body.style.overflow=""}
 function continueShopping(){ closeAll(); var s=document.getElementById("shop"); if(s) s.scrollIntoView(); }
 $("#openList").addEventListener("click",openDrawer);
 $("#overlay").addEventListener("click",closeAll);
+
+/* ---------- quick shop menu ----------
+   Shop no longer scrolls to the shelf: it opens this menu in place.
+   Every coffee appears once, under its own category (the decaf runs of
+   a region sit with that region and carry a Decaf tag). The round +
+   adds 1 lb Whole Bean through the same addToCart the cards use, so
+   the server cart, badge and toast behave exactly as elsewhere. */
+var QM_CATS = ["Flavored Coffee","Central & South America","Africa","Indonesia","Islands","Blends & Special Roasts","Holiday Flavors"];
+var QM_LABELS = {"Flavored Coffee":"Flavored Coffees","Central & South America":"Central & South America","Africa":"Africa","Indonesia":"Indonesia","Islands":"Islands","Blends & Special Roasts":"Blends & Special Roasts","Holiday Flavors":"Holiday Flavors"};
+function buildQMenu(){
+  var q = ($("#qmenuSearch").value||"").trim().toLowerCase();
+  var html = "", shown = 0;
+  QM_CATS.forEach(function(cat){
+    var rows = PRODUCTS.filter(function(p){
+      if(p.noGrid || p.groups.indexOf("gift")>-1) return false;
+      if(p.cat.split(" · ")[0] !== cat) return false;
+      if(!q) return true;
+      return (p.name+" "+p.cat).toLowerCase().indexOf(q)>-1;
+    });
+    if(!rows.length) return;
+    html += '<div class="qm-cat">'+QM_LABELS[cat]+'</div>';
+    rows.forEach(function(p){
+      shown++;
+      var decaf = p.groups.indexOf("decaf")>-1 ? '<span class="qm-tag">Decaf</span>' : '';
+      html += '<div class="qm-row" data-qm-open="'+p.id+'" role="button" tabindex="0" aria-label="'+p.name+', '+money(p.price)+' — view grind and quantity options">'
+        + '<span class="qm-name">'+p.name+decaf+'</span>'
+        + '<span class="qm-price">'+money(p.price)+'</span>'
+        + '<button type="button" class="qm-add" data-qm-add="'+p.id+'" aria-label="Add '+p.name+' — 1 lb, Whole Bean — to cart">+</button>'
+        + '</div>';
+    });
+  });
+  $("#qmenuBody").innerHTML = shown ? html : '<div class="qm-empty">No coffee matches that search — try “hazelnut”, “decaf” or a country name.</div>';
+}
+function openQMenu(){
+  closeAll();
+  buildQMenu();
+  $("#qmenu").classList.add("open"); $("#overlay").classList.add("open"); document.body.style.overflow="hidden";
+  var si = $("#qmenuSearch"); if(si && window.innerWidth>=760){ try{ si.focus({preventScroll:true}); }catch(e){ si.focus(); } }
+}
+$("#qmenuClose").addEventListener("click",closeAll);
+$("#qmenuSearch").addEventListener("input",buildQMenu);
+$("#qmenuBody").addEventListener("click",function(e){
+  var t = e.target;
+  var add = (t.closest ? t.closest("[data-qm-add]") : null);
+  if(add){
+    e.stopPropagation();
+    add.classList.add("added"); add.textContent = "✓";
+    setTimeout(function(){ add.classList.remove("added"); add.textContent = "+"; }, 1300);
+    addToCart(+add.getAttribute("data-qm-add"), 1, null, false, "Whole Bean");
+    return;
+  }
+  var row = (t.closest ? t.closest("[data-qm-open]") : null);
+  if(row){ var id = +row.getAttribute("data-qm-open"); closeAll(); openModal(id); }
+});
+$("#qmenuBody").addEventListener("keydown",function(e){
+  if(e.key!=="Enter" && e.key!==" ") return;
+  var row = (e.target.closest ? e.target.closest("[data-qm-open]") : null);
+  if(row && !e.target.hasAttribute("data-qm-add")){ e.preventDefault(); var id = +row.getAttribute("data-qm-open"); closeAll(); openModal(id); }
+});
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeAll(); });
 
 
 /* modal */
@@ -1774,7 +1879,7 @@ window.addEventListener("pageshow",function(){ loadServerCart(); });
 })();
 </script>
 <script>
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=12").catch(function(){}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=13").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
   // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
   // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
