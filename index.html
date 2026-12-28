@@ -1453,6 +1453,9 @@ function openModal(id){
       +'<div class="modal-price">'+money(p.price)+'</div>';
     footHtml = '<p style="font-size:.84rem;color:var(--muted);margin:12px 0 0">Prices are for the coffee only. Shipping extra, calculated at checkout.</p>';
   }
+  var sampleHtml = (!p.gift && !p.sample)
+    ? '<div class="modal-sample"><span>Want to try it first? A sample of this coffee is <b>$5</b> \u2014 ground, sealed, 0.14 lb.</span><button type="button" class="btn btn-ghost" id="modalSampleAdd">Add Sample to Cart</button></div>'
+    : "";
   $("#modalIn").innerHTML =
     '<div class="modal-top">'
     +'<div style="flex:1;min-width:0"><span class="card-cat">'+p.cat+'</span><h3 id="modalName">'+p.name+'</h3>'+(p.badge?'<span class="badge">'+p.badge+'</span>':"")+'</div>'
@@ -1463,13 +1466,11 @@ function openModal(id){
       : '<div class="bag-note"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 8.5 7.2 4h9.6L18 8.5V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V8.5Z" stroke="#B98A2F" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 8.5h12" stroke="#B98A2F" stroke-width="1.6"/></svg><span><b>About the bag:</b> the photo shows one example — yours may arrive in a different color or finish. Most of our bags are <b>black</b>; some batches come in <b>burgundy</b> or <b>silver</b>, and <b>gold</b> appears only rarely. The coffee inside and the full 1 lb (16 oz) are always exactly the same.</span></div>')
     +'<p class="modal-desc">'+p.desc+'</p>'
     +(p.notes.length?'<div class="card-notes">'+p.notes.map(function(n){return '<span class="note">'+n+'</span>'}).join("")+'</div>':"")
-    + optionsHtml
-    + tableHtml
+    + (p.gift || p.amounts ? optionsHtml + tableHtml : tableHtml + sampleHtml + optionsHtml)
     + footHtml
     +'<div class="modal-qty-row"><span class="m-label">QUANTITY</span><span class="qty-ctl lg"><button type="button" id="modalQtyDec" aria-label="One less">−</button><b id="modalQtyVal">1</b><button type="button" id="modalQtyInc" aria-label="One more">+</button></span><span style="font-size:.82rem;color:var(--muted);font-weight:700" id="modalQtyHint"></span></div>'
     +(productLine(id)?'<div class="modal-incart"><span>✓ <b>'+productQty(id)+' already in your cart</b>'+(p.gift?'':' · '+(productLine(id).grind||"Whole Bean"))+' · '+money(productLines(id).reduce(function(a,l){return a+unitPrice(p,l)*l.qty},0))+'</span><button type="button" class="d-remove" id="modalRemove">Remove from cart</button></div>':"")
-    +'<div class="modal-actions"><button type="button" class="btn btn-solid" id="modalAdd" style="flex:1;justify-content:center">Add to Cart</button>'+(productLine(id)?'<button type="button" class="btn btn-ghost" id="modalViewCart" style="flex:1;justify-content:center">View Cart →</button>':"")+'</div>'
-    +(!p.gift && !p.sample ? '<div class="modal-sample"><span>Want to try it first? A sample of this coffee is <b>$5</b> \u2014 ground, sealed, 0.14 lb.</span><button type="button" class="btn btn-ghost" id="modalSampleAdd">Add Sample to Cart</button></div>' : "");
+    +'<div class="modal-actions"><button type="button" class="btn btn-solid" id="modalAdd" style="flex:1;justify-content:center">Add to Cart</button>'+(productLine(id)?'<button type="button" class="btn btn-ghost" id="modalViewCart" style="flex:1;justify-content:center">View Cart →</button>':"")+'</div>';
   $("#modal").classList.add("open"); $("#overlay").classList.add("open"); document.body.style.overflow="hidden";
   $("#closeModal").addEventListener("click",closeAll);
   function updateWhatYouGet(gname){
@@ -1577,7 +1578,7 @@ window.addEventListener("pageshow",function(){ loadServerCart(); });
 })();
 </script>
 <script>
-if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
+if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=2").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.
   // Uygulama kataloğunda slug "coffee-sample" ($5.00) tanımlı olmalıdır;
   // kahve seçimi satırda grind alanı ile taşınır: "Ground — <Kahve Adı>".
