@@ -553,6 +553,16 @@ main#top #shop .pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;marg
 }
 @media(max-width:620px){#shop .card-photo,#shop .skel-photo{height:132px}}
 
+
+/* Mobile: two-line menu and repeated card metadata should not push purchase below the fold. */
+@media(max-width:620px){
+  header.top nav.mnav{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:4px;scrollbar-width:thin;padding:0 0 5px}
+  header.top nav.mnav a{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;padding:6px 10px}
+  #shop .card-body .card-desc{-webkit-line-clamp:1}
+  #shop .card-body .card-notes{display:none}
+  #shop .card-ship{font-size:.74rem}
+}
+
 </style>
 <style id="beautify-layer">
 /* ===== CoffeeTurca beautify layer — slim hero, Kedo videos, spacing rhythm (layout live 2026-12-27) ===== */
