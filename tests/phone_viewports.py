@@ -80,6 +80,12 @@ with sync_playwright() as pw:
             menu_boxes=[a.bounding_box() for a in nav_links]
             assert len(menu_boxes)==8 and all(b and b['width']>=44 and b['height']>=44 and b['x']>=0 and b['x']+b['width']<=width and b['y']+b['height']<=new_head['bottom'] for b in menu_boxes),menu_boxes
             assert len(set(round(b['y']) for b in menu_boxes))==2,menu_boxes
+            # Mobile menu type is more readable without expanding the header.
+            typography=page.locator(nav+" a").evaluate_all("""links=>links.map(a=>{
+              const s=getComputedStyle(a);return {text:a.textContent.trim(),size:parseFloat(s.fontSize),weight:parseInt(s.fontWeight,10),color:s.color,ink:getComputedStyle(document.documentElement).getPropertyValue('--ink'),width:a.clientWidth,scrollWidth:a.scrollWidth,height:a.clientHeight,scrollHeight:a.scrollHeight};
+            })""")
+            assert all(x["size"]>=13 and x["weight"]>=800 and x["color"]=="rgb(42, 18, 16)" and x["scrollWidth"]<=x["width"]+1 and x["scrollHeight"]<=x["height"]+1 for x in typography), typography
+
             assert page.locator("#toolbarToggle").get_attribute("aria-expanded")=="false"
             assert dims(page,"#toolbarToggle")["h"]>=44
             assert dims(page,nav+" a")["h"]>=44
