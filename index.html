@@ -1294,6 +1294,20 @@ main#top #coffee-ritual .hero-kedo .kedo-card{aspect-ratio:4/5;box-sizing:border
 .verified-save{background:#a31931;color:#fff;border-radius:99px;padding:4px 8px;font-size:.72rem;white-space:nowrap}
 @media(prefers-color-scheme:dark){.verified-price-comparison{color:#ff9eac}.verified-save{background:#ff9eac;color:#41101c}}
 </style>
+<style id="coffee-card-centered-roast">
+/* Center the roast art in the right-side lane shared by title, price and
+   grind row; keep the product controls in their original left-side flow. */
+@media(max-width:620px){
+  #shop .card:has(.card-top.has-roast){--roast-lane:clamp(86px,27vw,115px)}
+  #shop .card-top.has-roast .roast-emblem{
+    top:calc(100% - 8px);transform:translateY(-50%);height:clamp(76px,23vw,95px);
+  }
+  #shop .card:has(.card-top.has-roast) .card-body :is(.card-price,.card-grindrow){
+    max-width:calc(100% - var(--roast-lane));
+  }
+  #shop .card:has(.card-top.has-roast) .card-body .card-price{flex-wrap:wrap;column-gap:8px;row-gap:2px}
+}
+</style>
 </head>
 <body>
 

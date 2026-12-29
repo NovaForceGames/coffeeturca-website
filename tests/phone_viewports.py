@@ -84,6 +84,16 @@ with sync_playwright() as pw:
             assert dims(page,"#grid .card .card-grind-sel")["h"]>=44
             assert dims(page,"#grid .card .card-grind-sel")["fs"]=="16px"
             assert page.locator("#grid .card .roast-emblem").first.is_visible()
+            # The roast art is centered in the available right lane, not on a control.
+            overlap_failures=page.locator("#grid .card:has(.has-roast)").evaluate_all("""cards=>cards.flatMap(c=>{
+              const r=c.querySelector('.roast-emblem').getBoundingClientRect(),t=c.querySelector('.card-top').getBoundingClientRect();
+              const controls=[...c.querySelectorAll('.card-price > span,.card-grind-sel,.card-desc,.card-actions button')].map(e=>[e.className,e.getBoundingClientRect()]);
+              const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2;
+              const bad=controls.filter(([n,b])=>overlap(r,b)).map(([n])=>n);
+              return r.width>60 && Math.abs((r.top+r.bottom)/2-(t.bottom-8))<=2 && !bad.length?[]:[{name:c.querySelector('h3').textContent,bad,roast:r.toJSON(),top:t.toJSON()}];
+            })""")
+            assert not overlap_failures,(width,overlap_failures[:3])
+
             # The filter bar must remain immediately below the sticky header while browsing.
             page.evaluate("window.scrollTo(0,document.querySelector('#grid').offsetTop+450)")
             page.wait_for_timeout(200)
