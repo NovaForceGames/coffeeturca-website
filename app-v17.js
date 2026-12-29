@@ -214,7 +214,9 @@ function renderGrid(){
         + ROAST_EMBLEM + '</div>';
       /* A proposed reference price is not itself a verified prior regular price. */
       var verifiedSavings = p.listPriceVerified === true && Math.round((p.listPrice-p.price)*100) === 100;
-      var comparison = verifiedSavings ? '<span class="verified-price-comparison"><del aria-label="Regular price '+money(p.listPrice)+'">'+money(p.listPrice)+'</del><span class="verified-save">SAVE $1</span></span>' : '';
+      // Fresh prices launched 2026-12-28. Retire the badge automatically after Jan 11 ET.
+      var newPrice = p.id >= 1 && p.id <= 105 && Date.now() < Date.parse('2027-01-12T05:00:00Z');
+      var comparison = verifiedSavings ? '<span class="verified-price-comparison"><del aria-label="Regular price '+money(p.listPrice)+'">'+money(p.listPrice)+'</del><span class="verified-save">SAVE $1</span></span>' : (newPrice ? '<span class="verified-save new-price-badge">NEW PRICE</span>' : '');
       priceHtml = '<div class="card-price"><span class="price">'+money(p.price)+'</span><span class="price-per">/ 1 lb bag</span>'+comparison+'</div>';
       shipHtml = '<p class="card-ship">+ shipping at checkout · by weight &amp; destination · paid by customer</p>';
       detailLabel = 'Full story &amp; grinds';
