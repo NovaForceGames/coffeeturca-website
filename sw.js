@@ -1,4 +1,4 @@
-const C='coffeeturca-v37';
+const C='coffeeturca-v38';
 const BRIDGE='https://coffeeturca-bridge-production.up.railway.app';
 // Match the versioned URL in index.html exactly so a fresh offline PWA
 // can populate the product shelf immediately after the cache upgrade.
