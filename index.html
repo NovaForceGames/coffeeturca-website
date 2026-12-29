@@ -20,7 +20,7 @@
 <meta name="twitter:title" content="CoffeeTurca — World Coffees, A Turkish Touch" />
 <meta name="twitter:description" content="All 105 small-batch coffees on one shelf — flavored favorites, single origins, blends, holiday flavors and decafs. 1 lb sealed bags, four grinds, from Columbia, Maryland." />
 <meta name="twitter:image" content="https://coffeeturcaus.com/assets/logo-emblem.webp" />
-<link rel="preload" as="script" href="app-v17.js?v=26" />
+<link rel="preload" as="script" href="app-v17.js?v=27" />
 <link rel="preload" as="image" href="photos/p/2eff209c5cd9.jpg" />
 <link rel="preload" as="image" href="photos/p/2eab4a634b36.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1288,6 +1288,26 @@ main#top #coffee-ritual .hero-kedo .kedo-card{aspect-ratio:4/5;box-sizing:border
   main#top #coffee-ritual .slim-cup .steam{transform:translateX(-50%) scale(.43)}
 }
 </style>
+<style id="verified-price-comparison">
+.verified-price-comparison{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;color:#a31931;font-size:.82rem;font-weight:800;line-height:1.25}
+.verified-price-comparison del{text-decoration-thickness:2px}
+.verified-save{background:#a31931;color:#fff;border-radius:99px;padding:4px 8px;font-size:.72rem;white-space:nowrap}
+@media(prefers-color-scheme:dark){.verified-price-comparison{color:#ff9eac}.verified-save{background:#ff9eac;color:#41101c}}
+</style>
+<style id="coffee-card-centered-roast">
+/* Center the roast art in the right-side lane shared by title, price and
+   grind row; keep the product controls in their original left-side flow. */
+@media(max-width:620px){
+  #shop .card:has(.card-top.has-roast){--roast-lane:clamp(86px,27vw,115px)}
+  #shop .card-top.has-roast .roast-emblem{
+    top:calc(100% - 8px);transform:translateY(-50%);height:clamp(76px,23vw,95px);
+  }
+  #shop .card:has(.card-top.has-roast) .card-body :is(.card-price,.card-grindrow){
+    max-width:calc(100% - var(--roast-lane));
+  }
+  #shop .card:has(.card-top.has-roast) .card-body .card-price{flex-wrap:wrap;column-gap:8px;row-gap:2px}
+}
+</style>
 </head>
 <body>
 
@@ -1330,8 +1350,8 @@ main#top #coffee-ritual .hero-kedo .kedo-card{aspect-ratio:4/5;box-sizing:border
   <section id="shop">
     <div class="wrap">
       <div class="sec-head shop-intro">
-        <h1>Shop our coffees.</h1>
-        <p>105 coffees · 1 lb sealed bags · choose your grind.</p>
+        <h1>Shop Coffee Beans</h1>
+        <p>105 varieties · 1 lb sealed bags · whole bean or ground.</p>
         <div class="shop-shortcuts"><a href="#samples">Try a $5 sample</a><a href="#coffee-ritual">Coffee ritual</a><button type="button" onclick="openQMenu()">Quick list</button></div>
       </div>
 
@@ -1858,7 +1878,7 @@ main#top #coffee-ritual .hero-kedo .kedo-card{aspect-ratio:4/5;box-sizing:border
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app-v17.js?v=26"></script>
+<script src="app-v17.js?v=27"></script>
 <script>
 if("serviceWorker" in navigator){ window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js?v=32").catch(function(){}); }); }
   // CoffeeTurca SAMPLES — seçilen kahveyi mevcut sunucu sepetine ekler.

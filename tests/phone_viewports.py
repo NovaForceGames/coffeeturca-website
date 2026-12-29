@@ -50,6 +50,17 @@ with sync_playwright() as pw:
     for width,height in [(320,700),(390,844),(430,932),(1280,900)]:
         before,oldpage,berr=browser_page(browser,width,height,base)
         after,page,err=browser_page(browser,width,height,candidate)
+        # All 105 customer prices are one dollar below the approved prior source.
+        prices=page.evaluate("PRODUCTS.filter(p=>p.id>=1&&p.id<=105).map(p=>({id:p.id,price:p.price,list:p.listPrice,verified:p.listPriceVerified,etsy:p.etsy,amazon:p.amazon}))")
+        previous=oldpage.evaluate("PRODUCTS.filter(p=>p.id>=1&&p.id<=105).map(p=>({id:p.id,price:p.price,etsy:p.etsy,amazon:p.amazon}))")
+        assert len(prices)==len(previous)==105
+        for cur,prior in zip(prices,previous):
+            assert cur['id']==prior['id'] and round(cur['price']*100)==round(prior['price']*100)-100
+            assert cur['list']==prior['price'] and cur['verified'] is False
+            assert cur['etsy']==prior['etsy'] and cur['amazon']==prior['amazon']
+        assert next(p for p in prices if p['id']==17)['price']==19.95
+        assert page.locator("#grid .verified-price-comparison").count()==0
+        assert page.evaluate("PRODUCTS.filter(p=>p.id>105).map(p=>[p.id,p.price])")==oldpage.evaluate("PRODUCTS.filter(p=>p.id>105).map(p=>[p.id,p.price])")
         nav="nav.mnav" if width<621 else "nav.main"
         assert page.locator(nav+" a").count()==8
         old_head=dims(oldpage,"header.top"); new_head=check_view(page,width,"header.top")
@@ -73,6 +84,16 @@ with sync_playwright() as pw:
             assert dims(page,"#grid .card .card-grind-sel")["h"]>=44
             assert dims(page,"#grid .card .card-grind-sel")["fs"]=="16px"
             assert page.locator("#grid .card .roast-emblem").first.is_visible()
+            # The roast art is centered in the available right lane, not on a control.
+            overlap_failures=page.locator("#grid .card:has(.has-roast)").evaluate_all("""cards=>cards.flatMap(c=>{
+              const r=c.querySelector('.roast-emblem').getBoundingClientRect(),t=c.querySelector('.card-top').getBoundingClientRect();
+              const controls=[...c.querySelectorAll('.card-price > span,.card-grind-sel,.card-desc,.card-actions button')].map(e=>[e.className,e.getBoundingClientRect()]);
+              const overlap=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2;
+              const bad=controls.filter(([n,b])=>overlap(r,b)).map(([n])=>n);
+              return r.width>60 && Math.abs((r.top+r.bottom)/2-(t.bottom-8))<=2 && !bad.length?[]:[{name:c.querySelector('h3').textContent,bad,roast:r.toJSON(),top:t.toJSON()}];
+            })""")
+            assert not overlap_failures,(width,overlap_failures[:3])
+
             # The filter bar must remain immediately below the sticky header while browsing.
             page.evaluate("window.scrollTo(0,document.querySelector('#grid').offsetTop+450)")
             page.wait_for_timeout(200)
