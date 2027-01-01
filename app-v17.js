@@ -139,12 +139,29 @@ function renderPills(){
 }
 
 /* grid */
+function normalizeCoffeeSearch(q){
+  return q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").trim().replace(/\s+/g," ");
+}
+function parseCoffeeSearch(raw){
+  var q = normalizeCoffeeSearch(raw);
+  // Turkish coffee is a grind option on coffee bags, not a separate SKU.
+  // Accept English/Turkish aliases and preserve any requested flavor/origin.
+  var aliases = ["traditional turkish coffee","ground turkish coffee","ground – turkish","ground - turkish","ground turkish","turkish coffee","turkish grind","turk kahvesi","turk kahve","turkish","cezve"];
+  for(var i=0;i<aliases.length;i++){
+    var a=aliases[i];
+    if(q===a) return {turkish:true,term:""};
+    if(q.indexOf(a+" ")===0) return {turkish:true,term:q.slice(a.length+1).trim()};
+    if(q.slice(-(a.length+1))===" "+a) return {turkish:true,term:q.slice(0,-a.length-1).trim()};
+  }
+  return {turkish:false,term:q};
+}
 function visibleProducts(){
+  var query = parseCoffeeSearch(state.q);
   var list = PRODUCTS.filter(function(p){
     var okF = !p.noGrid && (state.filter==="all" ? p.groups.indexOf("gift")===-1 : p.groups.indexOf(state.filter)>-1);
-    var q = state.q.trim().toLowerCase();
-    var okQ = !q || (p.name+" "+p.cat+" "+p.desc+" "+p.notes.join(" ")).toLowerCase().indexOf(q)>-1;
-    return okF && okQ;
+    var okGrind = !query.turkish || (!p.gift && !p.sample && p.groups.indexOf("gift")===-1);
+    var okQ = !query.term || normalizeCoffeeSearch(p.name+" "+p.cat+" "+p.desc+" "+p.notes.join(" ")).indexOf(query.term)>-1;
+    return okF && okGrind && okQ;
   });
   if(state.sort==="price-asc") list = list.slice().sort(function(a,b){return a.price-b.price});
   if(state.sort==="price-desc") list = list.slice().sort(function(a,b){return b.price-a.price});
@@ -187,12 +204,14 @@ document.addEventListener("visibilitychange",function(){
 function renderGrid(){
   var list = visibleProducts();
   var grid = $("#grid");
-  var showSample = isSampleQuery();
+  var showSample = isSampleQuery() && !parseCoffeeSearch(state.q).turkish;
   $("#emptyState").style.display = (list.length || showSample) ? "none" : "block";
   var fLabel = FILTERS.filter(function(f){return f.key===state.filter})[0].label;
   $("#resultsTitle").textContent = (state.filter==="all" && !state.q) ? "All 105 coffees" : (state.filter==="gift" && !state.q) ? "Gifts" : (list.length+" coffee"+(list.length===1?"":"s")+" · "+fLabel);
   if(showSample && !list.length) $("#resultsTitle").textContent = "Coffee Sample \u2014 $5";
   var tsEl=$("#toolbarState"); if(tsEl) tsEl.textContent = $("#resultsTitle").textContent;
+  var grindHint=$("#turkishSearchHint");
+  if(grindHint) grindHint.hidden = !parseCoffeeSearch(state.q).turkish || !list.length;
   grid.innerHTML = (showSample ? sampleCardHtml() : "") + list.map(function(p){
     var inList = !!productLine(p.id);
     var photo, top, priceHtml, shipHtml, detailLabel;
@@ -653,14 +672,17 @@ $("#overlay").addEventListener("click",closeAll);
 var QM_CATS = ["Flavored Coffee","Central & South America","Africa","Indonesia","Islands","Blends & Special Roasts","Holiday Flavors"];
 var QM_LABELS = {"Flavored Coffee":"Flavored Coffees","Central & South America":"Central & South America","Africa":"Africa","Indonesia":"Indonesia","Islands":"Islands","Blends & Special Roasts":"Blends & Special Roasts","Holiday Flavors":"Holiday Flavors"};
 function buildQMenu(){
-  var q = ($("#qmenuSearch").value||"").trim().toLowerCase();
+  var query = parseCoffeeSearch($("#qmenuSearch").value||"");
+  var q = query.term;
+  var sub=$("#qmenu .qmenu-sub");
+  if(sub) sub.innerHTML=query.turkish ? 'All coffees are available in Turkish grind · tap a coffee to choose the grind and quantity.' : 'All 105 coffees · tap <b>+</b> to add 1 lb Whole Bean in one tap — tap a coffee for grind &amp; quantity.';
   var html = "", shown = 0;
   QM_CATS.forEach(function(cat){
     var rows = PRODUCTS.filter(function(p){
       if(p.noGrid || p.groups.indexOf("gift")>-1) return false;
       if(p.cat.split(" · ")[0] !== cat) return false;
       if(!q) return true;
-      return (p.name+" "+p.cat).toLowerCase().indexOf(q)>-1;
+      return normalizeCoffeeSearch(p.name+" "+p.cat).indexOf(q)>-1;
     });
     if(!rows.length) return;
     html += '<div class="qm-cat">'+QM_LABELS[cat]+'</div>';
@@ -670,11 +692,12 @@ function buildQMenu(){
       html += '<div class="qm-row" data-qm-open="'+p.id+'" role="button" tabindex="0" aria-label="'+p.name+', '+money(p.price)+' — view grind and quantity options">'
         + '<span class="qm-name">'+p.name+decaf+'</span>'
         + '<span class="qm-price">'+money(p.price)+'</span>'
-        + '<button type="button" class="qm-add" data-qm-add="'+p.id+'" aria-label="Add '+p.name+' — 1 lb, Whole Bean — to cart">+</button>'
+        + (query.turkish ? '<span class="qm-tag">Choose grind</span>' : '<button type="button" class="qm-add" data-qm-add="'+p.id+'" aria-label="Add '+p.name+' — 1 lb, Whole Bean — to cart">+</button>')
         + '</div>';
     });
   });
-  $("#qmenuBody").innerHTML = shown ? html : '<div class="qm-empty">No coffee matches that search — try “hazelnut”, “decaf” or a country name.</div>';
+  var hint = query.turkish && shown ? '<p class="qmenu-sub" role="status">Tap a coffee and choose <b>Ground – Turkish</b> for cezve brewing.</p>' : "";
+  $("#qmenuBody").innerHTML = shown ? hint + html : '<div class="qm-empty">No coffee matches that search — try “hazelnut”, “decaf” or a country name.</div>';
 }
 function openQMenu(){
   closeAll();
